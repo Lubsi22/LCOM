@@ -1,0 +1,190 @@
+#include <lcom/lcf.h>
+
+#include "mouse.h"
+#include <stdint.h>
+
+static int hook_id_mouse = 12;
+
+mouse_reading_t mouse_reading = {.byte_index = 0};
+
+STATES state = START;
+
+bool waiting_mouse = true;
+
+
+int(read_Command_KBC)();
+
+int(mouse_subscribe_int)(uint8_t *bit_no) {
+
+  *bit_no = hook_id_mouse;
+
+  if (sys_irqsetpolicy(MOUSE_IRQ, (IRQ_REENABLE | IRQ_EXCLUSIVE), &hook_id_mouse) != 0)
+    return 1;
+
+  return 0;
+}
+
+int(mouse_unsubscribe_int)() {
+
+  if (sys_irqrmpolicy(&hook_id_mouse) != 0)
+    return 1;
+
+  return 0;
+}
+
+void(mouse_ih)() {
+  read_Command_KBC();
+}
+
+int(read_Command_KBC)() {
+
+  uint8_t status;
+  uint8_t data;
+  for (int i = 0; i < 5; i++) {
+
+    util_sys_inb(KBC_ST_REG, &status); /* assuming it returns OK */
+    /* loop while 8042 output buffer is empty */
+    if (status & KBC_OBF) {
+      util_sys_inb(KBC_OUT_BUF, &data); /* ass. it returns OK */
+      if ((status & (KBC_PAR_ERR | KBC_TO_ERR)) == 0) {
+        mouse_reading.elem.bytes[mouse_reading.byte_index] = data;
+        mouse_reading.byte_index++;
+        if (mouse_reading.byte_index == 3) {
+          mouse_reading.byte_index = 0;
+          mouse_reading.elem.mb = mouse_reading.elem.bytes[mouse_reading.byte_index] & BIT(2);
+          mouse_reading.elem.rb = mouse_reading.elem.bytes[mouse_reading.byte_index] & BIT(1);
+          mouse_reading.elem.lb = mouse_reading.elem.bytes[mouse_reading.byte_index] & BIT(0);
+          mouse_reading.elem.y_ov = BIT(7) & mouse_reading.elem.bytes[mouse_reading.byte_index];
+          mouse_reading.elem.x_ov = BIT(6) & mouse_reading.elem.bytes[mouse_reading.byte_index];
+
+          if (mouse_reading.elem.bytes[0] & BIT(5)) {
+            mouse_reading.elem.delta_y = 0xFF00 | mouse_reading.elem.bytes[2];
+          }
+          else {
+            mouse_reading.elem.delta_y = 0x0000 | mouse_reading.elem.bytes[2];
+          }
+          if (mouse_reading.elem.bytes[0] & BIT(4)) {
+            mouse_reading.elem.delta_x = 0xFF00 | mouse_reading.elem.bytes[1];
+          }
+          else {
+            mouse_reading.elem.delta_x = 0x0000 | mouse_reading.elem.bytes[1];
+          }
+
+
+          waiting_mouse = false;
+        }
+        return 0;
+      }
+      else {
+      }
+    }
+    tickdelay(micros_to_ticks(DELAY_US)); // e.g. tickdelay()
+  }
+  return 1;
+}
+
+int(write_command_KBC)(uint8_t port,uint8_t command){
+  uint8_t status;
+  for(int i = 0;i < 10; i++){
+    if(util_sys_inb(KBC_ST_REG, &status) != 0) return 1;
+
+    if((status & BIT(1)) == 0){
+      if(sys_outb(port, command) != 0) return 1;
+
+      return 0;
+    }
+    tickdelay(micros_to_ticks(DELAY_US)); // e.g. tickdelay()
+  }
+
+  return 1;
+}
+
+
+int(mouse_data_reporting)(uint8_t cmd) {
+  uint8_t status;
+  sys_outb(KBC_CMD_REG, 0xD4);
+  for (int i = 0; i < 5; i++) {
+    util_sys_inb(KBC_ST_REG, &status); /* assuming it returns OK */
+    /* loop while 8042 input buffer is not empty */
+    if ((status & KBC_ST_IBF) == 0) {
+      sys_outb(KBC_OUT_BUF, cmd); /* no args command */
+
+      uint8_t out;
+      util_sys_inb(KBC_OUT_BUF, &out);
+
+      if (out == ACK) {
+        return 0;
+      }
+    }
+
+    tickdelay(micros_to_ticks(DELAY_US)); // e.g. tickdelay()
+  }
+  return 1;
+}
+
+
+void (update_state_machine)(uint8_t x_len,uint8_t tolerance){
+
+  static int16_t total_dx = 0, total_dy = 0;
+
+  struct packet *pp = &mouse_reading.elem;
+  int16_t dx = pp->delta_x;
+  int16_t dy = pp->delta_y;
+  
+
+  switch (state)
+  {
+  case START:
+      total_dx = 0;
+      total_dy = 0;
+
+      if(pp->lb && !pp->mb && !pp->rb){
+        state = UP;
+      }
+    break;
+  case UP:
+    if (!pp->lb) {
+
+      if (abs(total_dx) >= x_len && abs((float) total_dy/total_dx) > 1) {
+        state = VERTEX;
+      } else {
+        state = START;
+      }
+
+      total_dx = 0;
+      total_dy = 0;
+    } else if (pp->rb || pp->mb) {
+      state = START;
+    } else {
+      
+      if (abs(dx) <= tolerance || dx > 0) total_dx += dx;
+      if (abs(dy) <= tolerance || dy > 0) total_dy += dy;
+    }
+    break;
+  case VERTEX:
+    if (!pp->lb && !pp->mb && pp->rb) {
+      state = DOWN;
+    } else if (pp->lb || pp->mb) {
+      state = START;
+    }
+    break;
+  case DOWN:
+    if (!pp->rb) {
+      if (abs(total_dx) >= x_len && abs((float) total_dy/total_dx) > 1) {
+        state = END;
+      } else {
+        state = START;
+      }
+    } else if (pp->lb || pp->mb) {
+      state = START;
+    } else {
+      if (abs(dx) <= tolerance || dx > 0) total_dx += dx;
+      if (abs(dy) <= tolerance || dy < 0) total_dy += dy;
+    }
+    break;
+  case END:
+    break;
+  default:
+    break;
+  }
+}

@@ -1,0 +1,18 @@
+{
+    "files.associations": {
+        "__locale": "c",
+        "timer.h": "c",
+        "lcf.h": "c",
+        "__bit_reference": "c",
+        "algorithm": "c",
+        "bitset": "c",
+        "chrono": "c",
+        "map": "c",
+        "mouse.h": "c",
+        "VBE.C": "cpp",
+        "GPU.C": "cpp",
+        "i8042.h": "c",
+        "lab5.h": "c",
+        "keyboard.h": "c"
+    }
+}
