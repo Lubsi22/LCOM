@@ -11,7 +11,9 @@ STATES state = START;
 
 bool waiting_mouse = true;
 
-
+mouse_reading_t get_mouse_reading(){
+  return mouse_reading;
+}
 int(read_Command_KBC)();
 
 int(mouse_subscribe_int)(uint8_t *bit_no) {

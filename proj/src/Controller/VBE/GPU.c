@@ -5,6 +5,8 @@ static char *video_mem;		/* Process (virtual) address to which VRAM is mapped */
 static unsigned h_res;	        /* Horizontal resolution in pixels */
 static unsigned v_res;	        /* Vertical resolution in pixels */
 static unsigned bits_per_pixel; /* Number of VRAM bits per pixel */
+static unsigned int vram_size;  /* VRAM's size, but you can use
+                        the frame-buffer size, instead */
 
 int (VG_init)(uint16_t mode) {
     reg86_t r86;
@@ -30,8 +32,6 @@ int (vg_map)(uint16_t mode){
 
     struct minix_mem_range mr;
     unsigned int vram_base;  /* VRAM's physical addresss */
-    unsigned int vram_size;  /* VRAM's size, but you can use
-                        the frame-buffer size, instead */
     int r;				    
 
     /* Use VBE function 0x01 to initialize vram_base and vram_size */
@@ -62,6 +62,11 @@ int (vg_map)(uint16_t mode){
 
     return 0;
 }
+
+void(VG_clear)(){
+    memset(video_mem, 0, vram_size);
+}
+
 int (vg_draw_pixel)(uint16_t x, uint16_t y, uint32_t color){
 
     if(x > h_res || y > v_res) return 1;
