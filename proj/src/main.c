@@ -4,6 +4,7 @@
 #include <stdio.h>
 
 #include "game.h"
+#include "sky.h"
 
 int main(int argc, char *argv[]) {
     // sets the language of LCF messages (can be either EN-US or PT-PT)
@@ -45,6 +46,8 @@ int(proj_main_loop)(){
 
   if (VG_init(VBE_800) != 0)
     return 1;
+
+  load_sky(); // function to draw sky background
 
   if(timer_subscribe_int(&bit_no_timer) != 0) return 1;
   if(keyboard_subscribe_int(&bit_no_keyboard) != 0) return 1;
