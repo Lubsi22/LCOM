@@ -5,6 +5,9 @@
 
 #include "game.h"
 #include "map.h"
+#include "player.h"
+#include "libs/Mouse_Keyboard/keyboard.h"
+#include "libs/VBE/GPU.h"
 
 int main(int argc, char *argv[]) {
     // sets the language of LCF messages (can be either EN-US or PT-PT)
@@ -48,6 +51,7 @@ int(proj_main_loop)(){
     return 1;
 
   load_map(); // function to draw map (sky + floor)
+  init_player(); // init playable character
 
   if(timer_subscribe_int(&bit_no_timer) != 0) return 1;
   if(keyboard_subscribe_int(&bit_no_keyboard) != 0) return 1;
@@ -68,11 +72,21 @@ int(proj_main_loop)(){
         }
 
         if (msg.m_notify.interrupts & BIT(bit_no_keyboard)) { /* subscribed interrupt */
-          
+          kbc_ih();
+          if (size == 1) {
+            handle_player_input(scan_code[0], 0); // no second byte
+          }
+          else if (size == 2) {
+            handle_player_input(scan_code[0], scan_code[1]); // handle E0-prefixed
+          }
         }
 
         if (msg.m_notify.interrupts & BIT(bit_no_timer)) { /* subscribed interrupt */
-          vg_draw_rectangle(800/2,600/2, 10, 10, 0x00FF00);
+          vg_draw_rectangle(0, 0, mode_info.XResolution, mode_info.YResolution, SKY_COLOR);
+          load_map();
+          update_player();
+          draw_player();
+          swap_buffers();
         }
 
         break;

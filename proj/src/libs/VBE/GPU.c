@@ -6,6 +6,8 @@ static unsigned h_res;	        /* Horizontal resolution in pixels */
 static unsigned v_res;	        /* Vertical resolution in pixels */
 static unsigned bits_per_pixel; /* Number of VRAM bits per pixel */
 
+static uint8_t *frame_buffer; // off-screen buffer added to implement a playable character
+
 int (VG_init)(uint16_t mode) {
     reg86_t r86;
      
@@ -32,7 +34,7 @@ int (vg_map)(uint16_t mode){
     unsigned int vram_base;  /* VRAM's physical addresss */
     unsigned int vram_size;  /* VRAM's size, but you can use
                         the frame-buffer size, instead */
-    int r;				    
+    int r;
 
     /* Use VBE function 0x01 to initialize vram_base and vram_size */
     memset(&mode_info, 0, sizeof(mode_info));
@@ -44,6 +46,12 @@ int (vg_map)(uint16_t mode){
 
     vram_base = mode_info.PhysBasePtr;
     vram_size = h_res*v_res*bits_per_pixel;
+
+    frame_buffer = malloc(vram_size);
+    if (frame_buffer == NULL) {
+        printf("Failed to allocate frame buffer\n");
+        return 1;
+    }
 
     /* Allow memory mapping */
 
@@ -64,12 +72,12 @@ int (vg_map)(uint16_t mode){
 }
 int (vg_draw_pixel)(uint16_t x, uint16_t y, uint32_t color){
 
-    if(x > h_res || y > v_res) return 1;
+    if(x >= h_res || y >= v_res) return 1;
 
 
     uint32_t pos = (y*h_res + x)* bits_per_pixel;
 
-    if (memcpy(&video_mem[pos], &color, bits_per_pixel) == NULL) return 1;
+    if (memcpy(&frame_buffer[pos], &color, bits_per_pixel) == NULL) return 1;
 
     return 0;
 }
@@ -111,6 +119,11 @@ int (draw_xpm)(xpm_map_t xpm, uint16_t x, uint16_t y){
 
     return 0;
 }
+
+void swap_buffers() {
+    memcpy(video_mem, frame_buffer, h_res * v_res * bits_per_pixel);
+}
+
 
 uint32_t Direct_Color (uint32_t Red, uint32_t Green, uint32_t Blue){
     return (Red << mode_info.RedFieldPosition) | (Green << mode_info.GreenFieldPosition) | (Blue << mode_info.BlueFieldPosition);

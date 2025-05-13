@@ -10,4 +10,7 @@ int (keyboard_unsubscribe_int)();
 void (kbc_ih)();
 int(read_out)();
 
+extern uint8_t scan_code[2];    // added to implement a playable character
+extern uint8_t size;            // same
+
 #endif
