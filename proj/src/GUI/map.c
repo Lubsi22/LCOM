@@ -1,7 +1,6 @@
 // src/map.c
 
 #include "map.h"
-#include "libs/VBE/GPU.h"
 #include "sprites.h"
 
 #define SKY_COLOR 0x87CEEB // Sky blue

@@ -4,14 +4,19 @@
 #include <stdint.h>
 #include <stdbool.h>
 
+#include "src/include.h"
+#include "src/Model/Position.h"
+
 typedef struct {
     Position position;
+    int16_t width, height;
+    int16_t vx,vy;
     bool on_ground;
 } Player;
 
-void init_player();
-void update_player();
-void draw_player();
-void handle_player_input(uint8_t code1, uint8_t code2);
+Player *new_Player(Position position, bool on_ground, int16_t width, int16_t height, int16_t vx, int16_t vy);
+void delete_Player(Player *p);
+
+Position get_Player_Position(Player *p);
 
 #endif

@@ -34,13 +34,7 @@ int (vg_map)(uint16_t mode){
 
     struct minix_mem_range mr;
     unsigned int vram_base;  /* VRAM's physical addresss */
-<<<<<<< HEAD:proj/src/libs/VBE/GPU.c
-    unsigned int vram_size;  /* VRAM's size, but you can use
-                        the frame-buffer size, instead */
-    int r;
-=======
     int r;				    
->>>>>>> main:proj/src/Controller/VBE/GPU.c
 
     /* Use VBE function 0x01 to initialize vram_base and vram_size */
     memset(&mode_info, 0, sizeof(mode_info));
@@ -78,7 +72,7 @@ int (vg_map)(uint16_t mode){
 }
 
 void(VG_clear)(){
-    memset(video_mem, 0, vram_size);
+    memset(frame_buffer, 0, vram_size);
 }
 
 int (vg_draw_pixel)(uint16_t x, uint16_t y, uint32_t color){

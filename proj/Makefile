@@ -13,9 +13,6 @@ PROG=proj
 
 
 # source code files to be compiled
-<<<<<<< HEAD
-SRCS = main.c utils.c GPU.c timer.c keyboard.c mouse.c map.c sprites.c player.c
-=======
 SRCS = main.c \
 		utils.c \
 		GPU.c\
@@ -25,9 +22,12 @@ SRCS = main.c \
 		gui.c \
 		Cursor.c \
 		CursorController.c \
-		GameController.c
+		GameController.c \
+		PlayerController.c \
+		map.c \
+		sprites.c \
+		player.c
 
->>>>>>> main
 
 # additional compilation flags
 # "-Wall -Wextra -Werror -I . -std=c11 -Wno-unused-parameter" are already set

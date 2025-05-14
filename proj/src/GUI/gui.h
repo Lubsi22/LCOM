@@ -5,11 +5,15 @@
 #include "src/GUI/gui.h"
 #include "src/Model/Position.h"
 #include "src/Controller/Game/GameController.h"
+#include "src/Controller/Game/PlayerController.h"
+#include "src/Model/Elements/player.h"
+#include "src/GUI/map.h"
+#include "src/GUI/sprites.h"
 
 void setup_sprites();
 void draw();
 void draw_cursor(Position position);
-void draw_character(Position position);
+void draw_character(Player *player);
 
 
 #endif
