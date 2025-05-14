@@ -2,9 +2,13 @@
 PROG=proj
 
 .PATH: ${.CURDIR}/src
-.PATH: ${.CURDIR}/src/libs/Timer
-.PATH: ${.CURDIR}/src/libs/Mouse_Keyboard
-.PATH: ${.CURDIR}/src/libs/VBE
+.PATH: ${.CURDIR}/src/Controller/Timer
+.PATH: ${.CURDIR}/src/Controller/Mouse_Keyboard
+.PATH: ${.CURDIR}/src/Controller/VBE
+.PATH: ${.CURDIR}/src/GUI
+.PATH: ${.CURDIR}/src/Model
+.PATH: ${.CURDIR}/src/Model/Elements
+.PATH: ${.CURDIR}/src/Controller/Game
 
 
 
@@ -14,7 +18,11 @@ SRCS = main.c \
 		GPU.c\
 		timer.c \
 		keyboard.c\
-		mouse.c
+		mouse.c \
+		gui.c \
+		Cursor.c \
+		CursorController.c \
+		GameController.c
 
 
 # additional compilation flags

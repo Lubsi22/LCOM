@@ -13,6 +13,9 @@
         "GPU.C": "cpp",
         "i8042.h": "c",
         "lab5.h": "c",
-        "keyboard.h": "c"
+        "keyboard.h": "c",
+        "sysutil.h": "c",
+        "include.h": "c",
+        "gamecontroller.h": "c"
     }
 }
