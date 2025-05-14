@@ -5,9 +5,7 @@
 #include <stdbool.h>
 
 typedef struct {
-    int x, y;
-    int width, height;
-    int vx, vy; // velocity x and y
+    Position position;
     bool on_ground;
 } Player;
 

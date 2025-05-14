@@ -3,11 +3,17 @@
 #include <stdint.h>
 #include <stdio.h>
 
+<<<<<<< HEAD
 #include "game.h"
 #include "map.h"
 #include "player.h"
 #include "libs/Mouse_Keyboard/keyboard.h"
 #include "libs/VBE/GPU.h"
+=======
+#include "include.h"
+#include "Controller/Game/GameController.h"
+
+>>>>>>> main
 
 int main(int argc, char *argv[]) {
     // sets the language of LCF messages (can be either EN-US or PT-PT)
@@ -57,8 +63,9 @@ int(proj_main_loop)(){
   if(keyboard_subscribe_int(&bit_no_keyboard) != 0) return 1;
   if(mouse_subscribe_int(&bit_no_mouse) != 0) return 1;
 
+  gamecontroller_init();
 
-  while( 1 ) { /* You may want to use a different condition */
+  while( scan_code[0]!= 0x81 ) { /* You may want to use a different condition */
     /* Get a request message. */
     if ( (r = driver_receive(ANY, &msg, &ipc_status)) != 0 ) { 
       printf("driver_receive failed with: %d", r);
@@ -68,10 +75,11 @@ int(proj_main_loop)(){
       switch (_ENDPOINT_P(msg.m_source)) {
       case HARDWARE: /* hardware interrupt notification */				
         if (msg.m_notify.interrupts & BIT(bit_no_mouse)) { /* subscribed interrupt */
-          
+          update_Mouse();
         }
 
         if (msg.m_notify.interrupts & BIT(bit_no_keyboard)) { /* subscribed interrupt */
+<<<<<<< HEAD
           kbc_ih();
           if (size == 1) {
             handle_player_input(scan_code[0], 0); // no second byte
@@ -87,6 +95,13 @@ int(proj_main_loop)(){
           update_player();
           draw_player();
           swap_buffers();
+=======
+          update_Keyboard();
+        }
+
+        if (msg.m_notify.interrupts & BIT(bit_no_timer)) { /* subscribed interrupt */
+          update_Timer();
+>>>>>>> main
         }
 
         break;
@@ -98,7 +113,7 @@ int(proj_main_loop)(){
     }
 
   }
-
+  
   if(vg_exit() != 0) return 1;
 
   if(timer_unsubscribe_int() != 0) return 1;

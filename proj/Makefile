@@ -2,14 +2,32 @@
 PROG=proj
 
 .PATH: ${.CURDIR}/src
-.PATH: ${.CURDIR}/src/libs/Timer
-.PATH: ${.CURDIR}/src/libs/Mouse_Keyboard
-.PATH: ${.CURDIR}/src/libs/VBE
+.PATH: ${.CURDIR}/src/Controller/Timer
+.PATH: ${.CURDIR}/src/Controller/Mouse_Keyboard
+.PATH: ${.CURDIR}/src/Controller/VBE
+.PATH: ${.CURDIR}/src/GUI
+.PATH: ${.CURDIR}/src/Model
+.PATH: ${.CURDIR}/src/Model/Elements
+.PATH: ${.CURDIR}/src/Controller/Game
 
 
 
 # source code files to be compiled
+<<<<<<< HEAD
 SRCS = main.c utils.c GPU.c timer.c keyboard.c mouse.c map.c sprites.c player.c
+=======
+SRCS = main.c \
+		utils.c \
+		GPU.c\
+		timer.c \
+		keyboard.c\
+		mouse.c \
+		gui.c \
+		Cursor.c \
+		CursorController.c \
+		GameController.c
+
+>>>>>>> main
 
 # additional compilation flags
 # "-Wall -Wextra -Werror -I . -std=c11 -Wno-unused-parameter" are already set
