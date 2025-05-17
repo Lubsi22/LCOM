@@ -22,7 +22,11 @@ SRCS = main.c \
 		gui.c \
 		Cursor.c \
 		CursorController.c \
-		GameController.c
+		GameController.c \
+		PlayerController.c \
+		map.c \
+		sprites.c \
+		player.c
 
 
 # additional compilation flags
