@@ -75,6 +75,24 @@ void(VG_clear)(){
     memset(frame_buffer, 0, vram_size);
 }
 
+
+int(vg_draw_sprite)(sprite_t *sprite){
+    for (int y = sprite->position.y; y < sprite->position.y + sprite->height; y++)
+        {
+            for (int x = sprite->position.x; x < sprite->position.x + sprite->width; x++)
+            {
+                uint8_t *video_map = (uint8_t *)frame_buffer + (y * h_res + x) * bits_per_pixel;
+
+                for (unsigned int i = 0; i < bits_per_pixel; i++)
+                {
+                    video_map[i] = sprite->video_map[(sprite->height - 1 - (y - sprite->position.y)) * sprite->width * bits_per_pixel + (x - sprite->position.x) * bits_per_pixel + i];
+                }
+            }
+        }
+
+    return 0;
+}
+
 int (vg_draw_pixel)(uint16_t x, uint16_t y, uint32_t color){
 
     if(x >= h_res || y >= v_res) return 1;

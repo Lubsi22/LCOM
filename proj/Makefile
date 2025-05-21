@@ -2,11 +2,11 @@
 PROG=proj
 
 .PATH: ${.CURDIR}/src
+.PATH: ${.CURDIR}/src/Model
 .PATH: ${.CURDIR}/src/Controller/Timer
 .PATH: ${.CURDIR}/src/Controller/Mouse_Keyboard
 .PATH: ${.CURDIR}/src/Controller/VBE
 .PATH: ${.CURDIR}/src/GUI
-.PATH: ${.CURDIR}/src/Model
 .PATH: ${.CURDIR}/src/Model/Elements
 .PATH: ${.CURDIR}/src/Controller/Game
 
@@ -26,7 +26,8 @@ SRCS = main.c \
 		PlayerController.c \
 		map.c \
 		sprites.c \
-		player.c
+		player.c \
+		bitmap.c
 
 
 # additional compilation flags
@@ -35,7 +36,7 @@ CFLAGS += -pedantic -DLAB3
 
 # list of library dependencies (for Lab 2, only LCF library)
 DPADD += ${LIBLCF, liblm.a, libxpm.a}
-LDADD += -llcf
+LDADD += -llcf -lm
 
 # include LCOM's makefile that does all the "heavy lifting"
 .include <minix.lcom.mk>

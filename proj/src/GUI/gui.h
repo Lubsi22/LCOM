@@ -9,11 +9,15 @@
 #include "src/Model/Elements/player.h"
 #include "src/GUI/map.h"
 #include "src/GUI/sprites.h"
+#include "src/Model/Elements/Sprite.h"
+#include "src/GUI/bitmap.h"
+#include "src/assets/feup_xpm.h"
 
 void setup_sprites();
 void draw();
 void draw_cursor(Position position);
 void draw_character(Player *player);
+void draw_bitmaps();
 
 
 #endif

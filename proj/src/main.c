@@ -53,6 +53,7 @@ int(proj_main_loop)(){
   if(mouse_subscribe_int(&bit_no_mouse) != 0) return 1;
 
   gamecontroller_init();
+  setup_sprites();
 
   while( scan_code[0]!= 0x81 ) { /* You may want to use a different condition */
     /* Get a request message. */
