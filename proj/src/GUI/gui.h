@@ -11,7 +11,6 @@
 #include "src/GUI/sprites.h"
 #include "src/Model/Elements/Sprite.h"
 #include "src/GUI/bitmap.h"
-#include "src/assets/feup_xpm.h"
 
 void setup_sprites();
 void draw();
