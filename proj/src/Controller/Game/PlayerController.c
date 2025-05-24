@@ -1,36 +1,79 @@
 #include "PlayerController.h"
 
+static bool AABB(Position p, int16_t Pw, int16_t Ph, Position o, int16_t Ow, int16_t Oh){
+    if((p.x + Pw < o.x) ||(p.x > o.x + Ow)) return false;
+    if((p.y+ Ph < o.y) || (p.y > o.y + Oh)) return false;
+
+    return true;
+}
+
+
 void update_player() {
-    // Apply gravity
-    if (!get_player()->on_ground) {
-        get_player()->vy += GRAVITY;
+    Player* pl = get_player();
+    Position HorPos = pl->position;
+    Position VerPos = pl->position;
+    MapController *mc = get_MapController();
+    if(left_pressed && !right_pressed){
+        HorPos.x -= MOVE_SPEED;
+    }
+    else if(!left_pressed && right_pressed){
+        HorPos.x += MOVE_SPEED;
     }
 
-    // Apply horizontal movement from key state
-    if (left_pressed && !right_pressed) {
-        get_player()->vx = -MOVE_SPEED;
-    } else if (right_pressed && !left_pressed) {
-        get_player()->vx = MOVE_SPEED;
-    } else {
-        get_player()->vx = 0;
-    }
-    get_player()->position.x += get_player()->vx;
-    get_player()->position.y += get_player()->vy;
 
-    // Floor collision
-    int floor_y = mode_info.YResolution - 100;
-    if (get_player()->position.y + get_player()->height >= floor_y) {
-        get_player()->position.y = floor_y - get_player()->height;
-        get_player()->vy = 0;
-        get_player()->on_ground = true;
-    } else {
-        get_player()->on_ground = false;
+
+    bool screenCollision = false;
+    if (HorPos.x < 0) {
+        HorPos.x = 0;
+        screenCollision = true;
+    } 
+    else if (HorPos.x + pl->width > mode_info.XResolution) {
+        HorPos.x = mode_info.XResolution - pl->width; 
+        screenCollision = true;
+    }
+    
+    bool collision = false;
+    if(!(screenCollision)){
+        for(size_t i = 0; i < mc->map->count_earth; i++){
+        Earth earth = mc->map->earth[i];
+        Position Ep = earth.position;
+        if(AABB(HorPos, pl->width, pl->height, Ep, earth.width, earth.height)){
+            collision = true;
+            break;
+        }
+    }
     }
 
-    // Screen boundaries
-    if (get_player()->position.x < 0) get_player()->position.x = 0;
-    if (get_player()->position.x + get_player()->width > mode_info.XResolution)
-        get_player()->position.x = mode_info.XResolution - get_player()->width;
+    if (!collision) {
+        pl->position.x = HorPos.x;
+    }
+
+    if(!pl->on_ground){
+        pl->vy +=GRAVITY;
+    }
+
+    if(pl->on_ground && jump){
+        pl->on_ground = false;
+        jump = false;
+        pl->vy = JUMP_VELOCITY;
+    }
+    VerPos.y += pl->vy;
+    bool onGround = false;
+    for(size_t i = 0; i < mc->map->count_earth; i++){
+        Earth earth = mc->map->earth[i];
+        Position Ep = earth.position;
+        if(AABB(VerPos, pl->width, pl->height, Ep, earth.width,earth.height)){
+            onGround = true;
+            pl->on_ground = onGround;
+            pl->vy = 0;
+            break;
+        }
+    }
+
+    if(!onGround){
+        pl->position.y = VerPos.y;
+    }
+
 }
 
 void handle_player_input(uint8_t scan_code[2]) {
@@ -50,10 +93,7 @@ void handle_player_input(uint8_t scan_code[2]) {
                 right_pressed = false;
                 break;
             case 0x48: // Up arrow (jump)
-                if (get_player()->on_ground) {
-                    get_player()->vy = JUMP_VELOCITY;
-                    get_player()->on_ground = false;
-                }
+                jump = true;
                 break;
         }
     } else {
@@ -66,10 +106,7 @@ void handle_player_input(uint8_t scan_code[2]) {
             right_pressed = true;
             break;
         case 0x39: // Jump space
-            if (get_player()->on_ground) {
-                    get_player()->vy = JUMP_VELOCITY;
-                    get_player()->on_ground = false;
-            }
+            jump = true;
             break;
         case 0x9E: // A Break
             left_pressed = false;

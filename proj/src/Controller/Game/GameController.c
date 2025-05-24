@@ -1,6 +1,7 @@
 #include "GameController.h"
 
 void gamecontroller_init(){
+    MapInit();
     Position cur;
     cur.x = mode_info.XResolution/2;
     cur.y = mode_info.YResolution/2;
@@ -9,9 +10,15 @@ void gamecontroller_init(){
     uint16_t height=24;
     uint16_t width=16;
     p.x=mode_info.XResolution / 2;
-    p.y=mode_info.YResolution - 100 - height;
-    bool on_ground = true;
-    ctx.player = new_Player(p,on_ground,width,height, 0, 0);
+    p.y=600;
+    bool on_ground = false;
+    ctx.player = new_Player(p,width,height, on_ground, 0);
+}
+
+void gamecontroller_exit(){
+    delete_Player(ctx.player);
+    delete_Cursor(ctx.cursor);
+    delete_MapController();
 }
 
 Cursor *get_cursor(){

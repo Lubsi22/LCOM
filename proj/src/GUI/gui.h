@@ -6,6 +6,7 @@
 #include "src/Model/Position.h"
 #include "src/Controller/Game/GameController.h"
 #include "src/Controller/Game/PlayerController.h"
+#include "src/Controller/Game/MapController.h"
 #include "src/Model/Elements/player.h"
 #include "src/GUI/map.h"
 #include "src/GUI/sprites.h"

@@ -5,6 +5,7 @@
 #include "CursorController.h"
 #include "PlayerController.h"
 #include "src/GUI/gui.h"
+#include "MapController.h"
 
 typedef struct {
     Cursor *cursor;
@@ -14,6 +15,7 @@ typedef struct {
 static GameContext ctx;
 
 void gamecontroller_init();
+void gamecontroller_exit();
 Cursor *get_cursor();
 Player *get_player();
 

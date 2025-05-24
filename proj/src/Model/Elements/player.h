@@ -10,11 +10,11 @@
 typedef struct {
     Position position;
     int16_t width, height;
-    int16_t vx,vy;
+    int16_t vy;
     bool on_ground;
 } Player;
 
-Player *new_Player(Position position, bool on_ground, int16_t width, int16_t height, int16_t vx, int16_t vy);
+Player *new_Player(Position position, int16_t width, int16_t height, bool on_ground, int16_t vy);
 void delete_Player(Player *p);
 
 Position get_Player_Position(Player *p);
