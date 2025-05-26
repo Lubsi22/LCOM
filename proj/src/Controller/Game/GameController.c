@@ -5,14 +5,12 @@ void gamecontroller_init(){
     Position cur;
     cur.x = mode_info.XResolution/2;
     cur.y = mode_info.YResolution/2;
-    ctx.cursor = new_cursor(cur);
+    ctx.cursor = new_cursor(cur,1,1);
     Position p;
-    uint16_t height=24;
-    uint16_t width=16;
     p.x=mode_info.XResolution / 2;
     p.y=600;
     bool on_ground = false;
-    ctx.player = new_Player(p,width,height, on_ground, 0);
+    ctx.player = new_Player(p,1,1, on_ground, 0);
 }
 
 void gamecontroller_exit(){
@@ -34,12 +32,12 @@ void update_Keyboard(){
 }
 void update_Mouse(){
     mouse_ih();
-    if(!waiting_mouse){
-        waiting_mouse = true;
-        MoveCursor(get_cursor(), get_mouse_reading());
-    }
 }
 void update_Timer(){
+    if(!waiting_mouse){
+        waiting_mouse = true;
+        Update_Mouse(get_cursor());
+    }
     update_player();
     draw();
 }

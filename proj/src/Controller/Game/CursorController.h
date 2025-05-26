@@ -3,8 +3,17 @@
 
 #include "src/include.h"
 #include "src/Model/Elements/Cursor.h"
+#include "src/Controller/Game/MapController.h"
 
+typedef struct{
+   size_t idx;
+   bool collision;
+} CursorController;
+
+
+void Update_Mouse(Cursor *c);
 void MoveCursor(Cursor *c, mouse_reading_t mouse_reading);
+void ButtonPressed(Cursor *c, mouse_reading_t mouse_reading);
 
 
 #endif
