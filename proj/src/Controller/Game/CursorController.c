@@ -9,10 +9,9 @@ static bool AABB(Position p, Position o, int16_t Ow, int16_t Oh) {
   return true;
 }
 
-
-void Update_Mouse(Cursor *c){
-    MoveCursor(c, get_mouse_reading());
-    ButtonPressed(c, get_mouse_reading());
+void Update_Mouse(Cursor *c) {
+  MoveCursor(c, get_mouse_reading());
+  ButtonPressed(c, get_mouse_reading());
 }
 
 void MoveCursor(Cursor *c, mouse_reading_t mouse_reading) {
@@ -49,30 +48,30 @@ void MoveCursor(Cursor *c, mouse_reading_t mouse_reading) {
   }
 }
 
-static CursorController check_collision(const Position pos, const MapController *mc){
-    CursorController cc = {.idx = 0, .collision = false};
-    for (size_t i = 0; i < mc->map->count_earth; i++) {
-      Earth *e = mc->map->earth[i];
-      if (AABB(pos, e->position, e->width, e->height)) {
-        cc.collision = true;
-        cc.idx = i;
-        return cc;
-      }
+static CursorController check_collision(const Position pos, const MapController *mc) {
+  CursorController cc = {.idx = 0, .collision = false};
+  for (size_t i = 0; i < mc->map->count_earth; i++) {
+    Earth *e = mc->map->earth[i];
+    if (AABB(pos, e->position, e->width, e->height)) {
+      cc.collision = true;
+      cc.idx = i;
+      return cc;
     }
-    return cc;
+  }
+  return cc;
 }
 
-static void delete_block(CursorController cc, const MapController *mc){
-if (cc.collision) {
-      delete_Earth(mc->map->earth[cc.idx]);
-      size_t last = mc->map->count_earth;
-      for (size_t j = cc.idx; j < last - 1; ++j) {
-        mc->map->earth[j] = mc->map->earth[j + 1];
-      }
-      mc->map->earth[last - 1] = NULL;
+static bool delete_block(CursorController cc, MapController *mc) {
+  if (cc.collision) {
+    delete(mc, cc.idx);
+    return true;
+  }
+  return false;
+}
 
-      mc->map->count_earth--;
-    }
+static void add_block(Backpack *b,MapController *mc){
+    Earth *e = Backpack_remove(b, get_cursor()->position);
+    add(mc, e);
 }
 
 void ButtonPressed(Cursor *c, mouse_reading_t mouse_reading) {
@@ -80,6 +79,15 @@ void ButtonPressed(Cursor *c, mouse_reading_t mouse_reading) {
   Position pos = c->position;
   if (mouse_reading.elem.lb) {
     CursorController cc = check_collision(pos, mc);
-    delete_block(cc, mc);
+    bool remove = delete_block(cc, mc);
+    if (remove) {
+      Backpack_add(get_player()->backpack);
+    }
+  }
+  else if (mouse_reading.elem.rb) {
+    Backpack *b = get_player()->backpack;
+    if(b->count_Earth > 0){
+        add_block(b, mc);
+    }
   }
 }

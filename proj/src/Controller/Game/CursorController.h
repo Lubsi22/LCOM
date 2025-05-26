@@ -4,6 +4,8 @@
 #include "src/include.h"
 #include "src/Model/Elements/Cursor.h"
 #include "src/Controller/Game/MapController.h"
+#include "src/Controller/Game/GameController.h"
+#include "src/Model/Elements/Backpack.h"
 
 typedef struct{
    size_t idx;

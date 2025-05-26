@@ -2,15 +2,17 @@
 
 void gamecontroller_init(){
     MapInit();
+    
     Position cur;
     cur.x = mode_info.XResolution/2;
     cur.y = mode_info.YResolution/2;
     ctx.cursor = new_cursor(cur,1,1);
+
     Position p;
     p.x=mode_info.XResolution / 2;
     p.y=600;
     bool on_ground = false;
-    ctx.player = new_Player(p,1,1, on_ground, 0);
+    ctx.player = new_Player(p, on_ground);
 }
 
 void gamecontroller_exit(){
