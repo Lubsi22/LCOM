@@ -13,15 +13,15 @@ static bool facing_left = false;
 
 void setup_sprites(){
     cursor1 = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/cursor/Cursor_32.bmp", 0x14C);
-    
+    get_cursor()->width = cursor1->width; get_cursor()->height = cursor1->height;
+
     characterIdle = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Character/Terraria_Idle_32_resized.bmp", 0x14C);
     characterJump = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Character/Terraria_Jump_32_resized.bmp", 0x14C);
     characterWalk[0] = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Character/Terraria_Walk0_32_resized.bmp", 0x14C);
     characterWalk[1] = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Character/Terraria_Walk1_32_resized.bmp", 0x14C);
     characterWalk[2] = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Character/Terraria_Walk2_32_resized.bmp", 0x14C);
 
-    get_player()->height = characterIdle->height; 
-    get_player()->width =characterIdle->width;
+    get_player()->height = characterIdle->height; get_player()->width =characterIdle->width;
 
     W_Dirt = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/Dirt/w-grass_32.bmp", 0x14C);
     Dirt = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/Dirt/dirt_32.bmp", 0x14C);
@@ -45,12 +45,18 @@ void draw_character(Position position) {
     Player *pl = get_player();
 
     // Determine sprite state
-    if (!pl->on_ground) {
-        sprite = characterJump;
-    } else if (left_pressed || right_pressed) {
-        sprite = characterWalk[walk_frame];
+    switch (pl->state) {
+        case PLAYER_JUMPING:
+            sprite = characterJump;
+            break;
+        case PLAYER_WALKING:
+            sprite = characterWalk[walk_frame];
+            break;
+        case PLAYER_IDLE:
+        default:
+            sprite = characterIdle;
+            break;
     }
-
     // Update walk frame if walking on ground
     if (pl->on_ground && (left_pressed || right_pressed)) {
         frame_counter++;
@@ -76,7 +82,7 @@ void draw_character(Position position) {
 
     // Draw (flipped or normal)
     if (facing_left) {
-        vg_draw_sprite_unflipped(sprite);
+        vg_draw_sprite(sprite);
     } else {
         vg_draw_sprite_flipped(sprite);
     }
