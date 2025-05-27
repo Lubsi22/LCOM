@@ -11,7 +11,8 @@ static sprite_t *exitButton = NULL;
 
 
 void setup_sprites() {
-  menuBackground = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/menu_background/menu_background_32.bmp", 0x14C);
+  menuBackground = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/menu_background/menu_back_32.bmp", 0x14C);
+
   playButton = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/buttons/play_32.bmp", 0x14C);
   optionsButton = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/buttons/options_32.bmp", 0x14C);
   exitButton = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/buttons/exit_32.bmp", 0x14C);
@@ -23,7 +24,7 @@ void setup_sprites() {
 
   W_Dirt = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/Dirt/w-grass_32.bmp", 0x14C);
   Dirt = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/Dirt/dirt_32.bmp", 0x14C);
-  
+
   if (menuBackground == NULL) {
     printf("Error loading menuBackground\n");
   }
@@ -40,10 +41,14 @@ void setup_sprites() {
 
 void draw() {
   VG_clear();
-  //draw_bitmaps(); esta a dar merda n sei porquê
+  draw_bitmaps();
   draw_buttons();
   draw_cursor(get_cursor()->position);
   swap_buffers();
+}
+
+void draw_bitmaps() {
+  vg_draw_sprite(menuBackground);
 }
 
 void draw_cursor(Position position){
@@ -68,16 +73,11 @@ void draw_Map(){
     }
   }
 
-void draw_bitmaps() {
-  menuBackground->position.x = 0;
-  menuBackground->position.y = 0;
-  vg_draw_sprite(menuBackground);
-}
 
 void draw_buttons() {
-  Position playButtonPosition = {300, 250};
-  Position optionsButtonPosition = {300, 330};
-  Position exitButtonPosition = {300, 410};
+  Position playButtonPosition = {426, 330};
+  Position optionsButtonPosition = {426, 460};
+  Position exitButtonPosition = {426, 590};
   draw_playButton(playButtonPosition);
   draw_optionsButton(optionsButtonPosition);
   draw_exitButton(exitButtonPosition);
