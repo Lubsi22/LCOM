@@ -36,21 +36,16 @@ void update_Keyboard(){
 void update_Mouse(){
     mouse_ih();
 }
-void update_Timer(){
-    if(!waiting_mouse){
-        waiting_mouse = true;
-        Update_Mouse(get_cursor());
-    }
-<<<<<<< HEAD
-}
+
 void update_Timer(){
     timer_int_handler();
     if(counter_TIMER % 60 == 0) {
         update_map();
     }
-    
-=======
->>>>>>> main
+    if(!waiting_mouse){
+        waiting_mouse = true;
+        Update_Mouse(get_cursor());
+    }
     update_player();
     draw();
 }
