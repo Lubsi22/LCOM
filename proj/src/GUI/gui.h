@@ -12,6 +12,7 @@
 #include "src/GUI/sprites.h"
 #include "src/Model/Elements/Sprite.h"
 #include "src/GUI/bitmap.h"
+#include "src/Controller/VBE/GPU.h"
 
 void setup_sprites();
 void draw();
