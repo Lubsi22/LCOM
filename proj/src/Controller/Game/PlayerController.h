@@ -11,9 +11,9 @@
 #define JUMP_VELOCITY -12
 #define MOVE_SPEED 6
 
-static bool left_pressed = false;
-static bool right_pressed = false;
-static bool jump = false;
+extern bool left_pressed;
+extern bool right_pressed;
+extern bool jump;
 
 void update_player();
 void handle_player_input(uint8_t scan_code[2]);
