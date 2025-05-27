@@ -8,11 +8,18 @@
 #include "src/Model/Position.h"
 #include "src/Model/Elements/Backpack.h"
 
+typedef enum {
+    PLAYER_IDLE,
+    PLAYER_WALKING,
+    PLAYER_JUMPING
+} PlayerState;
+
 typedef struct {
     Position position;
     int16_t width, height;
     int16_t vy;
     bool on_ground;
+    PlayerState state;
     Backpack *backpack;
 } Player;
 

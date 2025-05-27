@@ -104,12 +104,22 @@ void handle_vertical(Player *pl, const MapController *mc) {
 void update_player() {
     Player* pl = get_player();
     MapController *mc = get_MapController();
-    
+   
+    Position last_pos = pl->position;
 
     handle_horizontal(pl, mc);
 
     apply_gravity_and_jump(pl);
     handle_vertical(pl, mc);
+
+    if (pl->position.x != last_pos.x) {
+        pl->state = PLAYER_WALKING;
+    } else if(pl->position.y != last_pos.y){
+        pl->state = PLAYER_JUMPING;
+    }
+    else {
+        pl->state = PLAYER_IDLE;
+    }
 
 }
 

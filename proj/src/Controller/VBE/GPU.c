@@ -98,6 +98,27 @@ int(vg_draw_sprite)(sprite_t *sprite) {
   return 0;
 }
 
+int(vg_draw_sprite_flipped)(sprite_t *sprite) {
+  for (int y = sprite->position.y; y < sprite->position.y + sprite->height; y++) {
+    for (int x = sprite->position.x; x < sprite->position.x + sprite->width; x++) {
+
+      uint8_t *video_map = (uint8_t *) frame_buffer + (y * h_res + x) * bits_per_pixel;
+
+      uint32_t sprite_pos = (sprite->height - 1 - (y - sprite->position.y)) * sprite->width * bits_per_pixel
+                        + (sprite->width - 1 - (x - sprite->position.x)) * bits_per_pixel;
+      if(bits_per_pixel == 4){
+        uint8_t alpha = sprite->video_map[sprite_pos + 3];
+        if (alpha == 0)
+          continue;
+      }
+      if (memcpy(video_map, &sprite->video_map[sprite_pos], bits_per_pixel) == NULL)
+        return 1;
+    }
+  }
+
+  return 0;
+}
+
 int(vg_draw_pixel)(uint16_t x, uint16_t y, uint32_t color) {
 
   if (x >= h_res || y >= v_res)
@@ -181,30 +202,5 @@ uint32_t(B)(uint32_t first) {
   return ((1 << mode_info.BlueMaskSize) - 1) & (first >> mode_info.BlueFieldPosition);
 }
 
-void vg_draw_sprite_flipped(sprite_t *sprite) {
-    uint32_t *data = (uint32_t *)sprite->video_map;
 
-    for (int y = 0; y < sprite->height; y++) {
-        for (int x = 0; x < sprite->width; x++) {
-            int flipped_x = sprite->width - 1 - x;
-            int flipped_y = sprite->height - y;
-            uint32_t color = data[flipped_y * sprite->width + flipped_x];
 
-            vg_draw_pixel(sprite->position.x + x, sprite->position.y + y, color);
-        }
-    }
-}
-
-void vg_draw_sprite_unflipped(sprite_t *sprite) {
-    uint32_t *data = (uint32_t *)sprite->video_map;
-
-    for (int y = 0; y < sprite->height; y++) {
-        for (int x = 0; x < sprite->width; x++) {
-            int flipped_x = sprite->width + x -1;
-            int flipped_y = sprite->height - y;
-            uint32_t color = data[flipped_y * sprite->width + flipped_x];
-
-            vg_draw_pixel(sprite->position.x + x, sprite->position.y + y, color);
-        }
-    }
-}
