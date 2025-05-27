@@ -4,6 +4,10 @@ static sprite_t *cursor1 = NULL;
 static sprite_t *characterFront = NULL;
 static sprite_t *W_Dirt = NULL;
 static sprite_t *Dirt = NULL;
+static sprite_t *Sun_Sprite = NULL;
+static sprite_t *Moon_Sprite = NULL;
+static sprite_t *Cloud_Sprite = NULL;
+
 
 void setup_sprites(){
     cursor1 = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/cursor/Cursor_32.bmp", 0x14C);
@@ -13,6 +17,9 @@ void setup_sprites(){
 
     W_Dirt = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/Dirt/w-grass_32.bmp", 0x14C);
     Dirt = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/Dirt/dirt_32.bmp", 0x14C);
+    Sun_Sprite = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/sun/sun_32.bmp", 0x14C);
+    Moon_Sprite = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/moon/moon_32.bmp", 0x14C);
+    Cloud_Sprite = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/cloud/cloud_32.bmp", 0x14C);
 }
 
 void draw(){
@@ -21,6 +28,7 @@ void draw(){
     draw_character(get_player()->position);
     draw_cursor(get_cursor()->position);
     swap_buffers();
+
 }
 
 void draw_cursor(Position position){
@@ -43,5 +51,12 @@ void draw_Map(){
             vg_draw_sprite(W_Dirt);
         }
     }
+
+    Sun_Sprite->position = mc->map->sun.position;
+    vg_draw_sprite(Sun_Sprite);
+    Moon_Sprite->position = mc->map->moon.position;
+    vg_draw_sprite(Moon_Sprite);
+    Cloud_Sprite->position = mc->map->cloud.position;
+    vg_draw_sprite(Cloud_Sprite);
 }
 

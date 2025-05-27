@@ -10,12 +10,13 @@ typedef struct{
 } MapController;
 
 static MapController *mc;
+static uint32_t Hours;
 
 void MapInit();
 MapController *get_MapController();
 MapController *new_MapController(void);
 void delete_MapController();
-
+void update_map();
 
 
 #endif

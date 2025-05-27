@@ -2,6 +2,7 @@
 
 void MapInit(){
     mc = new_MapController();
+    Hours = 0;
 }
 
 MapController *get_MapController(){
@@ -20,4 +21,28 @@ MapController *new_MapController(void){
 void delete_MapController(){
     delete_Map(mc->map);
     free(mc);
+}
+
+void update_map(){
+    Hours++;
+    if(Hours < 120){
+        mc->map->sun.position.x -= 4;
+        mc->map->sun.position.y -= 4;
+    }
+    else if(Hours < 240){
+        mc->map->sun.position.x -= 4;
+        mc->map->sun.position.y += 4;
+    }
+    else if(Hours < 360){
+        mc->map->sun.position.x += 4;
+        mc->map->sun.position.y += 4;
+    }
+    else if(Hours < 480){
+        mc->map->sun.position.x += 4;
+        mc->map->sun.position.y -= 4;
+    }
+    else{
+        Hours = 0;
+    }
+
 }

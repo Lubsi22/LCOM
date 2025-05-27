@@ -9,5 +9,6 @@
 
 
 extern uint8_t scan_code[2];
+extern int counter_TIMER;
 
 #endif

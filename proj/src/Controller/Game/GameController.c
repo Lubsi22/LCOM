@@ -40,6 +40,10 @@ void update_Mouse(){
     }
 }
 void update_Timer(){
+    timer_int_handler();
+    if(counter_TIMER % 60 == 0) {
+        update_map();
+    }
     update_player();
     draw();
 }

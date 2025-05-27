@@ -30,7 +30,11 @@ SRCS = main.c \
 		sprites.c \
 		player.c \
 		bitmap.c \
-		Earth.c
+		Earth.c \
+		Sun.c \
+		Moon.c \
+		Cloud.c \
+
 
 
 # additional compilation flags

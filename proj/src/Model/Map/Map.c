@@ -15,7 +15,9 @@ Map *new_Map(void){
         return NULL;
     }
     m->count_earth = count;
-
+    m->sun = *new_Sun((Position){.x = mode_info.XResolution - 120, .y = 600}, 120, 121);
+    m->moon = *new_Moon((Position){.x = 0, .y = 0}, 130, 130);
+    m->cloud = *new_Cloud((Position){.x = 0, .y = 0}, 220, 105);
     int idx = 0;
     for(int y = mode_info.YResolution - 32; y >= mode_info.YResolution - 32*3;y -= 32){
         for(int x = 0; x < mode_info.XResolution ; x+= 32 ){
