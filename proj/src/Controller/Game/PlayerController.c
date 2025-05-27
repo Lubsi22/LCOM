@@ -1,5 +1,9 @@
 #include "PlayerController.h"
 
+bool left_pressed = false;
+bool right_pressed = false;
+bool jump = false;
+
 static bool AABB(Position p, int16_t Pw, int16_t Ph, Position o, int16_t Ow, int16_t Oh){
     if((p.x + Pw < o.x) ||(p.x > o.x + Ow)) return false;
     if((p.y+ Ph < o.y) || (p.y > o.y + Oh)) return false;

@@ -180,3 +180,31 @@ uint32_t(G)(uint32_t first) {
 uint32_t(B)(uint32_t first) {
   return ((1 << mode_info.BlueMaskSize) - 1) & (first >> mode_info.BlueFieldPosition);
 }
+
+void vg_draw_sprite_flipped(sprite_t *sprite) {
+    uint32_t *data = (uint32_t *)sprite->video_map;
+
+    for (int y = 0; y < sprite->height; y++) {
+        for (int x = 0; x < sprite->width; x++) {
+            int flipped_x = sprite->width - 1 - x;
+            int flipped_y = sprite->height - y;
+            uint32_t color = data[flipped_y * sprite->width + flipped_x];
+
+            vg_draw_pixel(sprite->position.x + x, sprite->position.y + y, color);
+        }
+    }
+}
+
+void vg_draw_sprite_unflipped(sprite_t *sprite) {
+    uint32_t *data = (uint32_t *)sprite->video_map;
+
+    for (int y = 0; y < sprite->height; y++) {
+        for (int x = 0; x < sprite->width; x++) {
+            int flipped_x = sprite->width + x -1;
+            int flipped_y = sprite->height - y;
+            uint32_t color = data[flipped_y * sprite->width + flipped_x];
+
+            vg_draw_pixel(sprite->position.x + x, sprite->position.y + y, color);
+        }
+    }
+}
