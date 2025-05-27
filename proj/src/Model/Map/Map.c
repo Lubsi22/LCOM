@@ -9,13 +9,17 @@ int Number_block(){
 
 Map *new_Map(void){
     int count = Number_block();
-    Map *m = malloc(sizeof(*m)+ count*sizeof(*m->earth));
+    Map *m = malloc(sizeof(*m));
 
     if( m == NULL){
         return NULL;
     }
     m->count_earth = count;
-
+    m->earth = malloc(count * sizeof(*m->earth));
+    if (!m->earth){
+        free(m);
+        return NULL;
+    }
     int idx = 0;
     for(int y = mode_info.YResolution - 32; y >= mode_info.YResolution - 32*3;y -= 32){
         for(int x = 0; x < mode_info.XResolution ; x+= 32 ){
@@ -28,5 +32,10 @@ Map *new_Map(void){
     return m;
 }
 void delete_Map(Map *m){
+    if (!m) return;
+    for(size_t i = 0; i < m->count_earth; ++i){
+        delete_Earth(m->earth[i]);
+    }
+    free(m->earth);
     free(m);
 }
