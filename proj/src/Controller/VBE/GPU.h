@@ -25,6 +25,7 @@ uint32_t (Blue)(uint32_t first, uint8_t step, unsigned col, unsigned row);
 uint32_t (R)(uint32_t first);
 uint32_t (G)(uint32_t first);
 uint32_t (B)(uint32_t first);
-
+void vg_draw_sprite_flipped(sprite_t *sprite);
+void vg_draw_sprite_unflipped(sprite_t *sprite);
 
 #endif
