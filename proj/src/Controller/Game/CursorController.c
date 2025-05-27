@@ -83,6 +83,7 @@ void ButtonPressed(Cursor *c, mouse_reading_t mouse_reading) {
     if (remove) {
       Backpack_add(get_player()->backpack);
     }
+    check_up(mc);
   }
   else if (mouse_reading.elem.rb) {
     Backpack *b = get_player()->backpack;

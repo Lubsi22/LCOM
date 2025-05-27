@@ -17,6 +17,7 @@ MapController *new_MapController(void);
 void delete_MapController();
 void add(MapController *mc, Earth *e);
 void delete(MapController *mc, size_t idx);
+void check_up(MapController *mc);
 
 
 #endif

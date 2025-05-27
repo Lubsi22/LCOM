@@ -16,6 +16,7 @@ void gamecontroller_init(){
 }
 
 void gamecontroller_exit(){
+    delete_Backpack(ctx.player->backpack);
     delete_Player(ctx.player);
     delete_Cursor(ctx.cursor);
     delete_MapController();
