@@ -11,7 +11,7 @@ typedef struct {
     bool block_up;
 } Earth;
 
-Earth new_Earth(Position position, int16_t width, int16_t height, bool block_up);
-
+Earth *new_Earth(Position position, int16_t width, int16_t height, bool block_up);
+void delete_Earth(Earth *e);
 
 #endif

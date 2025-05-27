@@ -79,11 +79,19 @@ void(VG_clear)() {
 int(vg_draw_sprite)(sprite_t *sprite) {
   for (int y = sprite->position.y; y < sprite->position.y + sprite->height; y++) {
     for (int x = sprite->position.x; x < sprite->position.x + sprite->width; x++) {
+
+
       uint8_t *video_map = (uint8_t *) frame_buffer + (y * h_res + x) * bits_per_pixel;
 
-      for (unsigned int i = 0; i < bits_per_pixel; i++) {
-        video_map[i] = sprite->video_map[(sprite->height - 1 - (y - sprite->position.y)) * sprite->width * bits_per_pixel + (x - sprite->position.x) * bits_per_pixel + i];
+      uint32_t sprite_pos = (sprite->height - 1 - (y - sprite->position.y)) * sprite->width * bits_per_pixel
+                        + (x - sprite->position.x) * bits_per_pixel;
+      if(bits_per_pixel == 4){
+        uint8_t alpha = sprite->video_map[sprite_pos + 3];
+        if (alpha == 0)
+          continue;
       }
+      if (memcpy(video_map, &sprite->video_map[sprite_pos], bits_per_pixel) == NULL)
+        return 1;
     }
   }
 

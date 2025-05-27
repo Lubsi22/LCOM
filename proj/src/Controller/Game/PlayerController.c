@@ -11,72 +11,105 @@ static bool AABB(Position p, int16_t Pw, int16_t Ph, Position o, int16_t Ow, int
     return true;
 }
 
-
-void update_player() {
-    Player* pl = get_player();
-    Position HorPos = pl->position;
-    Position VerPos = pl->position;
-    MapController *mc = get_MapController();
-    if(left_pressed && !right_pressed){
-        HorPos.x -= MOVE_SPEED;
+static Position compute_horizontal_target(const Player *pl) {
+    Position pos = pl->position;
+    if (left_pressed && !right_pressed) {
+        pos.x -= MOVE_SPEED;
+    } else if (!left_pressed && right_pressed) {
+        pos.x += MOVE_SPEED;
     }
-    else if(!left_pressed && right_pressed){
-        HorPos.x += MOVE_SPEED;
+    return pos;
+}
+static bool clamp_horizontal_to_screen(Position *pos, const Player *pl) {
+    bool hit = false;
+    if (pos->x < 0) {
+        pos->x = 0;
+        hit = true;
+    } else if (pos->x + pl->width > mode_info.XResolution) {
+        pos->x = mode_info.XResolution - pl->width;
+        hit = true;
     }
+    return hit;
+}
 
-
-
-    bool screenCollision = false;
-    if (HorPos.x < 0) {
-        HorPos.x = 0;
-        screenCollision = true;
-    } 
-    else if (HorPos.x + pl->width > mode_info.XResolution) {
-        HorPos.x = mode_info.XResolution - pl->width; 
-        screenCollision = true;
-    }
-    
-    bool collision = false;
-    if(!(screenCollision)){
-        for(size_t i = 0; i < mc->map->count_earth; i++){
-        Earth earth = mc->map->earth[i];
-        Position Ep = earth.position;
-        if(AABB(HorPos, pl->width, pl->height, Ep, earth.width, earth.height)){
-            collision = true;
-            break;
+static bool check_horizontal_collision(const Position *pos, const Player *pl, const MapController *mc) {
+    for (size_t i = 0; i < mc->map->count_earth; i++) {
+        Earth *e = mc->map->earth[i];
+        if (AABB(*pos, pl->width, pl->height, e->position, e->width, e->height)) {
+            return true;
         }
     }
-    }
+    return false;
+}
+void handle_horizontal(Player *pl, const MapController *mc) {
+    Position target = compute_horizontal_target(pl);
+    bool screenHit = clamp_horizontal_to_screen(&target, pl);
 
-    if (!collision) {
-        pl->position.x = HorPos.x;
+    if (!screenHit && !check_horizontal_collision(&target, pl, mc)) {
+        pl->position.x = target.x;
     }
+}
 
-    if(!pl->on_ground){
-        pl->vy +=GRAVITY;
+static bool clamp_vertical_to_screen(Position *pos, const Player *pl) {
+    bool hit = false;
+    if (pos->y < 0) {
+        pos->y = 0;
+        hit = true;
+    } else if (pos->y + pl->height > mode_info.YResolution) {
+        pos->y = mode_info.YResolution - pl->height;
+        hit = true;
     }
-
-    if(pl->on_ground && jump){
+    return hit;
+}
+void apply_gravity_and_jump(Player *pl) {
+    if (!pl->on_ground) {
+        pl->vy += GRAVITY;
+    }
+    if (pl->on_ground && jump) {
         pl->on_ground = false;
         jump = false;
         pl->vy = JUMP_VELOCITY;
     }
-    VerPos.y += pl->vy;
-    bool onGround = false;
-    for(size_t i = 0; i < mc->map->count_earth; i++){
-        Earth earth = mc->map->earth[i];
-        Position Ep = earth.position;
-        if(AABB(VerPos, pl->width, pl->height, Ep, earth.width,earth.height)){
-            onGround = true;
-            pl->on_ground = onGround;
-            pl->vy = 0;
+}
+void handle_vertical(Player *pl, const MapController *mc) {
+    Position target = pl->position;
+    target.y += pl->vy;
+    bool hitScreenEdge = clamp_vertical_to_screen(&target, pl);
+     if (hitScreenEdge) {
+         if (pl->vy > 0) {
+            pl->on_ground = true;
+        }
+        pl->vy = 0;
+        pl->position.y = target.y;
+        return;
+    }
+    bool landed = false;
+    for (size_t i = 0; i < mc->map->count_earth; i++) {
+        Earth *e = mc->map->earth[i];
+        if (AABB(target, pl->width, pl->height, e->position, e->width, e->height)) {
+            landed = true;
             break;
         }
     }
 
-    if(!onGround){
-        pl->position.y = VerPos.y;
+    if (landed) {
+        pl->on_ground = true;
+        pl->vy = 0;
+    } else {
+        pl->position.y = target.y;
+        pl->on_ground = false;
     }
+}
+
+void update_player() {
+    Player* pl = get_player();
+    MapController *mc = get_MapController();
+    
+
+    handle_horizontal(pl, mc);
+
+    apply_gravity_and_jump(pl);
+    handle_vertical(pl, mc);
 
 }
 

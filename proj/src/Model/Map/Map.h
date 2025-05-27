@@ -5,7 +5,7 @@
 
 typedef struct {
     size_t count_earth;
-    Earth earth[];
+    Earth **earth;
 
 } Map;
 

@@ -86,11 +86,11 @@ void draw_character(Position position) {
 void draw_Map(){
     MapController *mc = get_MapController();
     for(size_t i = 0; i < mc->map->count_earth; i++){
-        if(mc->map->earth[i].block_up){
-            Dirt->position = mc->map->earth[i].position;
+        if(mc->map->earth[i]->block_up){
+            Dirt->position = mc->map->earth[i]->position;
             vg_draw_sprite(Dirt);
         }else{
-            W_Dirt->position = mc->map->earth[i].position;
+            W_Dirt->position = mc->map->earth[i]->position;
             vg_draw_sprite(W_Dirt);
         }
     }
