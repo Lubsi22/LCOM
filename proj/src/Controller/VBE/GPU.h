@@ -11,6 +11,7 @@ vbe_mode_info_t mode_info;
 int (VG_init)(uint16_t mode);
 int (vg_map)(uint16_t mode);
 void(VG_clear)();
+int(vg_draw_sprite_clipped)(sprite_t *sprite);
 int(vg_draw_sprite)(sprite_t *sprite);
 int (vg_draw_pixel)(uint16_t x, uint16_t y, uint32_t color);
 int (vg_draw_rectangle) (uint16_t x, uint16_t y, uint16_t width, uint16_t height, uint32_t color);

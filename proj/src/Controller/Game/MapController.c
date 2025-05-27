@@ -76,20 +76,20 @@ void check_up(MapController *mc){
 void update_map(){
     Hours++;
     if(Hours < 120){
-        mc->map->sun.position.x -= 4;
-        mc->map->sun.position.y -= 4;
+        mc->map->sun.position.x -= 6;
+        mc->map->sun.position.y -= 6;
     }
     else if(Hours < 240){
-        mc->map->sun.position.x -= 4;
-        mc->map->sun.position.y += 4;
+        mc->map->sun.position.x -= 6;
+        mc->map->sun.position.y += 6;
     }
     else if(Hours < 360){
-        mc->map->sun.position.x += 4;
-        mc->map->sun.position.y += 4;
+        mc->map->sun.position.x += 6;
+        mc->map->sun.position.y += 6;
     }
     else if(Hours < 480){
-        mc->map->sun.position.x += 4;
-        mc->map->sun.position.y -= 4;
+        mc->map->sun.position.x += 6;
+        mc->map->sun.position.y -= 6;
     }
     else{
         Hours = 0;

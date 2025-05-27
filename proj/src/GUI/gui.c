@@ -42,6 +42,14 @@ void draw_character(Position position){
 
 void draw_Map(){
     MapController *mc = get_MapController();
+    
+    Sun_Sprite->position = mc->map->sun.position;
+    vg_draw_sprite_clipped(Sun_Sprite);
+    Moon_Sprite->position = mc->map->moon.position;
+    vg_draw_sprite_clipped(Moon_Sprite);
+    Cloud_Sprite->position = mc->map->cloud.position;
+    vg_draw_sprite_clipped(Cloud_Sprite);
+
     for(size_t i = 0; i < mc->map->count_earth; i++){
         if(mc->map->earth[i]->block_up){
             Dirt->position = mc->map->earth[i]->position;
@@ -52,11 +60,5 @@ void draw_Map(){
         }
     }
 
-    Sun_Sprite->position = mc->map->sun.position;
-    vg_draw_sprite(Sun_Sprite);
-    Moon_Sprite->position = mc->map->moon.position;
-    vg_draw_sprite(Moon_Sprite);
-    Cloud_Sprite->position = mc->map->cloud.position;
-    vg_draw_sprite(Cloud_Sprite);
 }
 
