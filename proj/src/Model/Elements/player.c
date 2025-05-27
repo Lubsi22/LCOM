@@ -1,6 +1,6 @@
 #include "player.h"
 
-Player *new_Player(Position position, bool on_ground, int16_t width, int16_t height, int16_t vx, int16_t vy){
+Player *new_Player(Position position, bool on_ground){
 
     Player *p = malloc(sizeof(*p));
 
@@ -8,11 +8,11 @@ Player *new_Player(Position position, bool on_ground, int16_t width, int16_t hei
         return NULL;
     }
     p->position = position;
+    p->width = 1;
+    p->height = 1;
     p->on_ground = on_ground;
-    p->width = width;
-    p->height = height;
-    p->vx = vx;
-    p->vy = vy;
+    p->vy = 0;
+    p->backpack = new_Backpack(10);
     return p;
 }
 

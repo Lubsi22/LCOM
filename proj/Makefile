@@ -9,6 +9,7 @@ PROG=proj
 .PATH: ${.CURDIR}/src/GUI
 .PATH: ${.CURDIR}/src/Model/Elements
 .PATH: ${.CURDIR}/src/Controller/Game
+.PATH: ${.CURDIR}/src/Model/Map
 
 
 
@@ -24,10 +25,13 @@ SRCS = main.c \
 		CursorController.c \
 		GameController.c \
 		PlayerController.c \
-		map.c \
+		MapController.c \
+		Map.c \
 		sprites.c \
 		player.c \
-		bitmap.c
+		bitmap.c \
+		Earth.c \
+		Backpack.c
 
 
 # additional compilation flags

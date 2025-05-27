@@ -86,6 +86,8 @@ int(proj_main_loop)(){
 
   }
   
+  gamecontroller_exit();
+
   if(vg_exit() != 0) return 1;
 
   if(timer_unsubscribe_int() != 0) return 1;

@@ -10,5 +10,4 @@
 #define VBE_1280 0x11A
 #define VBE_1152 0x14C
 
-
 #endif
