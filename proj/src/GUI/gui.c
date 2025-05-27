@@ -7,10 +7,10 @@ static sprite_t *exitButton = NULL;
 
 void setup_sprites() {
   menuBackground = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/menu_background/menu_background_32.bmp", 0x14C);
-  playButton = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/buttons/play_24.bmp", 0x14C);
-  optionsButton = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/buttons/options_24.bmp", 0x14C);
-  exitButton = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/buttons/exit_24.bmp", 0x14C);
-
+  playButton = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/buttons/play_32.bmp", 0x14C);
+  optionsButton = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/buttons/options_32.bmp", 0x14C);
+  exitButton = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/buttons/exit_32.bmp", 0x14C);
+  
   if (menuBackground == NULL) {
     printf("Error loading menuBackground\n");
   }
@@ -42,6 +42,8 @@ void draw_character(Player *player) {
 }
 
 void draw_bitmaps() {
+  menuBackground->position.x = 0;
+  menuBackground->position.y = 0;
   vg_draw_sprite(menuBackground);
 }
 

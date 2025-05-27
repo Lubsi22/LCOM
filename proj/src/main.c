@@ -42,10 +42,10 @@ int(proj_main_loop)(){
   uint8_t bit_no_keyboard;
   uint8_t bit_no_mouse;
 
-  if (vg_map(VBE_800) != 0)
+  if (vg_map(VBE_1152) != 0)
     return 1;
 
-  if (VG_init(VBE_800) != 0)
+  if (VG_init(VBE_1152) != 0)
     return 1;
 
   if(timer_subscribe_int(&bit_no_timer) != 0) return 1;

@@ -8,7 +8,7 @@
 #define VBE_640 0x110
 #define VBE_800 0x115
 #define VBE_1280 0x11A
-#define VBE_1152 0x11C
+#define VBE_1152 0x14C
 
 
 #endif
