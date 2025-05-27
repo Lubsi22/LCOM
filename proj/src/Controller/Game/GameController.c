@@ -44,6 +44,7 @@ void update_Timer(){
     if(counter_TIMER % 60 == 0) {
         update_map();
     }
+    
     update_player();
     draw();
 }
