@@ -14,7 +14,7 @@ Backpack *new_Backpack(size_t initial_capacity);
 void delete_Backpack(Backpack *b);
 
 void Backpack_add(Backpack *b);
-Earth *Backpack_remove(Backpack *b, Position pos);
+bool Backpack_remove(Backpack *b);
 
 
 #endif

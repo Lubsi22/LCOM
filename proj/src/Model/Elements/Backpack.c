@@ -18,10 +18,10 @@ void Backpack_add(Backpack *b){
     }
     
 }
-Earth *Backpack_remove(Backpack *b, Position pos){
+bool Backpack_remove(Backpack *b){
     if(b->count_Earth > 0){
         b->count_Earth--;
-        return new_Earth(pos,32,32,false);
+        return true;
     }
-    return NULL;
+    return false;
 }
