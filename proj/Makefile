@@ -31,10 +31,14 @@ SRCS = main.c \
 		player.c \
 		bitmap.c \
 		Earth.c \
+<<<<<<< HEAD
 		Sun.c \
 		Moon.c \
 		Cloud.c \
 
+=======
+		Backpack.c
+>>>>>>> main
 
 
 # additional compilation flags

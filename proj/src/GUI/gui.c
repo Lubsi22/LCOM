@@ -11,7 +11,7 @@ static sprite_t *Cloud_Sprite = NULL;
 
 void setup_sprites(){
     cursor1 = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/cursor/Cursor_32.bmp", 0x14C);
-    
+    get_cursor()->width = cursor1->width; get_cursor()->height = cursor1->height;
     characterFront = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Character/Character_32.bmp", 0x14C);
     get_player()->height = characterFront->height; get_player()->width =characterFront->width;
 
@@ -43,11 +43,11 @@ void draw_character(Position position){
 void draw_Map(){
     MapController *mc = get_MapController();
     for(size_t i = 0; i < mc->map->count_earth; i++){
-        if(mc->map->earth[i].block_up){
-            Dirt->position = mc->map->earth[i].position;
+        if(mc->map->earth[i]->block_up){
+            Dirt->position = mc->map->earth[i]->position;
             vg_draw_sprite(Dirt);
         }else{
-            W_Dirt->position = mc->map->earth[i].position;
+            W_Dirt->position = mc->map->earth[i]->position;
             vg_draw_sprite(W_Dirt);
         }
     }
