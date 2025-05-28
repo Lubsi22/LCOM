@@ -1,4 +1,11 @@
 #include "MapController.h"
+#include <math.h>
+
+#define PI 3.14159265
+#define RADIUS ((mode_info.XResolution / 2)+(mode_info.XResolution/12))
+#define CENTER_X ((mode_info.XResolution / 2)- 65)
+#define CENTER_Y (mode_info.YResolution -( mode_info.YResolution / 10))
+#define CLOUD_WIDTH 220
 
 static bool CollisionTop(Position p, int16_t Pw, int16_t Ph, Position o, int16_t Ow, int16_t Oh){
     if(p.y == o.y + Oh) {
@@ -74,26 +81,25 @@ void check_up(MapController *mc){
 }
 
 void update_map(){
-    Hours++;
-    if(Hours < 120){
-        mc->map->sun.position.x -= 6;
-        mc->map->sun.position.y -= 6;
-    }
-    else if(Hours < 240){
-        mc->map->sun.position.x -= 6;
-        mc->map->sun.position.y += 6;
-    }
-    else if(Hours < 360){
-        mc->map->sun.position.x += 6;
-        mc->map->sun.position.y += 6;
-    }
-    else if(Hours < 480){
-        mc->map->sun.position.x += 6;
-        mc->map->sun.position.y -= 6;
-    }
-    else{
-        Hours = 0;
-    }
+    static int Hours = 0;
+    static int cloud_direction = 1; // 1 for right, -1 for left
+    static int cloud_speed = 20; 
+    float angle = (2 * PI * Hours) / 32.0; // 432 steps para um ciclo completo
 
+    mc->map->sun.position.x = CENTER_X - RADIUS * cos(angle);
+    mc->map->sun.position.y = CENTER_Y - RADIUS * sin(angle);
+
+    mc->map->moon.position.x = CENTER_X - RADIUS * cos(angle + PI);
+    mc->map->moon.position.y = CENTER_Y - RADIUS * sin(angle + PI);
+
+    mc->map->cloud.position.x += cloud_speed * cloud_direction;
+
+    // Inverter direção ao bater nas bordas
+    if (mc->map->cloud.position.x <= 0 || 
+        mc->map->cloud.position.x + CLOUD_WIDTH >= mode_info.XResolution) {
+        cloud_direction *= -1;
+    }
+    Hours++;
+    if(Hours >= 32) Hours = 0;
 }
 
