@@ -8,6 +8,7 @@
 #include "src/Controller/Game/PlayerController.h"
 #include "src/Controller/Game/MapController.h"
 #include "src/Model/Elements/player.h"
+#include "src/Model/Elements/BGs.h"
 #include "src/GUI/map.h"
 #include "src/GUI/sprites.h"
 #include "src/Model/Elements/Sprite.h"
@@ -18,6 +19,6 @@ void draw();
 void draw_cursor(Position position);
 void draw_character(Position position);
 void draw_Map();
-
+extern BG bg;
 
 #endif

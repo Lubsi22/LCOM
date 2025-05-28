@@ -2,7 +2,10 @@
 #define _MAP_CONTROLLER_H_
 
 #include "src/include.h"
+#include "src/Model/Elements/Bgs.h"
 #include "src/Model/Map/Map.h"
+
+extern BG bg;
 
 typedef struct{
     Map *map;
