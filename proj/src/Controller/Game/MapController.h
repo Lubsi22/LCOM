@@ -18,6 +18,6 @@ void delete_MapController();
 void add(MapController *mc, Earth *e);
 void delete(MapController *mc, size_t idx);
 void check_up(MapController *mc);
-
+Player* get_player();
 
 #endif
