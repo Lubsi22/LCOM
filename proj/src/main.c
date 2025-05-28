@@ -53,11 +53,11 @@ int(proj_main_loop)() {
     return 1;
   if (mouse_subscribe_int(&bit_no_mouse) != 0)
     return 1;
-  printf("not step");
+  
   gamecontroller_init();
-  printf("init");
+  
   setup_sprites();
-  printf("stetup");
+  
 
   while (gamestate != EXIT_STATE) { /* You may want to use a different condition */
     /* Get a request message. */

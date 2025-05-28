@@ -2,7 +2,6 @@
 
 static sprite_t *cursor1 = NULL;
 static sprite_t *characterIdle = NULL;
-static sprite_t *characterFront = NULL;
 static sprite_t *characterJump = NULL;
 static sprite_t *characterWalk[3] = {NULL}; // 3 images
 static sprite_t *W_Dirt = NULL;
@@ -24,7 +23,6 @@ void setup_sprites() {
   get_cursor()->width = cursor1->width;
   get_cursor()->height = cursor1->height;
 
-  characterFront = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Character/Character_32.bmp", 0x14C);
   characterIdle = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Character/Terraria_Idle_32_resized.bmp", 0x14C);
   characterJump = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Character/Terraria_Jump_32_resized.bmp", 0x14C);
   characterWalk[0] = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Character/Terraria_Walk0_32_resized.bmp", 0x14C);
@@ -62,13 +60,12 @@ void draw() {
 
   switch (gamestate) {
     case MENU_STATE:
-      printf("here");
       draw_menu();
       break;
 
     case GAME_STATE:
-      get_player()->height = characterFront->height;
-      get_player()->width = characterFront->width;
+      get_player()->height = characterIdle->height;
+      get_player()->width = characterIdle->width;
       draw_game();
       break;
 
