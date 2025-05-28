@@ -1,7 +1,7 @@
 #include "src/Model/Map/Map.h"
 
 int Number_block(){
-    
+
     int n = 3*(mode_info.XResolution/32);
 
     return n;
@@ -18,6 +18,13 @@ Map *new_Map(void){
     m->count_trees = 3; 
     m->trees = malloc(m->count_trees * sizeof(*m->trees));
     m->earth = malloc(count * sizeof(*m->earth));
+
+    Position p;
+    p.x = mode_info.XResolution / 2;
+    p.y= 600;
+    bool on_ground = false;
+
+    m->player = new_Player(p, on_ground);
     if (!m->earth){
         free(m);
         return NULL;

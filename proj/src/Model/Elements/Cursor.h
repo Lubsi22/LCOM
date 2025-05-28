@@ -16,6 +16,4 @@ void delete_Cursor(Cursor *c);
 
 Position get_position(Cursor *c);
 
-
-
 #endif
