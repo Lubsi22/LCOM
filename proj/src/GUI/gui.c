@@ -42,25 +42,23 @@ void draw_cursor(Position position){
 
 void draw_character(Position position) {
     sprite_t *sprite = characterIdle;
-    Player *pl = get_player();
+    //Player *pl = get_player();
 
-    // Determine sprite state
-    switch (pl->state) {
-        case PLAYER_JUMPING:
-            sprite = characterJump;
-            break;
-        case PLAYER_WALKING:
-            sprite = characterWalk[walk_frame];
-            break;
-        case PLAYER_IDLE:
-        default:
-            sprite = characterIdle;
-            break;
+    static Position last_pos = {0, 0};
+
+    // Determine sprite state using position delta
+    if (position.y != last_pos.y) {
+        sprite = characterJump;
+    } else if (position.x != last_pos.x) {
+        sprite = characterWalk[walk_frame];
+    } else {
+        sprite = characterIdle;
     }
-    // Update walk frame if walking on ground
-    if (pl->on_ground && (left_pressed || right_pressed)) {
+
+    // Update walk frame if walking on same y-level
+    if (position.y == last_pos.y && (left_pressed || right_pressed)) {
         frame_counter++;
-        if (frame_counter >= 10) { // modify value to adjust speed
+        if (frame_counter >= 10) {
             walk_frame = (walk_frame + 1) % 3;
             frame_counter = 0;
         }
@@ -69,7 +67,7 @@ void draw_character(Position position) {
         frame_counter = 0;
     }
 
-    // Direction (update facing)
+    // Direction
     if (left_pressed && !right_pressed) {
         facing_left = true;
     }
@@ -86,6 +84,9 @@ void draw_character(Position position) {
     } else {
         vg_draw_sprite_flipped(sprite);
     }
+
+    // Store current position for next comparison
+    last_pos = position;
 }
 
 
