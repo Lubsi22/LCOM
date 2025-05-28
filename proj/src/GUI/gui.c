@@ -24,14 +24,13 @@ void setup_sprites(){
     Sun_Sprite = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/sun/sun_32.bmp", 0x14C);
     Moon_Sprite = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/moon/moon_32.bmp", 0x14C);
     Cloud_Sprite = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/cloud/cloud_32.bmp", 0x14C);
-    BgDay = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/background/bgday/bgday_32.bmp", 0x14C);
-    BgNight = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/background/bgnight/bgnight_32.bmp", 0x14C);
-    BgSet = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/background/bgset/bgset_32.bmp", 0x14C);
-    BgDay = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/background/bgday/bgday_32.bmp", 0x14C);
-    BgRise = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/background/bgrise/bgrise_32.bmp", 0x14C);
+    BgDay = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/background/bgday/bg-day_32.bmp", 0x14C);
+    BgNight = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/background/bgnight/bg-night_32.bmp", 0x14C);
+    BgSet = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/background/bgset/bg-set_32.bmp", 0x14C);
+    BgRise = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/background/bgrise/bg-sunrise_32.bmp", 0x14C);
 
 
-    
+
 }
 
 void draw(){
@@ -88,4 +87,3 @@ void draw_Map(){
     }
 
 }
-

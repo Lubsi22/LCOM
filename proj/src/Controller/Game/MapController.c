@@ -67,7 +67,7 @@ void check_up(MapController *mc){
         mc->map->earth[i]->block_up = false;
     }
 
-    
+
     for(size_t i = 0; i< count -1; i++){
         Earth *e1 = mc->map->earth[i];
 
@@ -85,7 +85,7 @@ void check_up(MapController *mc){
 void update_map(){
     static int Hours = 0;
     static int cloud_direction = 1; // 1 for right, -1 for left
-    static int cloud_speed = 20; 
+    static int cloud_speed = 20;
     float angle = (2 * PI * Hours) / 480.0; // 480 steps para um ciclo completo
 
     mc->map->sun.position.x = CENTER_X - RADIUS * cos(angle);
@@ -97,7 +97,7 @@ void update_map(){
     mc->map->cloud.position.x += cloud_speed * cloud_direction;
 
     // Inverter direção ao bater nas bordas
-    if (mc->map->cloud.position.x <= 0 || 
+    if (mc->map->cloud.position.x <= 0 ||
         mc->map->cloud.position.x + CLOUD_WIDTH >= mode_info.XResolution) {
         cloud_direction *= -1;
     }
@@ -116,4 +116,3 @@ void update_map(){
     }
     if(Hours >= 480) Hours = 0;
 }
-
