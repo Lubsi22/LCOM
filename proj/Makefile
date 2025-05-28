@@ -27,11 +27,11 @@ SRCS = main.c \
 		PlayerController.c \
 		MapController.c \
 		Map.c \
-		sprites.c \
 		player.c \
 		bitmap.c \
 		Earth.c \
-		Backpack.c
+		Backpack.c \
+		Tree.c\
 
 
 # additional compilation flags

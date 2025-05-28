@@ -6,6 +6,7 @@ static sprite_t *characterJump = NULL;
 static sprite_t *characterWalk[3] = {NULL}; // 3 images
 static sprite_t *W_Dirt = NULL;
 static sprite_t *Dirt = NULL;
+static sprite_t *TreeFinalStage = NULL;
 
 static int walk_frame = 0;
 static int frame_counter = 0;
@@ -25,6 +26,8 @@ void setup_sprites(){
 
     W_Dirt = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/Dirt/w-grass_32.bmp", 0x14C);
     Dirt = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/Dirt/dirt_32.bmp", 0x14C);
+
+    TreeFinalStage = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/Tree/Tree_32.bmp", 0x14C);
 }
 
 void draw(){
@@ -91,6 +94,16 @@ void draw_character(Position position) {
 
 void draw_Map(){
     MapController *mc = get_MapController();
+    for(size_t i = 0; i < mc->map->count_trees; i++){
+        if(mc->map->trees[i]->block_up){
+            TreeFinalStage->position = mc->map->trees[i]->position;
+            vg_draw_sprite(TreeFinalStage);
+        }else{
+            TreeFinalStage->position = mc->map->trees[i]->position;
+            vg_draw_sprite(TreeFinalStage);
+        }
+    }
+
     for(size_t i = 0; i < mc->map->count_earth; i++){
         if(mc->map->earth[i]->block_up){
             Dirt->position = mc->map->earth[i]->position;

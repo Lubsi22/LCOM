@@ -2,9 +2,12 @@
 #define _MAP_H_
 
 #include "src/Model/Elements/Earth.h"
+#include "src/Model/Elements/Tree.h"
 
 typedef struct {
     size_t count_earth;
+    size_t count_trees;
+    Tree **trees;
     Earth **earth;
 
 } Map;

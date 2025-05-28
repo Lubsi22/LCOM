@@ -8,8 +8,6 @@
 #include "src/Controller/Game/PlayerController.h"
 #include "src/Controller/Game/MapController.h"
 #include "src/Model/Elements/player.h"
-#include "src/GUI/map.h"
-#include "src/GUI/sprites.h"
 #include "src/Model/Elements/Sprite.h"
 #include "src/GUI/bitmap.h"
 #include "src/Controller/VBE/GPU.h"

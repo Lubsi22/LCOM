@@ -15,6 +15,8 @@ Map *new_Map(void){
         return NULL;
     }
     m->count_earth = count;
+    m->count_trees = 3; 
+    m->trees = malloc(m->count_trees * sizeof(*m->trees));
     m->earth = malloc(count * sizeof(*m->earth));
     if (!m->earth){
         free(m);
@@ -28,11 +30,18 @@ Map *new_Map(void){
         }
     }
 
-
+    int tree_count = 0;
+    m->trees[tree_count++] = new_Tree((Position){.x = 0, .y = mode_info.YResolution - 32*3 - 120}, false );
+    m->trees[tree_count++] = new_Tree((Position){.x = mode_info.XResolution - 64, .y = mode_info.YResolution - 32*3 - 120}, false);
+    m->trees[tree_count++] = new_Tree((Position){.x = mode_info.XResolution / 2 - 64, .y = mode_info.YResolution - 32*3 - 120}, false );
     return m;
 }
 void delete_Map(Map *m){
     if (!m) return;
+    for(size_t i = 0; i < m->count_trees; ++i){
+        delete_Tree(m->trees[i]);
+    }
+
     for(size_t i = 0; i < m->count_earth; ++i){
         delete_Earth(m->earth[i]);
     }

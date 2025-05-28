@@ -9,8 +9,16 @@ static bool Remove_Block(Position p, Position o, int16_t Ow, int16_t Oh) {
   return true;
 }
 
+static bool AABB(Position p, int16_t Pw, int16_t Ph, Position o, int16_t Ow, int16_t Oh){
+    if((p.x + Pw < o.x) ||(p.x > o.x + Ow)) return false;
+    if((p.y+ Ph < o.y) || (p.y > o.y + Oh)) return false;
+
+    return true;
+}
+
 void Update_Mouse(Cursor *c) {
   MoveCursor(c, get_mouse_reading());
+
   ButtonPressed(c, get_mouse_reading());
 }
 
@@ -95,6 +103,8 @@ static void add_block(Backpack *b, MapController *mc) {
   Position aligned_pos;
   aligned_pos.x = (get_cursor()->position.x / 32) * 32;
   aligned_pos.y = (get_cursor()->position.y / 32) * 32;
+  if(AABB(aligned_pos, 32, 32, get_player()->position, get_player()->width, get_player()->height))
+    return;
   if (!can_place_block(aligned_pos, mc))
     return;
   Earth *e = new_Earth(aligned_pos, 32, 32, false);
