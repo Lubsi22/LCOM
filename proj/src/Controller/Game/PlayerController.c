@@ -108,7 +108,6 @@ void update_player() {
     Position last_pos = pl->position;
 
     handle_horizontal(pl, mc);
-
     apply_gravity_and_jump(pl);
     handle_vertical(pl, mc);
 
@@ -120,7 +119,6 @@ void update_player() {
     else {
         pl->state = PLAYER_IDLE;
     }
-
 }
 
 void handle_player_input(uint8_t scan_code[2]) {
