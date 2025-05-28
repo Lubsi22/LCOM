@@ -68,7 +68,7 @@ void draw() {
 
 void draw_menu() {
   VG_clear();
-  //draw_bitmaps();
+  draw_bitmaps();
   draw_buttons();
 }
 

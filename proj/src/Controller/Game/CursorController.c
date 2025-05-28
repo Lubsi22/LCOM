@@ -106,14 +106,15 @@ static void add_block(Backpack *b, MapController *mc, Cursor *c) {
 void ButtonPressed(Cursor *c, mouse_reading_t mouse_reading) {
   Position pos = c->position;
   if (gamestate == MENU_STATE) {
-
-    Position playButtonPosition = {426, 330};
-    // Position optionsButtonPosition = {426, 460};
-    // Position exitButtonPosition = {426, 590};
+    if(mouse_reading.elem.lb){
+      Position playButtonPosition = {426, 330};
+     // Position optionsButtonPosition = {426, 460};
+      // Position exitButtonPosition = {426, 590};
 
     if (Remove_Block(pos, playButtonPosition,200, 65)){
       gamestate=GAME_STATE;
       MapInit();
+    }
     }
   }
   else {
