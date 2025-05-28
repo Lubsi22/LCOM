@@ -9,6 +9,12 @@
 #include "src/GUI/sprites.h"
 #include "src/Model/Elements/Sprite.h"
 #include "src/GUI/bitmap.h"
+extern sprite_t *playButton;
+extern sprite_t *optionsButton;
+extern sprite_t *exitButton;
+extern Position playButtonPosition;
+extern Position optionsButtonPosition;
+extern Position exitButtonPosition;
 
 void setup_sprites();
 void draw();
@@ -18,7 +24,8 @@ void draw_optionsButton(Position position);
 void draw_exitButton(Position position);
 void draw_cursor(Position position);
 void draw_character(Position position);
-void draw_bitmaps();
-void draw_Map();
+bool is_button_clicked(sprite_t *button, Position buttonPos);
+  void draw_bitmaps();
+  void draw_Map();
 
 #endif

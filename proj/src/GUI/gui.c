@@ -5,10 +5,12 @@ static sprite_t *characterFront = NULL;
 static sprite_t *W_Dirt = NULL;
 static sprite_t *Dirt = NULL;
 static sprite_t *menuBackground = NULL;
-static sprite_t *playButton = NULL;
-static sprite_t *optionsButton = NULL;
-static sprite_t *exitButton = NULL;
-
+sprite_t *playButton = NULL;
+sprite_t *optionsButton = NULL;
+sprite_t *exitButton = NULL;
+Position playButtonPosition = {426, 330};
+Position optionsButtonPosition = {426, 460};
+Position exitButtonPosition = {426, 590};
 
 void setup_sprites() {
   menuBackground = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/menu_background/menu_back_32.bmp", 0x14C);
@@ -18,9 +20,9 @@ void setup_sprites() {
   exitButton = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/buttons/exit_32.bmp", 0x14C);
 
   cursor1 = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/cursor/Cursor_32.bmp", 0x14C);
-  get_cursor()->width = cursor1->width; get_cursor()->height = cursor1->height;
+  get_cursor()->width = cursor1->width;
+  get_cursor()->height = cursor1->height;
   characterFront = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Character/Character_32.bmp", 0x14C);
-  get_player()->height = characterFront->height; get_player()->width =characterFront->width;
 
   W_Dirt = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/Dirt/w-grass_32.bmp", 0x14C);
   Dirt = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/Dirt/dirt_32.bmp", 0x14C);
@@ -40,10 +42,40 @@ void setup_sprites() {
 }
 
 void draw() {
-  VG_clear();
-  draw_bitmaps();
-  draw_buttons();
+
+  switch (gamestate) {
+    case MENU_STATE:
+    draw_menu();
+    printf("here");
+    break;
+
+    case GAME_STATE:
+    get_player()->height = characterFront->height;
+    get_player()->width = characterFront->width;
+    draw_game();
+    break;
+
+    case OPTIONS_STATE:
+    break;
+
+    case EXIT_STATE:
+    break;
+  }
+
   draw_cursor(get_cursor()->position);
+  swap_buffers();
+}
+
+void draw_menu() {
+  VG_clear();
+  //draw_bitmaps();
+  draw_buttons();
+}
+
+void draw_game() {
+  VG_clear();
+  draw_Map();
+  draw_character(get_player()->position);
   swap_buffers();
 }
 
@@ -51,33 +83,30 @@ void draw_bitmaps() {
   vg_draw_sprite(menuBackground);
 }
 
-void draw_cursor(Position position){
-    cursor1->position = position;
-    vg_draw_sprite(cursor1);
+void draw_cursor(Position position) {
+  cursor1->position = position;
+  vg_draw_sprite(cursor1);
 }
-void draw_character(Position position){
-    characterFront->position = position;
-    vg_draw_sprite(characterFront);
+void draw_character(Position position) {
+  characterFront->position = position;
+  vg_draw_sprite(characterFront);
 }
 
-void draw_Map(){
-    MapController *mc = get_MapController();
-    for(size_t i = 0; i < mc->map->count_earth; i++){
-        if(mc->map->earth[i]->block_up){
-            Dirt->position = mc->map->earth[i]->position;
-            vg_draw_sprite(Dirt);
-        }else{
-            W_Dirt->position = mc->map->earth[i]->position;
-            vg_draw_sprite(W_Dirt);
-        }
+void draw_Map() {
+  MapController *mc = get_MapController();
+  for (size_t i = 0; i < mc->map->count_earth; i++) {
+    if (mc->map->earth[i]->block_up) {
+      Dirt->position = mc->map->earth[i]->position;
+      vg_draw_sprite(Dirt);
+    }
+    else {
+      W_Dirt->position = mc->map->earth[i]->position;
+      vg_draw_sprite(W_Dirt);
     }
   }
-
+}
 
 void draw_buttons() {
-  Position playButtonPosition = {426, 330};
-  Position optionsButtonPosition = {426, 460};
-  Position exitButtonPosition = {426, 590};
   draw_playButton(playButtonPosition);
   draw_optionsButton(optionsButtonPosition);
   draw_exitButton(exitButtonPosition);
@@ -96,4 +125,14 @@ void draw_optionsButton(Position position) {
 void draw_exitButton(Position position) {
   exitButton->position = position;
   vg_draw_sprite(exitButton);
+}
+
+bool is_button_clicked(sprite_t *button, Position buttonPos) {
+  Cursor *cursor = get_cursor();
+  return (
+    //ouse_reading.elem.lb &&
+    cursor->position.x >= buttonPos.x &&
+    cursor->position.x <= buttonPos.x + button->width &&
+    cursor->position.y >= buttonPos.y &&
+    cursor->position.y <= buttonPos.y + button->height);
 }

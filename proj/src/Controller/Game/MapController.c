@@ -15,6 +15,10 @@ void MapInit(){
     check_up(mc);
 }
 
+Player* get_player(){
+    return mc->map->player;
+}
+
 MapController *get_MapController(){
     return mc;
 }
@@ -58,7 +62,7 @@ void check_up(MapController *mc){
         mc->map->earth[i]->block_up = false;
     }
 
-    
+
     for(size_t i = 0; i< count -1; i++){
         Earth *e1 = mc->map->earth[i];
 
@@ -72,5 +76,3 @@ void check_up(MapController *mc){
         }
     }
 }
-
-

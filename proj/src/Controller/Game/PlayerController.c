@@ -98,9 +98,8 @@ void handle_vertical(Player *pl, const MapController *mc) {
 }
 
 void update_player() {
-    Player* pl = get_player();
     MapController *mc = get_MapController();
-    
+    Player *pl = mc->map->player;
 
     handle_horizontal(pl, mc);
 
@@ -153,4 +152,3 @@ void handle_player_input(uint8_t scan_code[2]) {
     }
 
 }
-
