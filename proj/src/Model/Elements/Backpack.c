@@ -68,6 +68,7 @@ ItemType elementType_to_itemType(ElementType etype) {
     switch (etype) {
         case ELEMENT_EARTH: return ITEM_EARTH;
         case ELEMENT_TREE: return ITEM_WOOD;
+        case ELEMENT_WOOD: return ITEM_WOOD;
         default: return ITEM_NONE;
     }
 }
@@ -75,8 +76,8 @@ ItemType elementType_to_itemType(ElementType etype) {
 ElementType itemType_to_elementType(ItemType itype) {
     switch (itype) {
         case ITEM_EARTH: return ELEMENT_EARTH;
-        case ITEM_WOOD: return ELEMENT_TREE;
-        default: return ELEMENT_EARTH;
+        case ITEM_WOOD: return ELEMENT_WOOD;
+        default: return ELEMENT_NONE;
     }
 }
 

@@ -74,13 +74,39 @@ static bool delete_block(CursorController cc, MapController *mc) {
 bool can_place_block(Position pos, MapController *mc) {
   if (pos.y + 32 >= mode_info.YResolution)
     return true;
+
   for (size_t i = 0; i < mc->map->count_elements; i++) {
     Element *e = mc->map->elements[i];
-    if (
-      (e->position.x == pos.x && e->position.y == pos.y + 32) ||
-      (e->position.x == pos.x && e->position.y == pos.y - 32) ||
-      (e->position.x == pos.x - 32 && e->position.y == pos.y) ||
-      (e->position.x == pos.x + 32 && e->position.y == pos.y)) {
+    
+    
+    if (pos.x < e->position.x + e->width &&
+        pos.x + 32 > e->position.x &&
+        pos.y < e->position.y + e->height &&
+        pos.y + 30 > e->position.y) {
+      return false;
+    }
+  }
+
+  for (size_t i = 0; i < mc->map->count_elements; i++) {
+    Element *e = mc->map->elements[i];
+    
+    bool adjacent_left = (pos.x + 32 == e->position.x && 
+                         pos.y < e->position.y + e->height && 
+                         pos.y + 32 > e->position.y);
+                         
+    bool adjacent_right = (pos.x == e->position.x + e->width && 
+                          pos.y < e->position.y + e->height && 
+                          pos.y + 32 > e->position.y);
+                          
+    bool adjacent_top = (pos.y + 32 == e->position.y && 
+                        pos.x < e->position.x + e->width && 
+                        pos.x + 32 > e->position.x);
+                        
+    bool adjacent_bottom = (pos.y == e->position.y + e->height && 
+                           pos.x < e->position.x + e->width && 
+                           pos.x + 32 > e->position.x);
+
+    if (adjacent_left || adjacent_right || adjacent_top || adjacent_bottom) {
       return true;
     }
   }
@@ -100,7 +126,20 @@ static void add_block(Backpack *b, MapController *mc, Cursor *c) {
     return;
     
   ElementType elem_type = itemType_to_elementType(type);
-  Element *e = new_Element(elem_type, aligned_pos, 32, 32, false);
+  Element *e = NULL;
+  if(elem_type == ELEMENT_TREE){
+    e = new_Element(elem_type, aligned_pos, 64, 120, false);
+    e->data.tree.growth_stage = TREE_SAPPLING;
+  }
+  else if(elem_type == ELEMENT_EARTH){
+    e = new_Element(elem_type, aligned_pos, 32, 32, false);
+  }
+  else if(elem_type == ELEMENT_WOOD){
+    e = new_Element(elem_type, aligned_pos, 32, 32, false);
+  }
+  else {
+    return;
+  }
   
   backpack_use_selected(b);
   add(mc, e->type, e->position, e->width, e->height, e->block_up);

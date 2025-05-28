@@ -11,12 +11,15 @@ static sprite_t *Tree_sappling = NULL;
 static sprite_t *Tree_Growing = NULL;
 static sprite_t *Tree_Adult = NULL;
 static sprite_t *menuBackground = NULL;
+static sprite_t *Wood = NULL;
+
 sprite_t *playButton = NULL;
 sprite_t *optionsButton = NULL;
 sprite_t *exitButton = NULL;
 Position playButtonPosition = {426, 330};
 Position optionsButtonPosition = {426, 460};
 Position exitButtonPosition = {426, 590};
+
 
 static int walk_frame = 0;
 static int frame_counter = 0;
@@ -50,6 +53,8 @@ void setup_sprites() {
   Tree_Growing = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/Tree/Tree_32.bmp", 0x14C);
   Tree_Adult = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/Tree/Tree_adult_32.bmp", 0x14C);
   HotbarSprite = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Hotbar/Hotbar_32.bmp", 0x14C);
+
+  Wood = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/Wood/Wood_32.bmp", 0x14C);
 
   if (menuBackground == NULL) {
     printf("Error loading menuBackground\n");
@@ -171,9 +176,9 @@ void draw_hotbar(Backpack *b) {
       vg_draw_sprite(Dirt);
       break;
     case ITEM_WOOD:
-      W_Dirt->position.x = i*48 + HotbarSprite->position.x + 8;
-      W_Dirt->position.y = HotbarSprite->position.y + 8;
-      vg_draw_sprite(W_Dirt);
+      Wood->position.x = i*48 + HotbarSprite->position.x + 8;
+      Wood->position.y = HotbarSprite->position.y + 8;
+      vg_draw_sprite(Wood);
       break;
     default:
       break;
@@ -232,6 +237,10 @@ void draw_Map(){
                     Tree_Adult->position = e->position;
                     vg_draw_sprite(Tree_Adult);
                 }
+                break;
+            case ELEMENT_WOOD:
+                Wood->position = e->position;
+                vg_draw_sprite(Wood);
                 break;
             default:
                 break;
