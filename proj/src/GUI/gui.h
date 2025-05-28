@@ -25,7 +25,8 @@ void draw_exitButton(Position position);
 void draw_cursor(Position position);
 void draw_character(Position position);
 bool is_button_clicked(sprite_t *button, Position buttonPos);
-  void draw_bitmaps();
-  void draw_Map();
+void draw_hotbar(Backpack *b);
+void draw_bitmaps();
+void draw_Map();
 
 #endif

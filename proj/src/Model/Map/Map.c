@@ -14,10 +14,8 @@ Map *new_Map(void){
     if( m == NULL){
         return NULL;
     }
-    m->count_earth = count;
-    m->count_trees = 3; 
-    m->trees = malloc(m->count_trees * sizeof(*m->trees));
-    m->earth = malloc(count * sizeof(*m->earth));
+    m->count_elements = count + 3;
+    m->elements = malloc(m->count_elements * sizeof(*m->elements));
 
     Position p;
     p.x = mode_info.XResolution / 2;
@@ -25,7 +23,7 @@ Map *new_Map(void){
     bool on_ground = false;
 
     m->player = new_Player(p, on_ground);
-    if (!m->earth){
+    if (!m->elements){
         free(m);
         return NULL;
     }
@@ -33,25 +31,21 @@ Map *new_Map(void){
     for(int y = mode_info.YResolution - 32; y >= mode_info.YResolution - 32*3;y -= 32){
         for(int x = 0; x < mode_info.XResolution ; x+= 32 ){
             Position p = {.x = x, .y = y};
-            m->earth[idx++] = new_Earth(p, 32, 32, false);
+            m->elements[idx++] = new_Element(ELEMENT_EARTH, p, 32, 32, false);
         }
     }
 
-    int tree_count = 0;
-    m->trees[tree_count++] = new_Tree((Position){.x = 0, .y = mode_info.YResolution - 32*3 - 120}, false );
-    m->trees[tree_count++] = new_Tree((Position){.x = mode_info.XResolution - 64, .y = mode_info.YResolution - 32*3 - 120}, false);
-    m->trees[tree_count++] = new_Tree((Position){.x = mode_info.XResolution / 2 - 64, .y = mode_info.YResolution - 32*3 - 120}, false );
+    m->elements[idx++] = new_Element(ELEMENT_TREE, (Position){.x = 0, .y = mode_info.YResolution - 32*3 -120}, 64, 120, false);
+    m->elements[idx++] = new_Element(ELEMENT_TREE , (Position){.x = mode_info.XResolution - 64, .y = mode_info.YResolution - 32*3 -120}, 64, 120, false);  
+    m->elements[idx++] = new_Element(ELEMENT_TREE ,(Position){.x = mode_info.XResolution / 2 , .y = mode_info.YResolution - 32*3 -120}, 64, 120, false);
     return m;
 }
 void delete_Map(Map *m){
     if (!m) return;
-    for(size_t i = 0; i < m->count_trees; ++i){
-        delete_Tree(m->trees[i]);
+    delete_Player(m->player);
+    for(size_t i = 0; i < m->count_elements; i++) {
+        delete_Element(m->elements[i]);
     }
-
-    for(size_t i = 0; i < m->count_earth; ++i){
-        delete_Earth(m->earth[i]);
-    }
-    free(m->earth);
+    free(m->elements);
     free(m);
 }

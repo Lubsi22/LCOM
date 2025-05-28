@@ -37,38 +37,42 @@ void delete_MapController(){
     free(mc);
 }
 
-void add(MapController *mc, Earth *e){
-    size_t last = mc->map->count_earth;
-    mc->map->count_earth++;
-    mc->map->earth = realloc(mc->map->earth , last*sizeof(*mc->map->earth));
-    mc->map->earth[last] = e;
+void add(MapController *mc, ElementType type , Position position, int16_t width, int16_t height, bool block_up){
+    size_t last = mc->map->count_elements;
+    mc->map->count_elements++;
+    mc->map->elements = realloc(mc->map->elements, last * sizeof(*mc->map->elements));
+    mc->map->elements[last] = new_Element(type, position, width, height, block_up);
 }
 
 void delete(MapController *mc, size_t idx){
-    delete_Earth(mc->map->earth[idx]);
-    size_t last = mc->map->count_earth;
-    for (size_t j = idx; j < last - 1; ++j) {
-      mc->map->earth[j] = mc->map->earth[j + 1];
+    if (idx >= mc->map->count_elements) {
+        return;
     }
-    mc->map->earth[last - 1] = NULL;
 
-    mc->map->count_earth--;
+    delete_Element(mc->map->elements[idx]);
+
+    for (size_t i = idx; i < mc->map->count_elements - 1; i++) {
+        mc->map->elements[i] = mc->map->elements[i + 1];
+    }
+
+    mc->map->count_elements--;
+    mc->map->elements = realloc(mc->map->elements, mc->map->count_elements * sizeof(*mc->map->elements));
 }
 
 void check_up(MapController *mc){
-    size_t count = mc->map->count_earth;
+    size_t count = mc->map->count_elements;
 
     for(size_t i = 0; i< count; i++){
-        mc->map->earth[i]->block_up = false;
+        mc->map->elements[i]->block_up = false;
     }
 
 
     for(size_t i = 0; i< count -1; i++){
-        Earth *e1 = mc->map->earth[i];
+        Element *e1 = mc->map->elements[i];
 
         for(size_t j = 0; j< count ; j++ ){
             if(j!= i){
-                Earth *e2 = mc->map->earth[j];
+                Element *e2 = mc->map->elements[j];
                 if(CollisionTop(e1->position, e1->width, e1->height, e2->position, e2->width, e2->height)){
                     e1->block_up = true;
                 }

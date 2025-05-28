@@ -6,6 +6,7 @@
 #include "PlayerController.h"
 #include "src/GUI/gui.h"
 #include "MapController.h"
+#include "src/Controller/Game/BackpackController.h"
 
 typedef struct {
     Cursor *cursor;

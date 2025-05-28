@@ -26,6 +26,7 @@ void update_Keyboard() {
   kbc_ih();
   if (gamestate == GAME_STATE) {
     handle_player_input(scan_code);
+    backpack_select_item();
   }
 }
 void update_Mouse() {

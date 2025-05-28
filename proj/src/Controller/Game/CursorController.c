@@ -52,8 +52,8 @@ void MoveCursor(Cursor *c, mouse_reading_t mouse_reading) {
 
 static CursorController check_collision(const Position pos, const MapController *mc) {
   CursorController cc = {.idx = 0, .collision = false};
-  for (size_t i = 0; i < mc->map->count_earth; i++) {
-    Earth *e = mc->map->earth[i];
+  for (size_t i = 0; i < mc->map->count_elements; i++) {
+    Element *e = mc->map->elements[i];
     if (Remove_Block(pos, e->position, e->width, e->height)) {
       cc.collision = true;
       cc.idx = i;
@@ -72,20 +72,14 @@ static bool delete_block(CursorController cc, MapController *mc) {
 }
 
 bool can_place_block(Position pos, MapController *mc) {
-
   if (pos.y + 32 >= mode_info.YResolution)
     return true;
-
-  for (size_t i = 0; i < mc->map->count_earth; i++) {
-    Earth *e = mc->map->earth[i];
+  for (size_t i = 0; i < mc->map->count_elements; i++) {
+    Element *e = mc->map->elements[i];
     if (
-      // Baixo
       (e->position.x == pos.x && e->position.y == pos.y + 32) ||
-      // Cima
       (e->position.x == pos.x && e->position.y == pos.y - 32) ||
-      // Esqueda
       (e->position.x == pos.x - 32 && e->position.y == pos.y) ||
-      // Direita
       (e->position.x == pos.x + 32 && e->position.y == pos.y)) {
       return true;
     }
@@ -99,23 +93,31 @@ static void add_block(Backpack *b, MapController *mc, Cursor *c) {
   aligned_pos.y = (c->position.y / 32) * 32;
   if (!can_place_block(aligned_pos, mc))
     return;
-  Earth *e = new_Earth(aligned_pos, 32, 32, false);
-  Backpack_remove(b);
-  add(mc, e);
+
+  int sel = b->selected;
+  ItemType type = b->slots[sel];
+  if (type == ITEM_NONE || b->quantity[sel] == 0)
+    return;
+    
+  ElementType elem_type = itemType_to_elementType(type);
+  Element *e = new_Element(elem_type, aligned_pos, 32, 32, false);
+  
+  backpack_use_selected(b);
+  add(mc, e->type, e->position, e->width, e->height, e->block_up);
 }
 
 void ButtonPressed(Cursor *c, mouse_reading_t mouse_reading) {
   Position pos = c->position;
   if (gamestate == MENU_STATE) {
-    if(mouse_reading.elem.lb){
+    if (mouse_reading.elem.lb) {
       Position playButtonPosition = {426, 330};
-     // Position optionsButtonPosition = {426, 460};
+      // Position optionsButtonPosition = {426, 460};
       // Position exitButtonPosition = {426, 590};
 
-    if (Remove_Block(pos, playButtonPosition,200, 65)){
-      gamestate=GAME_STATE;
-      MapInit();
-    }
+      if (Remove_Block(pos, playButtonPosition, 200, 65)) {
+        gamestate = GAME_STATE;
+        MapInit();
+      }
     }
   }
   else {
@@ -124,16 +126,15 @@ void ButtonPressed(Cursor *c, mouse_reading_t mouse_reading) {
       CursorController cc = check_collision(pos, mc);
       bool remove = delete_block(cc, mc);
       if (remove) {
-        Backpack_add(get_player()->backpack);
+        Element *removed = mc->map->elements[cc.idx];
+        Backpack_add(get_player()->backpack, removed->type);
         check_up(mc);
       }
     }
     else if (mouse_reading.elem.rb) {
       Backpack *b = get_player()->backpack;
-      if (b->count_Earth > 0) {
-        add_block(b, mc, c);
-        check_up(mc);
-      }
+      add_block(b, mc, c);
+      check_up(mc);
     }
   }
 }
