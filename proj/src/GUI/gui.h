@@ -5,8 +5,6 @@
 #include "src/Controller/Game/PlayerController.h"
 #include "src/Controller/Game/MapController.h"
 #include "src/Model/Elements/player.h"
-#include "src/GUI/map.h"
-#include "src/GUI/sprites.h"
 #include "src/Model/Elements/Sprite.h"
 #include "src/GUI/bitmap.h"
 #include "src/Controller/VBE/GPU.h"
@@ -27,7 +25,8 @@ void draw_exitButton(Position position);
 void draw_cursor(Position position);
 void draw_character(Position position);
 bool is_button_clicked(sprite_t *button, Position buttonPos);
-  void draw_bitmaps();
-  void draw_Map();
+void draw_hotbar(Backpack *b);
+void draw_bitmaps();
+void draw_Map();
 
 #endif

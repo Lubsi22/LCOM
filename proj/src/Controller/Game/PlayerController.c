@@ -33,8 +33,9 @@ static bool clamp_horizontal_to_screen(Position *pos, const Player *pl) {
 }
 
 static bool check_horizontal_collision(const Position *pos, const Player *pl, const MapController *mc) {
-    for (size_t i = 0; i < mc->map->count_earth; i++) {
-        Earth *e = mc->map->earth[i];
+    for (size_t i = 0; i < mc->map->count_elements; i++) {
+        Element *e = mc->map->elements[i];
+        if(e->type != ELEMENT_EARTH && e->type != ELEMENT_WOOD) continue;
         if (AABB(*pos, pl->width, pl->height, e->position, e->width, e->height)) {
             return true;
         }
@@ -84,8 +85,9 @@ void handle_vertical(Player *pl, const MapController *mc) {
         return;
     }
     bool landed = false;
-    for (size_t i = 0; i < mc->map->count_earth; i++) {
-        Earth *e = mc->map->earth[i];
+    for (size_t i = 0; i < mc->map->count_elements; i++) {
+        Element *e = mc->map->elements[i];
+        if(e->type != ELEMENT_EARTH && e->type != ELEMENT_WOOD) continue;
         if (AABB(target, pl->width, pl->height, e->position, e->width, e->height)) {
             landed = true;
             break;

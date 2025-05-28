@@ -1,12 +1,14 @@
 #ifndef _MAP_H_
 #define _MAP_H_
 
-#include "src/Model/Elements/Earth.h"
+#include"src/Model/Elements/Element.h"
 #include "src/Model/Elements/player.h"
+
+
 typedef struct {
-    size_t count_earth;
+    Element **elements;
+    size_t count_elements;
     Player *player;
-    Earth **earth;
 } Map;
 
 int Number_block();

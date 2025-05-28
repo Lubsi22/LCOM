@@ -6,13 +6,20 @@ static sprite_t *characterJump = NULL;
 static sprite_t *characterWalk[3] = {NULL}; // 3 images
 static sprite_t *W_Dirt = NULL;
 static sprite_t *Dirt = NULL;
+static sprite_t *HotbarSprite = NULL;
+static sprite_t *Tree_sappling = NULL;
+static sprite_t *Tree_Growing = NULL;
+static sprite_t *Tree_Adult = NULL;
 static sprite_t *menuBackground = NULL;
+static sprite_t *Wood = NULL;
+
 sprite_t *playButton = NULL;
 sprite_t *optionsButton = NULL;
 sprite_t *exitButton = NULL;
 Position playButtonPosition = {426, 330};
 Position optionsButtonPosition = {426, 460};
 Position exitButtonPosition = {426, 590};
+
 
 static int walk_frame = 0;
 static int frame_counter = 0;
@@ -42,6 +49,13 @@ void setup_sprites() {
   W_Dirt = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/Dirt/w-grass_32.bmp", 0x14C);
   Dirt = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/Dirt/dirt_32.bmp", 0x14C);
 
+  Tree_sappling = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/Tree/Tree_sappling_32.bmp", 0x14C);
+  Tree_Growing = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/Tree/Tree_32.bmp", 0x14C);
+  Tree_Adult = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/Tree/Tree_adult_32.bmp", 0x14C);
+  HotbarSprite = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Hotbar/Hotbar_32.bmp", 0x14C);
+
+  Wood = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/Wood/Wood_32.bmp", 0x14C);
+
   if (menuBackground == NULL) {
     printf("Error loading menuBackground\n");
   }
@@ -62,7 +76,6 @@ void draw() {
     case MENU_STATE:
       draw_menu();
       break;
-
     case GAME_STATE:
       get_player()->height = characterIdle->height;
       get_player()->width = characterIdle->width;
@@ -142,31 +155,40 @@ void draw_menu() {
 void draw_game() {
   VG_clear();
   draw_Map();
+  draw_hotbar(get_player()->backpack);
   draw_character(get_player()->position);
-  swap_buffers();
 }
 
 void draw_bitmaps() {
   vg_draw_sprite(menuBackground);
 }
 
+void draw_hotbar(Backpack *b) {
+  HotbarSprite->position.x = mode_info.XResolution - HotbarSprite->width - 16;
+  HotbarSprite->position.y = 8;
+  vg_draw_sprite(HotbarSprite);
+
+  for(int i= 0; i< BACKPACK_SIZE; i++){
+    switch (b->slots[i]) {
+    case ITEM_EARTH:
+      Dirt->position.x = i*48 + HotbarSprite->position.x + 8;
+      Dirt->position.y = HotbarSprite->position.y + 8;
+      vg_draw_sprite(Dirt);
+      break;
+    case ITEM_WOOD:
+      Wood->position.x = i*48 + HotbarSprite->position.x + 8;
+      Wood->position.y = HotbarSprite->position.y + 8;
+      vg_draw_sprite(Wood);
+      break;
+    default:
+      break;
+    }
+  }
+}
+
 void draw_cursor(Position position) {
   cursor1->position = position;
   vg_draw_sprite(cursor1);
-}
-
-void draw_Map() {
-  MapController *mc = get_MapController();
-  for (size_t i = 0; i < mc->map->count_earth; i++) {
-    if (mc->map->earth[i]->block_up) {
-      Dirt->position = mc->map->earth[i]->position;
-      vg_draw_sprite(Dirt);
-    }
-    else {
-      W_Dirt->position = mc->map->earth[i]->position;
-      vg_draw_sprite(W_Dirt);
-    }
-  }
 }
 
 void draw_buttons() {
@@ -185,6 +207,47 @@ void draw_optionsButton(Position position) {
   vg_draw_sprite(optionsButton);
 }
 
+void draw_Map(){
+    MapController *mc = get_MapController();
+    for(size_t i = 0; i < mc->map->count_elements; i++) {
+        Element *e = mc->map->elements[i];
+        switch (e->type) {
+            case ELEMENT_EARTH:
+                if (!e->block_up) {
+                    W_Dirt->position = e->position;
+                    vg_draw_sprite(W_Dirt);
+                } else {
+                    Dirt->position = e->position;
+                    vg_draw_sprite(Dirt);
+                }
+                break;
+            case ELEMENT_TREE:
+                if (e->block_up) {
+                    Tree_Growing->position = e->position;
+                    vg_draw_sprite(Tree_Growing);
+                }
+                else if (e->data.tree.growth_stage == TREE_SAPPLING) {
+                    Tree_Growing->position = e->position;
+                    vg_draw_sprite(Tree_Growing);
+                }
+                else if (e->data.tree.growth_stage == TREE_MEDIUM) {
+                    Tree_Growing->position = e->position;
+                    vg_draw_sprite(Tree_Growing);
+                } else {
+                    Tree_Adult->position = e->position;
+                    vg_draw_sprite(Tree_Adult);
+                }
+                break;
+            case ELEMENT_WOOD:
+                Wood->position = e->position;
+                vg_draw_sprite(Wood);
+                break;
+            default:
+                break;
+        }
+    }
+
+  }
 void draw_exitButton(Position position) {
   exitButton->position = position;
   vg_draw_sprite(exitButton);
