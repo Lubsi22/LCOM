@@ -102,7 +102,7 @@ void update_map(){
         cloud_direction *= -1;
     }
     Hours++;
-    if (Hours==40){
+    if (Hours<40){
         bg= BG_RISE;
     }
     else if (Hours<220){
