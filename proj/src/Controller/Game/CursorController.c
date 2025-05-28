@@ -9,6 +9,13 @@ static bool Remove_Block(Position p, Position o, int16_t Ow, int16_t Oh) {
   return true;
 }
 
+static bool AABB(Position p, int16_t Pw, int16_t Ph, Position o, int16_t Ow, int16_t Oh){
+    if((p.x + Pw <= o.x) ||(p.x >= o.x + Ow)) return false;
+    if((p.y+ Ph <= o.y) || (p.y >= o.y + Oh)) return false;
+
+    return true;
+}
+
 void Update_Mouse(Cursor *c, GameState gamestate) {
 
   MoveCursor(c, get_mouse_reading());
@@ -65,7 +72,12 @@ static CursorController check_collision(const Position pos, const MapController 
 
 static bool delete_block(CursorController cc, MapController *mc) {
   if (cc.collision) {
+    Element *element = mc->map->elements[cc.idx];
+    ElementType removed_type = element->type;
+
     delete (mc, cc.idx);
+
+    Backpack_add(get_player()->backpack, removed_type);
     return true;
   }
   return false;
@@ -77,14 +89,15 @@ bool can_place_block(Position pos, MapController *mc) {
 
   for (size_t i = 0; i < mc->map->count_elements; i++) {
     Element *e = mc->map->elements[i];
-    
-    
-    if (pos.x < e->position.x + e->width &&
-        pos.x + 32 > e->position.x &&
-        pos.y < e->position.y + e->height &&
-        pos.y + 30 > e->position.y) {
+    if (AABB(pos, 32, 32, e->position, e->width, e->height)) {
       return false;
     }
+  }
+
+  
+  Player *pl = mc->map->player;
+  if (AABB(pos, 32, 32, pl->position, pl->width, pl->height)) {
+    return false;
   }
 
   for (size_t i = 0; i < mc->map->count_elements; i++) {
@@ -165,8 +178,6 @@ void ButtonPressed(Cursor *c, mouse_reading_t mouse_reading) {
       CursorController cc = check_collision(pos, mc);
       bool remove = delete_block(cc, mc);
       if (remove) {
-        Element *removed = mc->map->elements[cc.idx];
-        Backpack_add(get_player()->backpack, removed->type);
         check_up(mc);
       }
     }
