@@ -16,6 +16,12 @@ static bool AABB(Position p, int16_t Pw, int16_t Ph, Position o, int16_t Ow, int
     return true;
 }
 
+static bool distance(Position p1, Position p2) {
+  int16_t dx = p1.x - p2.x;
+  int16_t dy = p1.y - p2.y;
+  return (dx * dx + dy * dy) <= (8 * 8);
+}
+
 void Update_Mouse(Cursor *c, GameState gamestate) {
 
   MoveCursor(c, get_mouse_reading());
@@ -59,6 +65,11 @@ void MoveCursor(Cursor *c, mouse_reading_t mouse_reading) {
 
 static CursorController check_collision(const Position pos, const MapController *mc) {
   CursorController cc = {.idx = 0, .collision = false};
+  if(distance(pos, mc->map->player->position)) {
+    cc.collision = true;
+    return cc;
+  }
+
   for (size_t i = 0; i < mc->map->count_elements; i++) {
     Element *e = mc->map->elements[i];
     if (Remove_Block(pos, e->position, e->width, e->height)) {
@@ -74,7 +85,7 @@ static bool delete_block(CursorController cc, MapController *mc) {
   if (cc.collision) {
     Element *element = mc->map->elements[cc.idx];
     ElementType removed_type = element->type;
-
+    
     delete (mc, cc.idx);
 
     Backpack_add(get_player()->backpack, removed_type);
@@ -82,6 +93,8 @@ static bool delete_block(CursorController cc, MapController *mc) {
   }
   return false;
 }
+
+
 
 bool can_place_block(Position pos, MapController *mc) {
   if (pos.y + 32 >= mode_info.YResolution)
