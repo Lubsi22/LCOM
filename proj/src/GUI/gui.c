@@ -274,7 +274,7 @@ void draw_exitButton(Position position) {
 
 
 void draw_pause_button() {
-  Position position = {100,100};
-  optionsButton->position = position;
+  Position position = {20,20};
+  pauseButton->position = position;
   vg_draw_sprite(pauseButton);
 }
