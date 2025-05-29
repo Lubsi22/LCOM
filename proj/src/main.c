@@ -3,9 +3,8 @@
 #include <stdint.h>
 #include <stdio.h>
 
-#include "include.h"
 #include "Controller/Game/GameController.h"
-
+#include "include.h"
 
 int main(int argc, char *argv[]) {
   // sets the language of LCF messages (can be either EN-US or PT-PT)
@@ -53,15 +52,14 @@ int(proj_main_loop)() {
     return 1;
   if (mouse_subscribe_int(&bit_no_mouse) != 0)
     return 1;
-  if(mouse_data_reporting(0xF4) != 0)
+  if (mouse_data_reporting(0xF4) != 0)
     return 1;
-    
-  gamecontroller_init();
-  
-  setup_sprites();
-  
 
-  while (scan_code[0] != 0x81) { /* You may want to use a different condition */
+  gamecontroller_init();
+
+  setup_sprites();
+
+  while (gamestate != EXIT_STATE) { /* You may want to use a different condition */
     /* Get a request message. */
     if ((r = driver_receive(ANY, &msg, &ipc_status)) != 0) {
       printf("driver_receive failed with: %d", r);
@@ -69,7 +67,7 @@ int(proj_main_loop)() {
     }
     if (is_ipc_notify(ipc_status)) { /* received notification */
       switch (_ENDPOINT_P(msg.m_source)) {
-      case HARDWARE: /* hardware interrupt notification */
+        case HARDWARE:                                       /* hardware interrupt notification */
           if (msg.m_notify.interrupts & BIT(bit_no_mouse)) { /* subscribed interrupt */
             update_Mouse();
           }
@@ -86,21 +84,26 @@ int(proj_main_loop)() {
         default:
           break; /* no other notifications expected: do nothing */
       }
-    } else { /* received a standard message, not a notification */
+    }
+    else { /* received a standard message, not a notification */
       /* no standard messages expected: do nothing */
     }
   }
 
   gamecontroller_exit();
 
-  if(vg_exit() != 0) return 1;
-
-  if(timer_unsubscribe_int() != 0) return 1;
-  if(keyboard_unsubscribe_int() != 0) return 1;
-
-  if(mouse_data_reporting(0xF5) != 0)
+  if (vg_exit() != 0)
     return 1;
-  if(mouse_unsubscribe_int() != 0) return 1;
+
+  if (timer_unsubscribe_int() != 0)
+    return 1;
+  if (keyboard_unsubscribe_int() != 0)
+    return 1;
+
+  if (mouse_data_reporting(0xF5) != 0)
+    return 1;
+  if (mouse_unsubscribe_int() != 0)
+    return 1;
 
   return 0;
 }

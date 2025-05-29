@@ -21,9 +21,23 @@ Cursor *get_cursor() {
   return ctx.cursor;
 }
 
-
 void update_Keyboard() {
   kbc_ih();
+  if (scan_code[0] == 0x81) {
+    if (gamestate == GAME_STATE) {
+      gamestate = PAUSE_STATE;
+    }
+    else if (gamestate == PAUSE_STATE) {
+      gamestate = MENU_STATE;
+    }
+    else if (gamestate == MENU_STATE) {
+      gamestate = EXIT_STATE;
+    }
+    else if (gamestate == OPTIONS_STATE) {
+      gamestate = MENU_STATE;
+    }
+  }
+
   if (gamestate == GAME_STATE) {
     handle_player_input(scan_code);
     backpack_select_item();
@@ -34,30 +48,19 @@ void update_Mouse() {
 }
 
 void update_Timer() {
-  
+
 
   if (!waiting_mouse) {
     waiting_mouse = true;
     Update_Mouse(get_cursor(), gamestate);
   }
-  switch (gamestate) {
-    case MENU_STATE:
-      break;
-    case GAME_STATE:
+  if (gamestate == GAME_STATE){
     timer_int_handler();
     if(counter_TIMER % 60 == 0) {
         update_map();
     }
     update_game();
-      break;
-
-    case OPTIONS_STATE:
-      break;
-
-      case EXIT_STATE:
-      break;
   }
-
   draw();
 }
 

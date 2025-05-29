@@ -19,16 +19,14 @@ static sprite_t *Tree_sappling = NULL;
 static sprite_t *Tree_Growing = NULL;
 static sprite_t *Tree_Adult = NULL;
 static sprite_t *menuBackground = NULL;
+static sprite_t *pauseBackground = NULL;
 static sprite_t *Wood = NULL;
 static sprite_t *Number[10] = {NULL};
 
 sprite_t *playButton = NULL;
 sprite_t *optionsButton = NULL;
 sprite_t *exitButton = NULL;
-Position playButtonPosition = {426, 330};
-Position optionsButtonPosition = {426, 460};
-Position exitButtonPosition = {426, 590};
-
+sprite_t *pauseButton = NULL;
 
 static int walk_frame = 0;
 static int frame_counter = 0;
@@ -50,10 +48,12 @@ void setup_sprites() {
   characterWalk[2] = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Character/Terraria_Walk2_32_resized.bmp", 0x14C);
 
   menuBackground = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/menu_background/menu_back_32.bmp", 0x14C);
+  pauseBackground = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/menu_background/menuPause_32.bmp", 0x14C);
 
   playButton = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/buttons/play_32.bmp", 0x14C);
   optionsButton = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/buttons/options_32.bmp", 0x14C);
   exitButton = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/buttons/exit_32.bmp", 0x14C);
+  pauseButton = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/buttons/pause_32.bmp", 0x14C);
 
   cursor1 = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/cursor/Cursor_32.bmp", 0x14C);
   get_cursor()->width = cursor1->width;
@@ -104,7 +104,6 @@ void setup_sprites() {
 }
 
 void draw() {
-
   switch (gamestate) {
     case MENU_STATE:
       draw_menu();
@@ -116,6 +115,11 @@ void draw() {
       break;
 
     case OPTIONS_STATE:
+      draw_options();
+      break;
+
+    case PAUSE_STATE:
+      draw_pause();
       break;
 
     case EXIT_STATE:
@@ -181,7 +185,7 @@ void draw_character(Position position) {
 
 void draw_menu() {
   VG_clear();
-  draw_bitmaps();
+  vg_draw_sprite(menuBackground);
   draw_buttons();
 }
 
@@ -190,10 +194,18 @@ void draw_game() {
   draw_Map();
   draw_hotbar(get_player()->backpack);
   draw_character(get_player()->position);
+  draw_pause_button();
 }
 
-void draw_bitmaps() {
-  vg_draw_sprite(menuBackground);
+void draw_pause() {
+  VG_clear();
+  vg_draw_sprite(pauseBackground);
+  draw_pauseMenu_buttons();
+}
+
+void draw_options(){
+  VG_clear();
+  vg_draw_sprite(pauseBackground);
 }
 
 void draw_hotbar(Backpack *b) {
@@ -231,8 +243,19 @@ void draw_cursor(Position position) {
 }
 
 void draw_buttons() {
+
+  Position playButtonPosition = {401, 330};
+  Position optionsButtonPosition = {401, 460};
+  Position exitButtonPosition = {401, 590};
   draw_playButton(playButtonPosition);
   draw_optionsButton(optionsButtonPosition);
+  draw_exitButton(exitButtonPosition);
+}
+
+void draw_pauseMenu_buttons(){
+  Position playButtonPosition = {401, 220};
+  Position exitButtonPosition = {401, 350};
+  draw_playButton( playButtonPosition);
   draw_exitButton(exitButtonPosition);
 }
 
@@ -320,12 +343,9 @@ void draw_exitButton(Position position) {
   vg_draw_sprite(exitButton);
 }
 
-bool is_button_clicked(sprite_t *button, Position buttonPos) {
-  Cursor *cursor = get_cursor();
-  return (
-    // ouse_reading.elem.lb &&
-    cursor->position.x >= buttonPos.x &&
-    cursor->position.x <= buttonPos.x + button->width &&
-    cursor->position.y >= buttonPos.y &&
-    cursor->position.y <= buttonPos.y + button->height);
+
+void draw_pause_button() {
+  Position position = {20,20};
+  pauseButton->position = position;
+  vg_draw_sprite(pauseButton);
 }
