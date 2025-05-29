@@ -27,6 +27,10 @@ Map *new_Map(void){
         free(m);
         return NULL;
     }
+    m->sun = *new_Sun((Position){.x = mode_info.XResolution+120, .y = mode_info.XResolution+121}, 120, 121);
+    m->moon = *new_Moon((Position){.x = mode_info.XResolution+130, .y = mode_info.XResolution+130}, 130, 130);
+    m->cloud = *new_Cloud((Position){.x = 15, .y = 15}, 220, 105);
+
     int idx = 0;
     for(int y = mode_info.YResolution - 32; y >= mode_info.YResolution - 32*3;y -= 32){
         for(int x = 0; x < mode_info.XResolution ; x+= 32 ){

@@ -8,6 +8,7 @@
 #include "src/Model/Elements/Sprite.h"
 #include "src/GUI/bitmap.h"
 #include "src/Controller/VBE/GPU.h"
+#include "src/Model/Elements/Bgs.h"
 
 extern sprite_t *playButton;
 extern sprite_t *optionsButton;
@@ -15,6 +16,9 @@ extern sprite_t *exitButton;
 extern Position playButtonPosition;
 extern Position optionsButtonPosition;
 extern Position exitButtonPosition;
+
+
+extern BG bg;
 
 void setup_sprites();
 void draw();
@@ -28,5 +32,6 @@ bool is_button_clicked(sprite_t *button, Position buttonPos);
 void draw_hotbar(Backpack *b);
 void draw_bitmaps();
 void draw_Map();
+
 
 #endif
