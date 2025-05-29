@@ -104,23 +104,54 @@ int(write_command_KBC)(uint8_t port,uint8_t command){
 
 int(mouse_data_reporting)(uint8_t cmd) {
   uint8_t status;
-  sys_outb(KBC_CMD_REG, 0xD4);
+  uint8_t response;
+
+  if (write_command_KBC(KBC_CMD_REG, 0xD4) != 0) {
+    return 1;
+  }
+
+
   for (int i = 0; i < 5; i++) {
-    util_sys_inb(KBC_ST_REG, &status); /* assuming it returns OK */
-    /* loop while 8042 input buffer is not empty */
+    if (util_sys_inb(KBC_ST_REG, &status) != 0) {
+      continue;
+    }
+    
     if ((status & KBC_ST_IBF) == 0) {
-      sys_outb(KBC_OUT_BUF, cmd); /* no args command */
-
-      uint8_t out;
-      util_sys_inb(KBC_OUT_BUF, &out);
-
-      if (out == ACK) {
-        return 0;
+      if (sys_outb(KBC_OUT_BUF, cmd) != 0) {
+        return 1;
+      }
+      
+      for (int j = 0; j < 5; j++) {
+        tickdelay(micros_to_ticks(DELAY_US));
+        
+        if (util_sys_inb(KBC_ST_REG, &status) != 0) {
+          continue;
+        }
+        
+        if (status & KBC_OBF) {
+          if (util_sys_inb(KBC_OUT_BUF, &response) != 0) {
+            printf("Error: Failed to read response from mouse\n");
+            return 1;
+          }
+          
+          if (response == ACK) {
+            return 0;
+          } 
+          else if (response == 0xFE) {
+            break;
+          } 
+          else if (response == 0xFC) {
+            return 1;
+          }
+        }
+        
+        tickdelay(micros_to_ticks(DELAY_US));
       }
     }
-
-    tickdelay(micros_to_ticks(DELAY_US)); // e.g. tickdelay()
+    
+    tickdelay(micros_to_ticks(DELAY_US));
   }
+  
   return 1;
 }
 
