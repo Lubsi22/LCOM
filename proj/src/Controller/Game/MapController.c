@@ -111,7 +111,7 @@ void update_map(){
     }
     Hours++;
     if (Hours < 40){
-        bg= BG_RISE;
+        bg = BG_RISE;
     }
     else if (Hours<220){
         bg=BG_DAY;
