@@ -6,6 +6,7 @@
 #define CENTER_X ((mode_info.XResolution / 2)- 65)
 #define CENTER_Y (mode_info.YResolution -( mode_info.YResolution / 10))
 #define CLOUD_WIDTH 220
+#define CLOUD2_WIDTH 104
 
 BG bg = BG_RISE;
 
@@ -85,7 +86,9 @@ void check_up(MapController *mc){
 void update_map(){
     static int Hours = 0;
     static int cloud_direction = 1; // 1 for right, -1 for left
+    static int cloud2_direction = -1; // 1 for right, -1 for left
     static int cloud_speed = 20;
+    static int cloud2_speed = 20;
     float angle = (2 * PI * Hours) / 480.0; // 480 steps para um ciclo completo
 
     mc->map->sun.position.x = CENTER_X - RADIUS * cos(angle);
@@ -95,12 +98,15 @@ void update_map(){
     mc->map->moon.position.y = CENTER_Y - RADIUS * sin(angle + PI);
 
     mc->map->cloud.position.x += cloud_speed * cloud_direction;
-
+    mc->map->cloud2.position.x += cloud2_speed * cloud2_direction;
     // Inverter direção ao bater nas bordas
-    if (mc->map->cloud.position.x <= 0 ||
-        mc->map->cloud.position.x + CLOUD_WIDTH >= mode_info.XResolution) {
+    if (mc->map->cloud.position.x <= 0 || mc->map->cloud.position.x + CLOUD_WIDTH >= mode_info.XResolution) {
         cloud_direction *= -1;
     }
+    if (mc->map->cloud2.position.x <= 0 || mc->map->cloud2.position.x + CLOUD2_WIDTH >= mode_info.XResolution) {
+        cloud2_direction *= -1;
+    }
+
     Hours++;
     if (Hours<40){
         bg= BG_RISE;
