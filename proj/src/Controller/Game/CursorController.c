@@ -162,12 +162,19 @@ void ButtonPressed(Cursor *c, mouse_reading_t mouse_reading) {
   Position pos = c->position;
   if (gamestate == MENU_STATE) {
     if (mouse_reading.elem.lb) {
-      Position playButtonPosition = {426, 330};
-      // Position optionsButtonPosition = {426, 460};
-      // Position exitButtonPosition = {426, 590};
-      if (Remove_Block(pos, playButtonPosition, 200, 65)) {
+      Position playButtonPosition = {401, 330};
+      Position optionsButtonPosition = {401, 460};
+      Position exitButtonPosition = {401, 590};
+      if (Remove_Block(pos, playButtonPosition, 350, 114)) {
         gamestate = GAME_STATE;
         MapInit();
+      }
+      else if (Remove_Block(pos, optionsButtonPosition, 300, 114)) {
+        gamestate = OPTIONS_STATE;
+        MenuInit();
+      }
+      else if (Remove_Block(pos, exitButtonPosition, 300, 114)) {
+        gamestate = EXIT_STATE;
       }
     }
   }
@@ -177,7 +184,7 @@ void ButtonPressed(Cursor *c, mouse_reading_t mouse_reading) {
     if (mouse_reading.elem.lb) {
       if (Remove_Block(pos, pauseButtonPosition, 92, 92)) {
         gamestate = PAUSE_STATE;
-        PauseInit();
+        MenuInit();
       }
       CursorController cc = check_collision(pos, mc);
       bool remove = delete_block(cc, mc);
@@ -193,12 +200,12 @@ void ButtonPressed(Cursor *c, mouse_reading_t mouse_reading) {
   }
   else if (gamestate == PAUSE_STATE) {
     if (mouse_reading.elem.lb) {
-      Position playButtonPosition = {426, 220};
-      Position exitButtonPosition = {426, 350};
-      if (Remove_Block(pos, playButtonPosition, 200, 65)) {
+      Position playButtonPosition = {401, 220};
+      Position exitButtonPosition = {401, 350};
+      if (Remove_Block(pos, playButtonPosition, 300, 114)) {
         gamestate = GAME_STATE;
       }
-      else if (Remove_Block(pos, exitButtonPosition, 200, 65)) {
+      else if (Remove_Block(pos, exitButtonPosition, 300, 114)) {
         gamestate = MENU_STATE;
       }
     }

@@ -82,6 +82,7 @@ void draw() {
       break;
 
     case OPTIONS_STATE:
+      draw_options();
       break;
 
     case PAUSE_STATE:
@@ -165,10 +166,13 @@ void draw_game() {
 
 void draw_pause() {
   VG_clear();
-  vg_draw_sprite(pauseBackground);
+  //vg_draw_sprite(pauseBackground);
   draw_pauseMenu_buttons();
 }
 
+void draw_options(){
+  VG_clear();
+}
 
 void draw_hotbar(Backpack *b) {
   HotbarSprite->position.x = mode_info.XResolution - HotbarSprite->width - 16;
@@ -200,17 +204,17 @@ void draw_cursor(Position position) {
 
 void draw_buttons() {
 
-  Position playButtonPosition = {426, 330};
-  Position optionsButtonPosition = {426, 460};
-  Position exitButtonPosition = {426, 590};
+  Position playButtonPosition = {401, 330};
+  Position optionsButtonPosition = {401, 460};
+  Position exitButtonPosition = {401, 590};
   draw_playButton(playButtonPosition);
   draw_optionsButton(optionsButtonPosition);
   draw_exitButton(exitButtonPosition);
 }
 
 void draw_pauseMenu_buttons(){
-  Position playButtonPosition = {426,220};
-  Position exitButtonPosition = {426,350};
+  Position playButtonPosition = {401, 220};
+  Position exitButtonPosition = {401, 350};
   draw_playButton( playButtonPosition);
   draw_exitButton(exitButtonPosition);
 }

@@ -25,6 +25,7 @@ void draw_exitButton(Position position);
 void draw_pause_button();
 void draw_pauseMenu_buttons();
 void draw_pause();
+void draw_options();
 void draw_cursor(Position position);
 void draw_character(Position position);
 void draw_hotbar(Backpack *b);
