@@ -27,7 +27,7 @@ SRCS = main.c \
 		PlayerController.c \
 		MapController.c \
 		BackpackController.c \
-		PauseController.c \
+		MenusController.c \
 		Map.c \
 		player.c \
 		bitmap.c \
