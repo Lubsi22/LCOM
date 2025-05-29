@@ -14,6 +14,7 @@ typedef struct {
     Sun sun;
     Moon moon;
     Cloud cloud;
+    Cloud cloud2;
     Player *player;
 } Map;
 
