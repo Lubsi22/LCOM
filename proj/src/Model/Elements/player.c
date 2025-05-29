@@ -12,7 +12,7 @@ Player *new_Player(Position position, bool on_ground){
     p->height = 1;
     p->on_ground = on_ground;
     p->vy = 0;
-    p->backpack = new_Backpack(10);
+    p->backpack = new_Backpack(9);
     p->state = PLAYER_IDLE;
     return p;
 }

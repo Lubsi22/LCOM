@@ -61,7 +61,7 @@ int(proj_main_loop)() {
   setup_sprites();
   
 
-  while (gamestate != EXIT_STATE) { /* You may want to use a different condition */
+  while (scan_code[0] != 0x81) { /* You may want to use a different condition */
     /* Get a request message. */
     if ((r = driver_receive(ANY, &msg, &ipc_status)) != 0) {
       printf("driver_receive failed with: %d", r);
