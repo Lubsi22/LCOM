@@ -34,6 +34,8 @@ void update_Mouse() {
 }
 
 void update_Timer() {
+  
+
   if (!waiting_mouse) {
     waiting_mouse = true;
     Update_Mouse(get_cursor(), gamestate);
@@ -42,6 +44,10 @@ void update_Timer() {
     case MENU_STATE:
       break;
     case GAME_STATE:
+    timer_int_handler();
+    if(counter_TIMER % 60 == 0) {
+        update_map();
+    }
     update_game();
       break;
 

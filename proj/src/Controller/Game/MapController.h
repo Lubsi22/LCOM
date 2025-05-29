@@ -3,6 +3,7 @@
 
 #include "src/include.h"
 #include "src/Model/Map/Map.h"
+#include "src/Model/Elements/Bgs.h"
 
 typedef struct{
     Map *map;
@@ -20,5 +21,6 @@ void add(MapController *mc, ElementType type , Position position,
 void delete(MapController *mc, size_t idx);
 void check_up(MapController *mc);
 Player* get_player();
+void update_map();
 
 #endif

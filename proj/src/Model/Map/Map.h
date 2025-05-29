@@ -3,11 +3,17 @@
 
 #include"src/Model/Elements/Element.h"
 #include "src/Model/Elements/player.h"
+#include "src/Model/Map/Sun.h"
+#include "src/Model/Map/Moon.h"
+#include "src/Model/Map/Cloud.h"
 
 
 typedef struct {
     Element **elements;
     size_t count_elements;
+    Sun sun;
+    Moon moon;
+    Cloud cloud;
     Player *player;
 } Map;
 

@@ -6,12 +6,20 @@ static sprite_t *characterJump = NULL;
 static sprite_t *characterWalk[3] = {NULL}; // 3 images
 static sprite_t *W_Dirt = NULL;
 static sprite_t *Dirt = NULL;
+static sprite_t *Sun_Sprite = NULL;
+static sprite_t *Moon_Sprite = NULL;
+static sprite_t *Cloud_Sprite = NULL;
+static sprite_t *BgDay = NULL;
+static sprite_t *BgNight = NULL;
+static sprite_t *BgSet = NULL;
+static sprite_t *BgRise = NULL;
 static sprite_t *HotbarSprite = NULL;
 static sprite_t *Tree_sappling = NULL;
 static sprite_t *Tree_Growing = NULL;
 static sprite_t *Tree_Adult = NULL;
 static sprite_t *menuBackground = NULL;
 static sprite_t *Wood = NULL;
+static sprite_t *Number[10] = {NULL};
 
 sprite_t *playButton = NULL;
 sprite_t *optionsButton = NULL;
@@ -26,6 +34,10 @@ static int frame_counter = 0;
 static bool facing_left = false;
 
 void setup_sprites() {
+  cursor1 = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/cursor/Cursor_32.bmp", 0x14C);
+  get_cursor()->width = cursor1->width;
+  get_cursor()->height = cursor1->height;
+
   cursor1 = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/cursor/Cursor_32.bmp", 0x14C);
   get_cursor()->width = cursor1->width;
   get_cursor()->height = cursor1->height;
@@ -46,6 +58,14 @@ void setup_sprites() {
   get_cursor()->width = cursor1->width;
   get_cursor()->height = cursor1->height;
 
+  Sun_Sprite = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/sun/sun_32.bmp", 0x14C);
+  Moon_Sprite = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/moon/moon_32.bmp", 0x14C);
+  Cloud_Sprite = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/cloud/cloud_32.bmp", 0x14C);
+  BgDay = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/background/bgday/bgday_32.bmp", 0x14C);
+  BgNight = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/background/bgnight/bgnight_32.bmp", 0x14C);
+  BgSet = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/background/bgset/bgset_32.bmp", 0x14C);
+  BgRise = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/background/bgrise/bgrise_32.bmp", 0x14C);
+
   W_Dirt = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/Dirt/w-grass_32.bmp", 0x14C);
   Dirt = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/Dirt/dirt_32.bmp", 0x14C);
 
@@ -55,6 +75,17 @@ void setup_sprites() {
   HotbarSprite = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Hotbar/Hotbar_32.bmp", 0x14C);
 
   Wood = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/Wood/Wood_32.bmp", 0x14C);
+
+  Number[0] = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/numbers/0/0_32.bmp", 0x14C);
+  Number[1] = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/numbers/1/1_32.bmp", 0x14C);
+  Number[2] = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/numbers/2/2_32.bmp", 0x14C);
+  Number[3] = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/numbers/3/3_32.bmp", 0x14C);
+  Number[4] = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/numbers/4/4_32.bmp", 0x14C);
+  Number[5] = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/numbers/5/5_32.bmp", 0x14C);
+  Number[6] = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/numbers/6/6_32.bmp", 0x14C);
+  Number[7] = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/numbers/7/7_32.bmp", 0x14C);
+  Number[8] = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/numbers/8/8_32.bmp", 0x14C);
+  Number[9] = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/numbers/9/9_32.bmp", 0x14C);
 
   if (menuBackground == NULL) {
     printf("Error loading menuBackground\n");
@@ -168,20 +199,26 @@ void draw_hotbar(Backpack *b) {
   HotbarSprite->position.y = 8;
   vg_draw_sprite(HotbarSprite);
 
-  for(int i= 0; i< BACKPACK_SIZE; i++){
+  for (int i = 0; i < BACKPACK_SIZE; i++) {
     switch (b->slots[i]) {
-    case ITEM_EARTH:
-      Dirt->position.x = i*48 + HotbarSprite->position.x + 8;
-      Dirt->position.y = HotbarSprite->position.y + 8;
-      vg_draw_sprite(Dirt);
-      break;
-    case ITEM_WOOD:
-      Wood->position.x = i*48 + HotbarSprite->position.x + 8;
-      Wood->position.y = HotbarSprite->position.y + 8;
-      vg_draw_sprite(Wood);
-      break;
-    default:
-      break;
+      case ITEM_EARTH:
+        Dirt->position.x = i * 48 + HotbarSprite->position.x + 8;
+        Dirt->position.y = HotbarSprite->position.y + 8;
+        Number[b->quantity[i]]->position.x = Dirt->position.x + 16;
+        Number[b->quantity[i]]->position.y = Dirt->position.y + 16;
+        vg_draw_sprite(Dirt);
+        vg_draw_sprite(Number[b->quantity[i]]);
+        break;
+      case ITEM_WOOD:
+        Wood->position.x = i * 48 + HotbarSprite->position.x + 8;
+        Wood->position.y = HotbarSprite->position.y + 8;
+        Number[b->quantity[i]]->position.x = Wood->position.x + 16;
+        Number[b->quantity[i]]->position.y = Wood->position.y + 16;
+        vg_draw_sprite(Wood);
+        vg_draw_sprite(Number[b->quantity[i]]);
+        break;
+      default:
+        break;
     }
   }
 }
@@ -207,47 +244,72 @@ void draw_optionsButton(Position position) {
   vg_draw_sprite(optionsButton);
 }
 
-void draw_Map(){
-    MapController *mc = get_MapController();
-    for(size_t i = 0; i < mc->map->count_elements; i++) {
-        Element *e = mc->map->elements[i];
-        switch (e->type) {
-            case ELEMENT_EARTH:
-                if (!e->block_up) {
-                    W_Dirt->position = e->position;
-                    vg_draw_sprite(W_Dirt);
-                } else {
-                    Dirt->position = e->position;
-                    vg_draw_sprite(Dirt);
-                }
-                break;
-            case ELEMENT_TREE:
-                if (e->block_up) {
-                    Tree_Growing->position = e->position;
-                    vg_draw_sprite(Tree_Growing);
-                }
-                else if (e->data.tree.growth_stage == TREE_SAPPLING) {
-                    Tree_Growing->position = e->position;
-                    vg_draw_sprite(Tree_Growing);
-                }
-                else if (e->data.tree.growth_stage == TREE_MEDIUM) {
-                    Tree_Growing->position = e->position;
-                    vg_draw_sprite(Tree_Growing);
-                } else {
-                    Tree_Adult->position = e->position;
-                    vg_draw_sprite(Tree_Adult);
-                }
-                break;
-            case ELEMENT_WOOD:
-                Wood->position = e->position;
-                vg_draw_sprite(Wood);
-                break;
-            default:
-                break;
-        }
-    }
+void draw_Map() {
+  MapController *mc = get_MapController();
 
+  switch (bg) {
+    case BG_DAY:
+      vg_draw_sprite(BgDay);
+      break;
+    case BG_NIGHT:
+      vg_draw_sprite(BgNight);
+      break;
+    case BG_SET:
+      vg_draw_sprite(BgSet);
+      break;
+    case BG_RISE:
+      vg_draw_sprite(BgRise);
+      break;
   }
+
+  Sun_Sprite->position = mc->map->sun.position;
+  vg_draw_sprite_clipped(Sun_Sprite);
+  Moon_Sprite->position = mc->map->moon.position;
+  vg_draw_sprite_clipped(Moon_Sprite);
+  Cloud_Sprite->position = mc->map->cloud.position;
+  vg_draw_sprite_clipped(Cloud_Sprite);
+
+  for (size_t i = 0; i < mc->map->count_elements; i++) {
+    Element *e = mc->map->elements[i];
+    switch (e->type) {
+      case ELEMENT_EARTH:
+        if (!e->block_up) {
+          W_Dirt->position = e->position;
+          vg_draw_sprite(W_Dirt);
+        }
+        else {
+          Dirt->position = e->position;
+          vg_draw_sprite(Dirt);
+        }
+        break;
+      case ELEMENT_TREE:
+        if (e->block_up) {
+          Tree_Growing->position = e->position;
+          vg_draw_sprite(Tree_Growing);
+        }
+        else if (e->data.tree.growth_stage == TREE_SAPPLING) {
+          Tree_sappling->position = e->position;
+          vg_draw_sprite(Tree_sappling);
+        }
+        else if (e->data.tree.growth_stage == TREE_MEDIUM) {
+          Tree_Growing->position = e->position;
+          vg_draw_sprite(Tree_Growing);
+        }
+        else {
+          Tree_Adult->position = e->position;
+          vg_draw_sprite(Tree_Adult);
+        }
+        break;
+      case ELEMENT_WOOD:
+        Wood->position = e->position;
+        vg_draw_sprite(Wood);
+        break;
+      default:
+        break;
+    }
+  }
+}
+
 void draw_exitButton(Position position) {
   exitButton->position = position;
   vg_draw_sprite(exitButton);

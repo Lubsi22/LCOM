@@ -5,7 +5,7 @@ Backpack *new_Backpack(size_t initial_capacity){
     if(!b) return NULL;
 
     b->selected = 0;
-
+    b->capacity = initial_capacity;
     for (int i = 0; i < BACKPACK_SIZE; i++) {
         b->slots[i] = ITEM_NONE;
         b->quantity[i] = 0;
@@ -19,9 +19,9 @@ void delete_Backpack(Backpack *b){
 void Backpack_add(Backpack *b, ElementType element_type) {
     ItemType type = elementType_to_itemType(element_type);
     if (type == ITEM_NONE) return;
-    
+
     for (int i = 0; i < BACKPACK_SIZE; i++) {
-        if (b->slots[i] == type) {
+        if (b->slots[i] == type && b->quantity[i] < b->capacity) {
             b->quantity[i]++;
             return;
         }
