@@ -11,6 +11,7 @@ static sprite_t *Tree_sappling = NULL;
 static sprite_t *Tree_Growing = NULL;
 static sprite_t *Tree_Adult = NULL;
 static sprite_t *menuBackground = NULL;
+static sprite_t *pauseBackground = NULL;
 static sprite_t *Wood = NULL;
 
 sprite_t *playButton = NULL;
@@ -34,6 +35,7 @@ void setup_sprites() {
   characterWalk[2] = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Character/Terraria_Walk2_32_resized.bmp", 0x14C);
 
   menuBackground = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/menu_background/menu_back_32.bmp", 0x14C);
+  pauseBackground = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/menu_background/menuPause_32.bmp", 0x14C);
 
   playButton = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/buttons/play_32.bmp", 0x14C);
   optionsButton = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/buttons/options_32.bmp", 0x14C);
@@ -149,7 +151,7 @@ void draw_character(Position position) {
 
 void draw_menu() {
   VG_clear();
-  // draw_bitmaps();
+  //vg_draw_sprite(menuBackground);
   draw_buttons();
 }
 
@@ -163,12 +165,10 @@ void draw_game() {
 
 void draw_pause() {
   VG_clear();
+  vg_draw_sprite(pauseBackground);
   draw_pauseMenu_buttons();
 }
 
-void draw_bitmaps() {
-  vg_draw_sprite(menuBackground);
-}
 
 void draw_hotbar(Backpack *b) {
   HotbarSprite->position.x = mode_info.XResolution - HotbarSprite->width - 16;
