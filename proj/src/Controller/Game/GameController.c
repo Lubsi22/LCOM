@@ -44,7 +44,8 @@ void update_Timer() {
     case GAME_STATE:
     update_game();
       break;
-
+    case PAUSE_STATE:
+    break;
     case OPTIONS_STATE:
       break;
 

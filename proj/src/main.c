@@ -53,13 +53,13 @@ int(proj_main_loop)() {
     return 1;
   if (mouse_subscribe_int(&bit_no_mouse) != 0)
     return 1;
-  
-  gamecontroller_init();
-  
-  setup_sprites();
-  
 
-  while (gamestate == EXIT_STATE) { /* You may want to use a different condition */
+  gamecontroller_init();
+
+  setup_sprites();
+
+
+  while (gamestate != EXIT_STATE) { /* You may want to use a different condition */
     /* Get a request message. */
     if ((r = driver_receive(ANY, &msg, &ipc_status)) != 0) {
       printf("driver_receive failed with: %d", r);

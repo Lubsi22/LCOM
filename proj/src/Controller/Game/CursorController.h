@@ -5,6 +5,7 @@
 #include "src/Controller/Game/GameState.h"
 #include "src/Model/Elements/Cursor.h"
 #include "src/Controller/Game/MapController.h"
+#include "src/Controller/Game/PauseController.h"
 #include "src/Model/Elements/Backpack.h"
 
 typedef struct{

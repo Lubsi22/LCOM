@@ -16,10 +16,7 @@ static sprite_t *Wood = NULL;
 sprite_t *playButton = NULL;
 sprite_t *optionsButton = NULL;
 sprite_t *exitButton = NULL;
-Position playButtonPosition = {426, 330};
-Position optionsButtonPosition = {426, 460};
-Position exitButtonPosition = {426, 590};
-
+sprite_t *pauseButton = NULL;
 
 static int walk_frame = 0;
 static int frame_counter = 0;
@@ -41,6 +38,7 @@ void setup_sprites() {
   playButton = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/buttons/play_32.bmp", 0x14C);
   optionsButton = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/buttons/options_32.bmp", 0x14C);
   exitButton = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/buttons/exit_32.bmp", 0x14C);
+  pauseButton = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/buttons/pause_32.bmp", 0x14C);
 
   cursor1 = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/cursor/Cursor_32.bmp", 0x14C);
   get_cursor()->width = cursor1->width;
@@ -71,7 +69,6 @@ void setup_sprites() {
 }
 
 void draw() {
-
   switch (gamestate) {
     case MENU_STATE:
       draw_menu();
@@ -83,6 +80,10 @@ void draw() {
       break;
 
     case OPTIONS_STATE:
+      break;
+
+    case PAUSE_STATE:
+      draw_pause();
       break;
 
     case EXIT_STATE:
@@ -148,7 +149,7 @@ void draw_character(Position position) {
 
 void draw_menu() {
   VG_clear();
-  draw_bitmaps();
+  // draw_bitmaps();
   draw_buttons();
 }
 
@@ -157,6 +158,12 @@ void draw_game() {
   draw_Map();
   draw_hotbar(get_player()->backpack);
   draw_character(get_player()->position);
+  draw_pause_button();
+}
+
+void draw_pause() {
+  VG_clear();
+  draw_pauseMenu_buttons();
 }
 
 void draw_bitmaps() {
@@ -168,20 +175,20 @@ void draw_hotbar(Backpack *b) {
   HotbarSprite->position.y = 8;
   vg_draw_sprite(HotbarSprite);
 
-  for(int i= 0; i< BACKPACK_SIZE; i++){
+  for (int i = 0; i < BACKPACK_SIZE; i++) {
     switch (b->slots[i]) {
-    case ITEM_EARTH:
-      Dirt->position.x = i*48 + HotbarSprite->position.x + 8;
-      Dirt->position.y = HotbarSprite->position.y + 8;
-      vg_draw_sprite(Dirt);
-      break;
-    case ITEM_WOOD:
-      Wood->position.x = i*48 + HotbarSprite->position.x + 8;
-      Wood->position.y = HotbarSprite->position.y + 8;
-      vg_draw_sprite(Wood);
-      break;
-    default:
-      break;
+      case ITEM_EARTH:
+        Dirt->position.x = i * 48 + HotbarSprite->position.x + 8;
+        Dirt->position.y = HotbarSprite->position.y + 8;
+        vg_draw_sprite(Dirt);
+        break;
+      case ITEM_WOOD:
+        Wood->position.x = i * 48 + HotbarSprite->position.x + 8;
+        Wood->position.y = HotbarSprite->position.y + 8;
+        vg_draw_sprite(Wood);
+        break;
+      default:
+        break;
     }
   }
 }
@@ -192,8 +199,19 @@ void draw_cursor(Position position) {
 }
 
 void draw_buttons() {
+
+  Position playButtonPosition = {426, 330};
+  Position optionsButtonPosition = {426, 460};
+  Position exitButtonPosition = {426, 590};
   draw_playButton(playButtonPosition);
   draw_optionsButton(optionsButtonPosition);
+  draw_exitButton(exitButtonPosition);
+}
+
+void draw_pauseMenu_buttons(){
+  Position playButtonPosition = {426,220};
+  Position exitButtonPosition = {426,350};
+  draw_playButton( playButtonPosition);
   draw_exitButton(exitButtonPosition);
 }
 
@@ -207,58 +225,56 @@ void draw_optionsButton(Position position) {
   vg_draw_sprite(optionsButton);
 }
 
-void draw_Map(){
-    MapController *mc = get_MapController();
-    for(size_t i = 0; i < mc->map->count_elements; i++) {
-        Element *e = mc->map->elements[i];
-        switch (e->type) {
-            case ELEMENT_EARTH:
-                if (!e->block_up) {
-                    W_Dirt->position = e->position;
-                    vg_draw_sprite(W_Dirt);
-                } else {
-                    Dirt->position = e->position;
-                    vg_draw_sprite(Dirt);
-                }
-                break;
-            case ELEMENT_TREE:
-                if (e->block_up) {
-                    Tree_Growing->position = e->position;
-                    vg_draw_sprite(Tree_Growing);
-                }
-                else if (e->data.tree.growth_stage == TREE_SAPPLING) {
-                    Tree_Growing->position = e->position;
-                    vg_draw_sprite(Tree_Growing);
-                }
-                else if (e->data.tree.growth_stage == TREE_MEDIUM) {
-                    Tree_Growing->position = e->position;
-                    vg_draw_sprite(Tree_Growing);
-                } else {
-                    Tree_Adult->position = e->position;
-                    vg_draw_sprite(Tree_Adult);
-                }
-                break;
-            case ELEMENT_WOOD:
-                Wood->position = e->position;
-                vg_draw_sprite(Wood);
-                break;
-            default:
-                break;
+void draw_Map() {
+  MapController *mc = get_MapController();
+  for (size_t i = 0; i < mc->map->count_elements; i++) {
+    Element *e = mc->map->elements[i];
+    switch (e->type) {
+      case ELEMENT_EARTH:
+        if (!e->block_up) {
+          W_Dirt->position = e->position;
+          vg_draw_sprite(W_Dirt);
         }
+        else {
+          Dirt->position = e->position;
+          vg_draw_sprite(Dirt);
+        }
+        break;
+      case ELEMENT_TREE:
+        if (e->block_up) {
+          Tree_Growing->position = e->position;
+          vg_draw_sprite(Tree_Growing);
+        }
+        else if (e->data.tree.growth_stage == TREE_SAPPLING) {
+          Tree_Growing->position = e->position;
+          vg_draw_sprite(Tree_Growing);
+        }
+        else if (e->data.tree.growth_stage == TREE_MEDIUM) {
+          Tree_Growing->position = e->position;
+          vg_draw_sprite(Tree_Growing);
+        }
+        else {
+          Tree_Adult->position = e->position;
+          vg_draw_sprite(Tree_Adult);
+        }
+        break;
+      case ELEMENT_WOOD:
+        Wood->position = e->position;
+        vg_draw_sprite(Wood);
+        break;
+      default:
+        break;
     }
-
   }
+}
 void draw_exitButton(Position position) {
   exitButton->position = position;
   vg_draw_sprite(exitButton);
 }
 
-bool is_button_clicked(sprite_t *button, Position buttonPos) {
-  Cursor *cursor = get_cursor();
-  return (
-    // ouse_reading.elem.lb &&
-    cursor->position.x >= buttonPos.x &&
-    cursor->position.x <= buttonPos.x + button->width &&
-    cursor->position.y >= buttonPos.y &&
-    cursor->position.y <= buttonPos.y + button->height);
+
+void draw_pause_button() {
+  Position position = {100,100};
+  optionsButton->position = position;
+  vg_draw_sprite(pauseButton);
 }
