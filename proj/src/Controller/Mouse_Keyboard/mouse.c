@@ -46,7 +46,7 @@ int(read_Command_KBC)() {
 
     util_sys_inb(KBC_ST_REG, &status); /* assuming it returns OK */
     /* loop while 8042 output buffer is empty */
-    if (status & KBC_OBF) {
+    if ((status & KBC_OBF) && (status & BIT(5))) {
       util_sys_inb(KBC_OUT_BUF, &data); /* ass. it returns OK */
       if ((status & (KBC_PAR_ERR | KBC_TO_ERR)) == 0) {
         mouse_reading.elem.bytes[mouse_reading.byte_index] = data;
@@ -105,6 +105,7 @@ int(write_command_KBC)(uint8_t port,uint8_t command){
 int(mouse_data_reporting)(uint8_t cmd) {
   uint8_t status;
   uint8_t response;
+  
 
   if (write_command_KBC(KBC_CMD_REG, 0xD4) != 0) {
     return 1;

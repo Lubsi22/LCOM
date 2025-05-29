@@ -30,6 +30,7 @@ Map *new_Map(void){
     m->sun = *new_Sun((Position){.x = mode_info.XResolution+120, .y = mode_info.XResolution+121}, 120, 121);
     m->moon = *new_Moon((Position){.x = mode_info.XResolution+130, .y = mode_info.XResolution+130}, 130, 130);
     m->cloud = *new_Cloud((Position){.x = 15, .y = 15}, 220, 105);
+    m->cloud2 = *new_Cloud((Position){.x =mode_info.XResolution - 240 , .y = 30}, 104, 104);
 
     int idx = 0;
     for(int y = mode_info.YResolution - 32; y >= mode_info.YResolution - 32*3;y -= 32){

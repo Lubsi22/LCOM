@@ -14,6 +14,14 @@
 
 void setup_sprites();
 void draw();
+void draw_menu();
+void draw_game();
+void draw_bitmaps();
+void draw_hotbar(Backpack *b);
+void draw_buttons();
+void draw_exitButton(Position position);
+void draw_playButton(Position position);
+void draw_optionsButton(Position position);
 void draw_cursor(Position position);
 void draw_character(Position position);
 void draw_Map();
