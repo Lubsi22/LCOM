@@ -19,7 +19,7 @@ static bool AABB(Position p, int16_t Pw, int16_t Ph, Position o, int16_t Ow, int
 static bool distance(Position p1, Position p2) {
   int16_t dx = p1.x - p2.x;
   int16_t dy = p1.y - p2.y;
-  return (dx * dx + dy * dy) <= (8 * 8);
+  return (dx * dx + dy * dy) > (128 * 128);
 }
 
 void Update_Mouse(Cursor *c, GameState gamestate) {
@@ -33,6 +33,7 @@ void MoveCursor(Cursor *c, mouse_reading_t mouse_reading) {
   const int16_t dx = mouse_reading.elem.delta_x;
   const int16_t dy = mouse_reading.elem.delta_y;
   Position pos = c->position;
+
   // sense
   const int SENS_DIV = 2;
   // nova posição
@@ -66,7 +67,6 @@ void MoveCursor(Cursor *c, mouse_reading_t mouse_reading) {
 static CursorController check_collision(const Position pos, const MapController *mc) {
   CursorController cc = {.idx = 0, .collision = false};
   if(distance(pos, mc->map->player->position)) {
-    cc.collision = true;
     return cc;
   }
 
@@ -99,6 +99,10 @@ static bool delete_block(CursorController cc, MapController *mc) {
 bool can_place_block(Position pos, MapController *mc) {
   if (pos.y + 32 >= mode_info.YResolution)
     return true;
+
+  if(distance(pos, mc->map->player->position)) {
+    return false;
+  }
 
   for (size_t i = 0; i < mc->map->count_elements; i++) {
     Element *e = mc->map->elements[i];
