@@ -46,6 +46,7 @@
         "locale": "c",
         "ratio": "c",
         "tuple": "c",
-        "element.h": "c"
+        "element.h": "c",
+        "player.h": "c"
     }
 }

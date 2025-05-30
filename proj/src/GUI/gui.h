@@ -20,6 +20,15 @@
 #include "src/GUI/bitmap.h"
 #include "src/Controller/VBE/GPU.h"
 
+/**
+ * @file GUI.h
+ * @brief Declares functions and global resources related to graphical user interface rendering.
+ *
+ * Hhandles all GUI rendering, including menu screens, buttons, sprites, 
+ * and the in-game HUD (hotbar, cursor, etc.).
+ */
+
+
 extern sprite_t *playButton;
 extern sprite_t *optionsButton;
 extern sprite_t *exitButton;
