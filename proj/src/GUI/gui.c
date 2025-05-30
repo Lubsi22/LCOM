@@ -35,9 +35,9 @@ sprite_t *optionsButton = NULL;
 sprite_t *exitButton = NULL;
 sprite_t *pauseButton = NULL;
 
-// static int walk_frame = 0;
-// static int frame_counter = 0;
-// static bool facing_left = false;
+//static int walk_frame = 0;
+//static int frame_counter = 0;
+//static bool facing_left = false;
 
 void setup_sprites(uint16_t mode) {
 
@@ -151,22 +151,22 @@ void setup_sprites(uint16_t mode) {
     Number[i] = bitmap_load(filepath, mode);
   }
 
-  for (int i = 1; i < 7; i++) {
+  for (int i = 0; i < 8; i++) {
     sprintf(filepath, "/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Character/walking/walk%d%s.bmp", i, suffix);
     Walk[i] = bitmap_load(filepath, mode);
   }
 
-  for (int i = 1; i < 8; i++) {
+  for (int i = 0; i < 7; i++) {
     sprintf(filepath, "/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Character/idle/idle%d%s.bmp", i, suffix);
     Idle[i] = bitmap_load(filepath, mode);
   }
 
-  for (int i = 1; i < 4; i++) {
+  for (int i = 0; i < 3; i++) {
     sprintf(filepath, "/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Character/jump/jump%d%s.bmp", i, suffix);
     Jump[i] = bitmap_load(filepath, mode);
   }
 
-  for (int i = 1; i < 7; i++) {
+  for (int i = 0; i < 6; i++) {
     sprintf(filepath, "/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Character/attack/ataque%d%s.bmp", i, suffix);
     Attack[i] = bitmap_load(filepath, mode);
   }
@@ -211,16 +211,15 @@ void draw_character(Position position) {
   if (position.y != last_pos.y) {
     sprite = Jump[jump_frame];
     frame_counter++;
-    if (frame_counter >= 10) {
+    if (frame_counter >= 30) {
       jump_frame = (jump_frame + 1) % 3;
       frame_counter = 0;
-      printf("Jump loop");
     }
   }
   else if (position.x != last_pos.x) {
     sprite = Walk[walk_frame];
     frame_counter++;
-    if (frame_counter >= 10) {
+    if (frame_counter >= 30) {
       walk_frame = (walk_frame + 1) % 8;
       frame_counter = 0;
     }
@@ -229,7 +228,7 @@ void draw_character(Position position) {
   else {
     sprite = Idle[idle_frame];
     frame_counter++;
-    if (frame_counter >= 10) {
+    if (frame_counter >= 30) {
       idle_frame = (idle_frame + 1) % 7;
       frame_counter = 0;
     }
@@ -245,10 +244,10 @@ void draw_character(Position position) {
   sprite->position = position;
 
   if (facing_left) {
-    vg_draw_sprite(sprite);
+    vg_draw_sprite_flipped(sprite);
   }
   else {
-    vg_draw_sprite_flipped(sprite);
+    vg_draw_sprite(sprite);
   }
 
   last_pos = position;
@@ -265,12 +264,9 @@ void draw_game() {
   VG_clear();
   draw_Map();
   draw_hotbar(get_player()->backpack);
-  printf("hbar");
   draw_character(get_player()->position);
-  printf("char");
   Position position = {20, 20};
   draw_Button(position, pauseButton);
-  printf("button");
 }
 
 void draw_pause() {
@@ -405,10 +401,10 @@ void draw_Map() {
         Tree_Growing->position = e->position;
         vg_draw_sprite(Tree_Growing);
       }
-      // else if (e->data.tree.growth_stage == TREE_SAPPLING) {
-      //   Tree_sappling->position = e->position;
-      //   vg_draw_sprite(Tree_sappling);
-      // }
+      else if (e->data.tree.growth_stage == TREE_SAPPLING) {
+         Tree_Growing->position = e->position;
+         vg_draw_sprite(Tree_Growing);
+       }
       else if (e->data.tree.growth_stage == TREE_MEDIUM) {
         Tree_Growing->position = e->position;
         vg_draw_sprite(Tree_Growing);

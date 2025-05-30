@@ -75,7 +75,7 @@ void change_video_mode(uint16_t mode) {
     return;
   }
 
-  if (VG_init(mode) == NULL) {
+  if (VG_init(mode) != 0) {
     printf("Error initializing video mode %x\n", mode);
     return;
   }

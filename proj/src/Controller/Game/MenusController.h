@@ -5,6 +5,5 @@
 extern GameState gamestate;
 
 void MenuInit();
-void change_video_mode(uint16_t mode);
 
 #endif
