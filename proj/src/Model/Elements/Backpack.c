@@ -86,7 +86,14 @@ void Backpack_add(Backpack *b, Element *element) {
       for (int i = 0; i < BACKPACK_SIZE; i++) {
         if (b->slots[i] == ITEM_NONE) {
           b->slots[i] = ITEM_SAPPLING;
+          if (element->data.tree.growth_stage == TREE_FINAL_STAGE) {
+          b->quantity[i] = 2;
+          sappling_added = true;
+        }
+        else {
           b->quantity[i] = 1;
+          sappling_added = true;
+        }
           return;
         }
       }
