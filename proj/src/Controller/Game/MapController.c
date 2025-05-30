@@ -91,15 +91,16 @@ void check_up(MapController *mc){
     }
 }
 
-static void update_Trees(){
+void update_Trees(MapController *mc) {
 
     for(size_t i = 0; i < mc->map->count_elements; i++) {
         Element *e = mc->map->elements[i];
         if (e->type == ELEMENT_TREE) {
-            if (e->data.tree.growth_stage == TREE_SAPPLING) {
+            e->data.tree.tree_age++;
+            if (e->data.tree.growth_stage == TREE_SAPPLING && e->data.tree.tree_age >= 5) {
                 e->data.tree.growth_stage = TREE_MEDIUM;
                 e->height = 120;
-            } else if (e->data.tree.growth_stage == TREE_MEDIUM) {
+            } else if (e->data.tree.growth_stage == TREE_MEDIUM && e->data.tree.tree_age >= 10) {
                 e->data.tree.growth_stage = TREE_FINAL_STAGE;
                 e->height = 129;
                 e->position.y -= 9;
@@ -147,8 +148,6 @@ void update_map(){
         bg=BG_NIGHT;
     }
     if(Hours >= 480){ 
-        update_Trees();
         Hours = 0;
-
     }
 }

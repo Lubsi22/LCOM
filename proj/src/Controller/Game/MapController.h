@@ -21,6 +21,8 @@ void add(MapController *mc, ElementType type , Position position,
 void delete(MapController *mc, size_t idx);
 void check_up(MapController *mc);
 Player* get_player();
+void update_Trees(MapController *mc);
 void update_map();
+
 
 #endif

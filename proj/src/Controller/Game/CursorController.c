@@ -87,7 +87,7 @@ static bool delete_block(CursorController cc, MapController *mc) {
     Element *element = mc->map->elements[cc.idx];
     
     delete (mc, cc.idx);
-
+    
     Backpack_add(get_player()->backpack, element);
     return true;
   }

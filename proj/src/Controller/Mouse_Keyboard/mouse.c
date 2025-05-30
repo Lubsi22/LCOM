@@ -105,11 +105,11 @@ int(write_command_KBC)(uint8_t port,uint8_t command){
 
 int(mouse_data_reporting)(uint8_t cmd) {
 
-  sys_irqdisable(&hook_id_mouse);
+  if(sys_irqdisable(&hook_id_mouse) != 0) return 1;
 
   uint8_t status;
 
-  sys_outb(KBC_CMD_REG, 0xD4);
+  if(sys_outb(KBC_CMD_REG, 0xD4) != 0) return 1;
   for (int i = 0; i < 5; i++) {
     util_sys_inb(KBC_ST_REG, &status);
     

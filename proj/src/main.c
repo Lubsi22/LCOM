@@ -92,17 +92,17 @@ int(proj_main_loop)() {
 
   gamecontroller_exit();
 
-  if (vg_exit() != 0)
+  if (mouse_data_reporting(0xF5) != 0)
     return 1;
 
   if (timer_unsubscribe_int() != 0)
     return 1;
   if (keyboard_unsubscribe_int() != 0)
     return 1;
-
-  if (mouse_data_reporting(0xF5) != 0)
-    return 1;
   if (mouse_unsubscribe_int() != 0)
+    return 1;
+
+  if (vg_exit() != 0)
     return 1;
 
   return 0;
