@@ -5,6 +5,11 @@
 
 #include "i8254.h"
 
+/**
+ * @file timer.c
+ * @brief Implements timer configuration, subscription, and interrupt handling using the i8254.
+ */
+
 int counter_TIMER = 0;
 int hook_id_TIMER = 0;
 
