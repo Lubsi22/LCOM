@@ -1,5 +1,13 @@
 #include "CursorController.h"
 
+/**
+ * @file CursorController.c
+ * @brief Implements cursor movement, interactions (placing/removing blocks), and menu button handling.
+ *
+ * Controls how the mouse cursor behaves across different game states.
+ * Includes logic for block placement/removal in GAME_STATE and UI interaction in MENU/PAUSE_STATE.
+ */
+
 static bool Remove_Block(Position p, Position o, int16_t Ow, int16_t Oh) {
   if ((p.x < o.x) || (p.x > o.x + Ow))
     return false;

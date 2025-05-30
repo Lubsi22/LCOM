@@ -8,6 +8,14 @@
 #include "src/Controller/Game/MenusController.h"
 #include "src/Model/Elements/Backpack.h"
 
+/**
+ * @file CursorController.h
+ * @brief Declares functions and data structures for handling cursor movement and interaction.
+ *
+ * Handles the player's mouse cursor, including movement logic based on mouse input,
+ * collision checks with elements, and button press effects depending on the current game state.
+ */
+
 typedef struct{
    size_t idx;
    bool collision;
