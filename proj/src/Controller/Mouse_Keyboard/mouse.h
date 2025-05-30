@@ -6,6 +6,15 @@
 #include <stdint.h>
 #include "i8042.h"
 
+/**
+ * @file mouse.h
+ * @brief Declares functions, structures and enums for mouse interaction and handling.
+ *
+ * Includes support for subscribing to mouse interrupts, parsing packets,
+ * handling communication with the KBC, and running a basic gesture recognition
+ * state machine.
+ */
+
 typedef struct mouse_reading_t
 {
     struct packet elem;

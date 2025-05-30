@@ -3,6 +3,11 @@
 #include "mouse.h"
 #include <stdint.h>
 
+/**
+ * @file mouse.c
+ * @brief Implements mouse interrupt handling, packet parsing, KBC communication and gesture recognition.
+ */
+
 static int hook_id_mouse = 12;
 
 mouse_reading_t mouse_reading = {.byte_index = 0};
