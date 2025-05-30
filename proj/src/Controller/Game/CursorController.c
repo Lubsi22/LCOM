@@ -85,10 +85,11 @@ static CursorController check_collision(const Position pos, const MapController 
 static bool delete_block(CursorController cc, MapController *mc) {
   if (cc.collision) {
     Element *element = mc->map->elements[cc.idx];
-    
-    delete (mc, cc.idx);
-    
-    Backpack_add(get_player()->backpack, element);
+  
+    if(delete (mc, cc.idx)){
+      Backpack_add(get_player()->backpack, element);
+    }
+  
     return true;
   }
   return false;
@@ -96,7 +97,7 @@ static bool delete_block(CursorController cc, MapController *mc) {
 
 
 
-bool can_place_block(Position pos, MapController *mc) {
+bool can_place_block(Position pos, MapController *mc, ItemType type) {
   if (pos.y + 32 >= mode_info.YResolution)
     return false;
 
@@ -116,6 +117,31 @@ bool can_place_block(Position pos, MapController *mc) {
     return false;
   }
 
+  if(type == ITEM_SAPPLING) {
+    for (size_t i = 0; i < mc->map->count_elements; i++) {
+      Element *e = mc->map->elements[i];
+      bool adjacent_left = (pos.x + 32 == e->position.x &&
+                          pos.y < e->position.y + e->height &&
+                          pos.y + 32 > e->position.y && e->type == ELEMENT_EARTH);
+
+    bool adjacent_right = (pos.x == e->position.x + e->width &&
+                           pos.y < e->position.y + e->height &&
+                           pos.y + 32 > e->position.y && e->type == ELEMENT_EARTH);
+
+    bool adjacent_top = (pos.y + 32 == e->position.y &&
+                         pos.x < e->position.x + e->width &&
+                         pos.x + 32 > e->position.x && e->type == ELEMENT_EARTH);
+
+    bool adjacent_bottom = (pos.y == e->position.y + e->height &&
+                            pos.x < e->position.x + e->width &&
+                            pos.x + 32 > e->position.x && e->type == ELEMENT_EARTH);
+
+    if (adjacent_left || adjacent_right || adjacent_top || adjacent_bottom) {
+      return true;
+    }
+  }
+  return false;
+  }
   for (size_t i = 0; i < mc->map->count_elements; i++) {
     Element *e = mc->map->elements[i];
 
@@ -146,12 +172,13 @@ static void add_block(Backpack *b, MapController *mc, Cursor *c) {
   Position aligned_pos;
   aligned_pos.x = (c->position.x / 32) * 32;
   aligned_pos.y = (c->position.y / 32) * 32;
-  if (!can_place_block(aligned_pos, mc))
-    return;
 
   int sel = b->selected;
   ItemType type = b->slots[sel];
   if (type == ITEM_NONE || b->quantity[sel] == 0)
+    return;
+
+  if (!can_place_block(aligned_pos, mc, type))
     return;
 
   ElementType elem_type = itemType_to_elementType(type);

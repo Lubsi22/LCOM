@@ -9,6 +9,7 @@ typedef enum {
     ELEMENT_EARTH,
     ELEMENT_TREE,
     ELEMENT_WOOD,
+    ELEMENT_BEDROCK,
     ELEMENT_NONE,
 } ElementType;
 

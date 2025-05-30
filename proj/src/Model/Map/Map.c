@@ -33,16 +33,23 @@ Map *new_Map(void){
     m->cloud2 = *new_Cloud((Position){.x =mode_info.XResolution - 240 , .y = 30}, 104, 104);
 
     int idx = 0;
-    for(int y = mode_info.YResolution - 32; y >= mode_info.YResolution - 32*3;y -= 32){
+    for(int y = mode_info.YResolution - 32; y > mode_info.YResolution - 32*2; y -= 32){
+        for(int x = 0; x < mode_info.XResolution ; x+= 32 ){
+            Position p = {.x = x, .y = y};
+            m->elements[idx++] = new_Element(ELEMENT_BEDROCK, p, 32, 32, false);
+        }
+    }
+
+    for(int y = mode_info.YResolution - 32*2; y >= mode_info.YResolution - 32*3;y -= 32){
         for(int x = 0; x < mode_info.XResolution ; x+= 32 ){
             Position p = {.x = x, .y = y};
             m->elements[idx++] = new_Element(ELEMENT_EARTH, p, 32, 32, false);
         }
     }
 
-    m->elements[idx++] = new_Element(ELEMENT_TREE, (Position){.x = 0, .y = mode_info.YResolution - 32*3 -120}, 64, 120, false);
-    m->elements[idx++] = new_Element(ELEMENT_TREE , (Position){.x = mode_info.XResolution - 64, .y = mode_info.YResolution - 32*3 -120}, 64, 120, false);  
-    m->elements[idx++] = new_Element(ELEMENT_TREE ,(Position){.x = mode_info.XResolution / 2 , .y = mode_info.YResolution - 32*3 -120}, 64, 120, false);
+    m->elements[idx++] = new_Element(ELEMENT_TREE, (Position){.x = 0, .y = mode_info.YResolution - 32*3 - 32}, 64, 32, false);
+    m->elements[idx++] = new_Element(ELEMENT_TREE , (Position){.x = mode_info.XResolution - 64, .y = mode_info.YResolution - 32*3 - 32}, 64, 32, false);  
+    m->elements[idx++] = new_Element(ELEMENT_TREE ,(Position){.x = mode_info.XResolution / 2 , .y = mode_info.YResolution - 32*3 - 32}, 64, 32, false);
     return m;
 }
 void delete_Map(Map *m){
