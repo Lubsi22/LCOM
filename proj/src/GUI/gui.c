@@ -15,11 +15,13 @@ static sprite_t *BgNight = NULL;
 static sprite_t *BgSet = NULL;
 static sprite_t *BgRise = NULL;
 static sprite_t *HotbarSprite = NULL;
+static sprite_t *HotbarSelectedSprite = NULL;
 static sprite_t *Tree_sappling = NULL;
 static sprite_t *Tree_Growing = NULL;
 static sprite_t *Tree_Adult = NULL;
 static sprite_t *menuBackground = NULL;
 static sprite_t *pauseBackground = NULL;
+static sprite_t *optionsBackground = NULL;
 static sprite_t *Wood = NULL;
 static sprite_t *Number[10] = {NULL};
 
@@ -49,6 +51,7 @@ void setup_sprites() {
 
   menuBackground = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/menu_background/menu_back_32.bmp", 0x14C);
   pauseBackground = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/menu_background/menuPause_32.bmp", 0x14C);
+  optionsBackground = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/menu_background/options_background_32.bmp", 0x14C);
 
   playButton = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/buttons/play_32.bmp", 0x14C);
   optionsButton = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/buttons/options_32.bmp", 0x14C);
@@ -75,6 +78,7 @@ void setup_sprites() {
   Tree_Growing = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/Tree/Tree_32.bmp", 0x14C);
   Tree_Adult = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/Tree/Tree_adult_32.bmp", 0x14C);
   HotbarSprite = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Hotbar/Hotbar_32.bmp", 0x14C);
+  HotbarSelectedSprite = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Hotbar/Hotbar_S_32.bmp", 0x14C);
 
   Wood = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/Wood/Wood_32.bmp", 0x14C);
 
@@ -185,7 +189,7 @@ void draw_character(Position position) {
 
 void draw_menu() {
   VG_clear();
-  vg_draw_sprite(menuBackground);
+  // vg_draw_sprite(menuBackground);
   draw_buttons();
 }
 
@@ -203,29 +207,37 @@ void draw_pause() {
   draw_pauseMenu_buttons();
 }
 
-void draw_options(){
+void draw_options() {
   VG_clear();
-  vg_draw_sprite(pauseBackground);
+  vg_draw_sprite(optionsBackground);
 }
 
 void draw_hotbar(Backpack *b) {
-  HotbarSprite->position.x = mode_info.XResolution - HotbarSprite->width - 16;
-  HotbarSprite->position.y = 8;
-  vg_draw_sprite(HotbarSprite);
+  int start_x = mode_info.XResolution - (HotbarSprite->width * BACKPACK_SIZE) - 16;
+  int start_y = 8;
 
   for (int i = 0; i < BACKPACK_SIZE; i++) {
+    HotbarSprite->position.x = start_x + (i * HotbarSprite->width);
+    HotbarSprite->position.y = start_y;
+    vg_draw_sprite(HotbarSprite);
+  }
+
+  for (int i = 0; i < BACKPACK_SIZE; i++) {
+    int item_x = start_x + (i * HotbarSprite->width) + 8;
+    int item_y = start_y + 8;
     switch (b->slots[i]) {
       case ITEM_EARTH:
-        Dirt->position.x = i * 48 + HotbarSprite->position.x + 8;
-        Dirt->position.y = HotbarSprite->position.y + 8;
+        Dirt->position.x = item_x;
+        Dirt->position.y = item_y;
         Number[b->quantity[i]]->position.x = Dirt->position.x + 16;
         Number[b->quantity[i]]->position.y = Dirt->position.y + 16;
         vg_draw_sprite(Dirt);
         vg_draw_sprite(Number[b->quantity[i]]);
         break;
       case ITEM_WOOD:
-        Wood->position.x = i * 48 + HotbarSprite->position.x + 8;
-        Wood->position.y = HotbarSprite->position.y + 8;
+
+        Wood->position.x = item_x;
+        Wood->position.y = item_y;
         Number[b->quantity[i]]->position.x = Wood->position.x + 16;
         Number[b->quantity[i]]->position.y = Wood->position.y + 16;
         vg_draw_sprite(Wood);
@@ -252,10 +264,10 @@ void draw_buttons() {
   draw_exitButton(exitButtonPosition);
 }
 
-void draw_pauseMenu_buttons(){
+void draw_pauseMenu_buttons() {
   Position playButtonPosition = {401, 220};
   Position exitButtonPosition = {401, 350};
-  draw_playButton( playButtonPosition);
+  draw_playButton(playButtonPosition);
   draw_exitButton(exitButtonPosition);
 }
 
@@ -343,9 +355,8 @@ void draw_exitButton(Position position) {
   vg_draw_sprite(exitButton);
 }
 
-
 void draw_pause_button() {
-  Position position = {20,20};
+  Position position = {20, 20};
   pauseButton->position = position;
   vg_draw_sprite(pauseButton);
 }
