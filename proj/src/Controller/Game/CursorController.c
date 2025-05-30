@@ -18,6 +18,12 @@ static bool AABB(Position p, int16_t Pw, int16_t Ph, Position o, int16_t Ow, int
   return true;
 }
 
+static bool distance(Position p1, Position p2) {
+  int16_t dx = p1.x - p2.x;
+  int16_t dy = p1.y - p2.y;
+  return (dx * dx + dy * dy) > (128 * 128);
+}
+
 void Update_Mouse(Cursor *c, GameState gamestate) {
 
   MoveCursor(c, get_mouse_reading());
@@ -28,6 +34,7 @@ void MoveCursor(Cursor *c, mouse_reading_t mouse_reading) {
   const int16_t dx = mouse_reading.elem.delta_x;
   const int16_t dy = mouse_reading.elem.delta_y;
   Position pos = c->position;
+
   // sense
   const int SENS_DIV = 2;
   // nova posição
@@ -39,8 +46,8 @@ void MoveCursor(Cursor *c, mouse_reading_t mouse_reading) {
     pos.x = 0;
     screenCollision = true;
   }
-  else if (pos.x + c->width > mode_info.XResolution) {
-    pos.x = mode_info.XResolution - c->width;
+  else if (pos.x > mode_info.XResolution) {
+    pos.x = mode_info.XResolution - 1;
     screenCollision = true;
   }
 
@@ -48,8 +55,8 @@ void MoveCursor(Cursor *c, mouse_reading_t mouse_reading) {
     pos.y = 0;
     screenCollision = true;
   }
-  else if (pos.y + c->height > mode_info.YResolution) {
-    pos.y = mode_info.YResolution - c->height;
+  else if (pos.y > mode_info.YResolution) {
+    pos.y = mode_info.YResolution - 1;
     screenCollision = true;
   }
 
@@ -60,6 +67,10 @@ void MoveCursor(Cursor *c, mouse_reading_t mouse_reading) {
 
 static CursorController check_collision(const Position pos, const MapController *mc) {
   CursorController cc = {.idx = 0, .collision = false};
+  if(distance(pos, mc->map->player->position)) {
+    return cc;
+  }
+
   for (size_t i = 0; i < mc->map->count_elements; i++) {
     Element *e = mc->map->elements[i];
     if (Remove_Block(pos, e->position, e->width, e->height)) {
@@ -74,19 +85,24 @@ static CursorController check_collision(const Position pos, const MapController 
 static bool delete_block(CursorController cc, MapController *mc) {
   if (cc.collision) {
     Element *element = mc->map->elements[cc.idx];
-    ElementType removed_type = element->type;
-
+    
     delete (mc, cc.idx);
-
-    Backpack_add(get_player()->backpack, removed_type);
+    
+    Backpack_add(get_player()->backpack, element);
     return true;
   }
   return false;
 }
 
+
+
 bool can_place_block(Position pos, MapController *mc) {
   if (pos.y + 32 >= mode_info.YResolution)
-    return true;
+    return false;
+
+  if(distance(pos, mc->map->player->position)) {
+    return false;
+  }
 
   for (size_t i = 0; i < mc->map->count_elements; i++) {
     Element *e = mc->map->elements[i];

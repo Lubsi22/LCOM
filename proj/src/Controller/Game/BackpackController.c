@@ -3,9 +3,6 @@
 void backpack_select_item(){
     switch (scan_code[0])
     {
-    case 0x8B: 
-        backpack_select(get_player()->backpack, 0);
-        break;
     case 0x82:
         backpack_select(get_player()->backpack, 1);
         break;
@@ -17,6 +14,9 @@ void backpack_select_item(){
         break;
     case 0x85:
         backpack_select(get_player()->backpack, 4);
+        break;
+    case 0x86:
+        backpack_select(get_player()->backpack, 5);
         break;
     default:
         break;

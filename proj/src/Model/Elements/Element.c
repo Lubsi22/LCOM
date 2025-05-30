@@ -12,6 +12,7 @@ Element *new_Element(ElementType type, Position position, int16_t width, int16_t
     switch (type) {
         case ELEMENT_TREE:
             e->data.tree.growth_stage = TREE_SAPPLING;
+            e->data.tree.tree_age = 0;
             break;
         default:
             break;

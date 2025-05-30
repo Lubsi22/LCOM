@@ -20,6 +20,7 @@ typedef enum {
 
 typedef struct {
     TreeGrowthStage growth_stage;
+    int16_t tree_age;
 } TreeData;
 
 typedef struct {

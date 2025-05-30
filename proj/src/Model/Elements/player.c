@@ -18,6 +18,7 @@ Player *new_Player(Position position, bool on_ground){
 }
 
 void delete_Player(Player *p){
+    delete_Backpack(p->backpack);
     free(p);
 }
 

@@ -18,7 +18,7 @@ Map *new_Map(void){
     m->elements = malloc(m->count_elements * sizeof(*m->elements));
 
     Position p;
-    p.x = mode_info.XResolution / 2;
+    p.x = mode_info.XResolution / 2 + 64;
     p.y= 600;
     bool on_ground = false;
 

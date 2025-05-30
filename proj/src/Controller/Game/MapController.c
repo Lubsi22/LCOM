@@ -91,6 +91,25 @@ void check_up(MapController *mc){
     }
 }
 
+void update_Trees(MapController *mc) {
+
+    for(size_t i = 0; i < mc->map->count_elements; i++) {
+        Element *e = mc->map->elements[i];
+        if (e->type == ELEMENT_TREE) {
+            e->data.tree.tree_age++;
+            if (e->data.tree.growth_stage == TREE_SAPPLING && e->data.tree.tree_age >= 5) {
+                e->data.tree.growth_stage = TREE_MEDIUM;
+                e->height = 120;
+            } else if (e->data.tree.growth_stage == TREE_MEDIUM && e->data.tree.tree_age >= 10) {
+                e->data.tree.growth_stage = TREE_FINAL_STAGE;
+                e->height = 129;
+                e->position.y -= 9;
+            }
+        }
+    }
+
+}
+
 void update_map(){
     static int Hours = 0;
     static int cloud_direction = 1; // 1 for right, -1 for left
@@ -128,5 +147,7 @@ void update_map(){
     else if (Hours<480){
         bg=BG_NIGHT;
     }
-    if(Hours >= 480) Hours = 0;
+    if(Hours >= 480){ 
+        Hours = 0;
+    }
 }
