@@ -7,7 +7,7 @@
  * @file bitmap.h
  * @brief Declares data structures and functions for handling BMP image loading.
  *
- * This module defines the headers used to parse BMP image files and convert them
+ * Defines the headers used to parse BMP image files and convert them
  * into sprites usable within the graphical system.
  */
 
