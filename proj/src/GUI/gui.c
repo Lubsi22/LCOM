@@ -22,8 +22,12 @@ static sprite_t *Tree_Adult = NULL;
 static sprite_t *menuBackground = NULL;
 static sprite_t *pauseBackground = NULL;
 static sprite_t *optionsBackground = NULL;
+static sprite_t *mode1 = NULL;
+static sprite_t *mode2 = NULL;
+static sprite_t *mode3 = NULL;
 static sprite_t *Wood = NULL;
 static sprite_t *Number[10] = {NULL};
+static sprite_t *arrow = NULL;
 
 sprite_t *playButton = NULL;
 sprite_t *optionsButton = NULL;
@@ -52,11 +56,15 @@ void setup_sprites() {
   menuBackground = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/menu_background/menu_back_32.bmp", 0x14C);
   pauseBackground = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/menu_background/menuPause_32.bmp", 0x14C);
   optionsBackground = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/menu_background/options_background_32.bmp", 0x14C);
+  arrow = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/menu_background/seta_32.bmp", 0x14C);
 
   playButton = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/buttons/play_32.bmp", 0x14C);
   optionsButton = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/buttons/options_32.bmp", 0x14C);
   exitButton = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/buttons/exit_32.bmp", 0x14C);
   pauseButton = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/buttons/pause_32.bmp", 0x14C);
+  mode1 = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/buttons/800x600_32.bmp", 0x14C);
+  mode2 = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/buttons/1152x864_32.bmp", 0x14C);
+  mode3 = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/buttons/1280x1024_32.bmp", 0x14C);
 
   cursor1 = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/cursor/Cursor_32.bmp", 0x14C);
   get_cursor()->width = cursor1->width;
@@ -105,7 +113,6 @@ void setup_sprites() {
   if (exitButton == NULL) {
     printf("Error loading playButton\n");
   }
-
 }
 
 void draw() {
@@ -190,8 +197,8 @@ void draw_character(Position position) {
 
 void draw_menu() {
   VG_clear();
-  vg_draw_sprite(menuBackground);
-  draw_buttons();
+  //vg_draw_sprite(menuBackground);
+  draw_mainMenu_buttons();
 }
 
 void draw_game() {
@@ -199,7 +206,8 @@ void draw_game() {
   draw_Map();
   draw_hotbar(get_player()->backpack);
   draw_character(get_player()->position);
-  draw_pause_button();
+  Position position = {20, 20};
+  draw_Button(position, pauseButton);
 }
 
 void draw_pause() {
@@ -210,7 +218,8 @@ void draw_pause() {
 
 void draw_options() {
   VG_clear();
-  vg_draw_sprite(optionsBackground);
+  //vg_draw_sprite(optionsBackground);
+  draw_optionsMenu_buttons();
 }
 
 void draw_hotbar(Backpack *b) {
@@ -256,31 +265,36 @@ void draw_cursor(Position position) {
   vg_draw_sprite(cursor1);
 }
 
-void draw_buttons() {
-
+void draw_mainMenu_buttons() {
   Position playButtonPosition = {401, 330};
   Position optionsButtonPosition = {401, 460};
   Position exitButtonPosition = {401, 590};
-  draw_playButton(playButtonPosition);
-  draw_optionsButton(optionsButtonPosition);
-  draw_exitButton(exitButtonPosition);
+  draw_Button(playButtonPosition, playButton);
+  draw_Button(optionsButtonPosition, optionsButton);
+  draw_Button(exitButtonPosition, exitButton);
 }
 
 void draw_pauseMenu_buttons() {
   Position playButtonPosition = {401, 220};
   Position exitButtonPosition = {401, 350};
-  draw_playButton(playButtonPosition);
-  draw_exitButton(exitButtonPosition);
+  draw_Button(playButtonPosition, playButton);
+  draw_Button(exitButtonPosition, exitButton);
 }
 
-void draw_playButton(Position position) {
-  playButton->position = position;
-  vg_draw_sprite(playButton);
+void draw_optionsMenu_buttons() {
+  Position arrowPosition = {20,20};
+  Position mode1Position = {401, 330};
+  Position mode2Position = {401, 460};
+  Position mode3Position = {401, 590};
+  draw_Button(mode1Position, mode1);
+  draw_Button( mode2Position, mode2);
+  draw_Button( mode3Position, mode3);
+  draw_Button(arrowPosition, arrow);
 }
 
-void draw_optionsButton(Position position) {
-  optionsButton->position = position;
-  vg_draw_sprite(optionsButton);
+void draw_Button(Position position, sprite_t* sprite) {
+  sprite->position = position;
+  vg_draw_sprite(sprite);
 }
 
 void draw_Map() {
@@ -350,15 +364,4 @@ void draw_Map() {
         break;
     }
   }
-}
-
-void draw_exitButton(Position position) {
-  exitButton->position = position;
-  vg_draw_sprite(exitButton);
-}
-
-void draw_pause_button() {
-  Position position = {20, 20};
-  pauseButton->position = position;
-  vg_draw_sprite(pauseButton);
 }

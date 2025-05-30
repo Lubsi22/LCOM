@@ -210,4 +210,16 @@ void ButtonPressed(Cursor *c, mouse_reading_t mouse_reading) {
       }
     }
   }
+  else if (gamestate == OPTIONS_STATE) {
+    if (mouse_reading.elem.lb) {
+
+      Position arrowPosition = {20, 20};
+      // Position mode1Position = {401, 330};
+      // Position mode2Position = {401, 460};
+      // Position mode3Position = {401, 590};
+      if (Remove_Block (pos, arrowPosition, 92,92)){
+        gamestate = MENU_STATE;
+      }
+    }
+  }
 }
