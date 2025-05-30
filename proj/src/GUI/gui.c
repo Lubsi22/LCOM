@@ -105,6 +105,7 @@ void setup_sprites() {
   if (exitButton == NULL) {
     printf("Error loading playButton\n");
   }
+
 }
 
 void draw() {
@@ -189,7 +190,7 @@ void draw_character(Position position) {
 
 void draw_menu() {
   VG_clear();
-  // vg_draw_sprite(menuBackground);
+  vg_draw_sprite(menuBackground);
   draw_buttons();
 }
 
@@ -217,9 +218,10 @@ void draw_hotbar(Backpack *b) {
   int start_y = 8;
 
   for (int i = 0; i < BACKPACK_SIZE; i++) {
-    HotbarSprite->position.x = start_x + (i * HotbarSprite->width);
-    HotbarSprite->position.y = start_y;
-    vg_draw_sprite(HotbarSprite);
+    sprite_t *sprite = (i == b->selected) ? HotbarSelectedSprite : HotbarSprite;
+    sprite->position.x = start_x + (i * HotbarSprite->width);
+    sprite->position.y = start_y;
+    vg_draw_sprite(sprite);
   }
 
   for (int i = 0; i < BACKPACK_SIZE; i++) {

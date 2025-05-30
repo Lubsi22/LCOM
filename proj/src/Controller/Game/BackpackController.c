@@ -3,7 +3,7 @@
 void backpack_select_item(){
     switch (scan_code[0])
     {
-    case 0x8B: 
+    case 0x8B:
         backpack_select(get_player()->backpack, 0);
         break;
     case 0x82:
@@ -22,4 +22,3 @@ void backpack_select_item(){
         break;
     }
 }
-
