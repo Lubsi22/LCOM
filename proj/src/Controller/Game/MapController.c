@@ -102,8 +102,8 @@ void update_Trees(MapController *mc) {
                 e->height = 120;
             } else if (e->data.tree.growth_stage == TREE_MEDIUM && e->data.tree.tree_age >= 10) {
                 e->data.tree.growth_stage = TREE_FINAL_STAGE;
-                e->height = 129;
-                e->position.y -= 9;
+                e->height = 179;
+                e->position.y -= 59;
             }
         }
     }
