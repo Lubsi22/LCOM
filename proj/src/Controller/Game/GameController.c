@@ -75,6 +75,11 @@ void change_video_mode(uint16_t mode) {
     return;
   }
 
+  if(vg_map(mode) != 0) {
+    printf("Error mapping video memory for mode %x\n", mode);
+    return;
+  }
+
   if (VG_init(mode) != 0) {
     printf("Error initializing video mode %x\n", mode);
     return;
