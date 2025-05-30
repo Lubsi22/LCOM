@@ -19,7 +19,7 @@ extern sprite_t *exitButton;
 extern Position playButtonPosition;
 extern Position optionsButtonPosition;
 extern Position exitButtonPosition;
-void setup_sprites();
+void setup_sprites(uint16_t mode);
 void draw();
 void draw_cursor(Position position);
 void draw_game();

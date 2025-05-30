@@ -38,79 +38,139 @@ static int walk_frame = 0;
 static int frame_counter = 0;
 static bool facing_left = false;
 
-void setup_sprites() {
-  cursor1 = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/cursor/Cursor_32.bmp", 0x14C);
+void setup_sprites(uint16_t mode) {
+
+  char *suffix = NULL;
+
+  switch (mode) {
+    case 0x11A:
+      suffix = "_16";
+      break;
+    case 0x115:
+      suffix = "_24";
+      break;
+    case 0x14C:
+      suffix = "_32";
+      break;
+    default:
+      return;
+  }
+
+  char filepath[100];
+
+  sprintf(filepath, "/home/lcom/labs/grupo_2leic05_6/proj/src/assets/cursor/Cursor%s.bmp", suffix);
+
+  cursor1 = bitmap_load(filepath, mode);
   get_cursor()->width = cursor1->width;
   get_cursor()->height = cursor1->height;
 
-  cursor1 = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/cursor/Cursor_32.bmp", 0x14C);
-  get_cursor()->width = cursor1->width;
-  get_cursor()->height = cursor1->height;
+  sprintf(filepath, "/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Character/Terraria_Idle%s_resized.bmp", suffix);
+  characterIdle = bitmap_load(filepath, mode);
 
-  characterIdle = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Character/Terraria_Idle_32_resized.bmp", 0x14C);
-  characterJump = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Character/Terraria_Jump_32_resized.bmp", 0x14C);
-  characterWalk[0] = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Character/Terraria_Walk0_32_resized.bmp", 0x14C);
-  characterWalk[1] = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Character/Terraria_Walk1_32_resized.bmp", 0x14C);
-  characterWalk[2] = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Character/Terraria_Walk2_32_resized.bmp", 0x14C);
+  sprintf(filepath, "/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Character/Terraria_Jump%s_resized.bmp", suffix);
+  characterJump = bitmap_load(filepath, mode);
 
-  menuBackground = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/menu_background/menu_back_32.bmp", 0x14C);
-  pauseBackground = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/menu_background/menuPause_32.bmp", 0x14C);
-  optionsBackground = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/menu_background/options_background_32.bmp", 0x14C);
-  arrow = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/menu_background/seta_32.bmp", 0x14C);
+  characterWalk[0] = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Character/Terraria_Walk0_32_resized.bmp", mode);
+  characterWalk[1] = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Character/Terraria_Walk1_32_resized.bmp", mode);
+  characterWalk[2] = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Character/Terraria_Walk2_32_resized.bmp", mode);
 
-  playButton = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/buttons/play_32.bmp", 0x14C);
-  optionsButton = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/buttons/options_32.bmp", 0x14C);
-  exitButton = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/buttons/exit_32.bmp", 0x14C);
-  pauseButton = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/buttons/pause_32.bmp", 0x14C);
-  mode1 = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/buttons/800x600_32.bmp", 0x14C);
-  mode2 = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/buttons/1152x864_32.bmp", 0x14C);
-  mode3 = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/buttons/1280x1024_32.bmp", 0x14C);
+  sprintf(filepath, "/home/lcom/labs/grupo_2leic05_6/proj/src/assets/menu_background/menu_back%s.bmp", suffix);
+  menuBackground = bitmap_load(filepath, mode);
 
-  cursor1 = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/cursor/Cursor_32.bmp", 0x14C);
-  get_cursor()->width = cursor1->width;
-  get_cursor()->height = cursor1->height;
+  sprintf(filepath, "/home/lcom/labs/grupo_2leic05_6/proj/src/assets/menu_background/menuPause%s.bmp", suffix);
+  pauseBackground = bitmap_load(filepath, mode);
 
-  Sun_Sprite = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/sun/sun_32.bmp", 0x14C);
-  Moon_Sprite = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/moon/moon_32.bmp", 0x14C);
-  Cloud_Sprite = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/cloud/cloud_32.bmp", 0x14C);
-  Cloud2_Sprite = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/cloud/cloud2_32.bmp", 0x14C);
-  BgDay = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/background/bgday/bg-day_32.bmp", 0x14C);
-  BgNight = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/background/bgnight/bg-night_32.bmp", 0x14C);
-  BgSet = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/background/bgset/bg-set_32.bmp", 0x14C);
-  BgRise = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/background/bgrise/bg-sunrise_32.bmp", 0x14C);
+  sprintf(filepath, "/home/lcom/labs/grupo_2leic05_6/proj/src/assets/menu_background/options_background%s.bmp", suffix);
+  optionsBackground = bitmap_load(filepath, mode);
 
-  W_Dirt = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/Dirt/w-grass_32.bmp", 0x14C);
-  Dirt = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/Dirt/dirt_32.bmp", 0x14C);
+  sprintf(filepath, "/home/lcom/labs/grupo_2leic05_6/proj/src/assets/buttons/play%s.bmp", suffix);
+  playButton = bitmap_load(filepath, mode);
 
-  Tree_sappling = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/Tree/Tree_32.bmp", 0x14C);
-  Tree_Growing = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/Tree/Tree_32.bmp", 0x14C);
-  Tree_Adult = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/Tree/Tree_adult_32.bmp", 0x14C);
-  HotbarSprite = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Hotbar/Hotbar_32.bmp", 0x14C);
-  HotbarSelectedSprite = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Hotbar/Hotbar_S_32.bmp", 0x14C);
+  sprintf(filepath, "/home/lcom/labs/grupo_2leic05_6/proj/src/assets/menu_background/seta%s.bmp", suffix);
+  arrow = bitmap_load(filepath, mode);
+  
+  sprintf(filepath, "/home/lcom/labs/grupo_2leic05_6/proj/src/assets/buttons/options%s.bmp", suffix);
+  optionsButton = bitmap_load(filepath, mode);
 
-  Wood = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/Wood/Wood_32.bmp", 0x14C);
+  sprintf(filepath, "/home/lcom/labs/grupo_2leic05_6/proj/src/assets/buttons/exit%s.bmp", suffix);
+  exitButton = bitmap_load(filepath, mode);
 
-  Number[0] = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/numbers/0/0_32.bmp", 0x14C);
-  Number[1] = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/numbers/1/1_32.bmp", 0x14C);
-  Number[2] = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/numbers/2/2_32.bmp", 0x14C);
-  Number[3] = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/numbers/3/3_32.bmp", 0x14C);
-  Number[4] = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/numbers/4/4_32.bmp", 0x14C);
-  Number[5] = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/numbers/5/5_32.bmp", 0x14C);
-  Number[6] = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/numbers/6/6_32.bmp", 0x14C);
-  Number[7] = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/numbers/7/7_32.bmp", 0x14C);
-  Number[8] = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/numbers/8/8_32.bmp", 0x14C);
-  Number[9] = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/numbers/9/9_32.bmp", 0x14C);
+  sprintf(filepath, "/home/lcom/labs/grupo_2leic05_6/proj/src/assets/buttons/pause%s.bmp", suffix);
+  pauseButton = bitmap_load(filepath, mode);
 
-  if (menuBackground == NULL) {
+  sprintf(filepath, "/home/lcom/labs/grupo_2leic05_6/proj/src/assets/buttons/800x600%s.bmp", suffix);
+  mode1 = bitmap_load(filepath, mode);
+
+  sprintf(filepath, "/home/lcom/labs/grupo_2leic05_6/proj/src/assets/buttons/1152x864%s.bmp", suffix);
+  mode2 = bitmap_load(filepath, mode);
+
+  sprintf(filepath, "/home/lcom/labs/grupo_2leic05_6/proj/src/assets/buttons/1280x1024%s.bmp", suffix);
+  mode3 = bitmap_load(filepath, mode);
+
+  sprintf(filepath, "/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Hotbar/Hotbar%s.bmp", suffix);
+  HotbarSprite = bitmap_load(filepath, mode);
+
+  sprintf(filepath, "/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Hotbar/Hotbar_S%s.bmp", suffix);
+  HotbarSelectedSprite = bitmap_load(filepath, mode);
+
+  sprintf(filepath, "/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/Wood/Wood%s.bmp", suffix);
+  Wood = bitmap_load(filepath, mode);
+
+  sprintf(filepath, "/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/sun/sun%s.bmp", suffix);
+  Sun_Sprite = bitmap_load(filepath, mode);
+
+  sprintf(filepath, "/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/moon/moon%s.bmp", suffix);
+  Moon_Sprite = bitmap_load(filepath, mode);
+
+  sprintf(filepath, "/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/cloud/cloud%s.bmp", suffix);
+  Cloud_Sprite = bitmap_load(filepath, mode);
+
+  sprintf(filepath, "/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/cloud/cloud2%s.bmp", suffix);
+  Cloud2_Sprite = bitmap_load(filepath, mode);
+
+  sprintf(filepath, "/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/background/bgday/bg-day%s.bmp", suffix);
+  BgDay = bitmap_load(filepath, mode);
+
+  sprintf(filepath, "/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/background/bgset/bg-set%s.bmp", suffix);
+  BgSet = bitmap_load(filepath, mode);
+
+  sprintf(filepath, "/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/background/bgnight/bg-night%s.bmp", suffix);
+  BgNight = bitmap_load(filepath, mode);
+
+  sprintf(filepath, "/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/background/bgrise/bg-sunrise%s.bmp", suffix);
+  BgRise = bitmap_load(filepath, mode);
+
+  sprintf(filepath, "/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/Dirt/w-grass%s.bmp", suffix);
+  W_Dirt = bitmap_load(filepath, mode);
+
+  sprintf(filepath, "/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/Dirt/dirt%s.bmp", suffix);
+  Dirt = bitmap_load(filepath, mode);
+
+
+  // sprintf(filepath, "/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/Tree/Tree_sappling%s.bmp", suffix);
+  // Tree_sappling = bitmap_load(filepath, mode);
+
+  sprintf(filepath, "/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/Tree/Tree%s.bmp", suffix);
+  Tree_Growing = bitmap_load(filepath, mode);
+
+  sprintf(filepath, "/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/Tree/Tree_adult%s.bmp", suffix);
+  Tree_Adult = bitmap_load(filepath, mode);
+
+  for (int i = 0; i < 10; i++) {
+    sprintf(filepath, "/home/lcom/labs/grupo_2leic05_6/proj/src/assets/numbers/%d/%d%s.bmp", i, i, suffix);
+    Number[i] = bitmap_load(filepath, mode);
+  }
+
+  if (Tree_Adult == NULL) {
     printf("Error loading menuBackground\n");
   }
-  if (playButton == NULL) {
+  if (Tree_Growing == NULL) {
     printf("Error loading playButton\n");
   }
-  if (optionsButton == NULL) {
+  if (characterJump == NULL) {
     printf("Error loading playButton\n");
   }
-  if (exitButton == NULL) {
+  if (pauseButton == NULL) {
     printf("Error loading playButton\n");
   }
 }
@@ -197,7 +257,7 @@ void draw_character(Position position) {
 
 void draw_menu() {
   VG_clear();
-  //vg_draw_sprite(menuBackground);
+  // vg_draw_sprite(menuBackground);
   draw_mainMenu_buttons();
 }
 
@@ -218,7 +278,7 @@ void draw_pause() {
 
 void draw_options() {
   VG_clear();
-  //vg_draw_sprite(optionsBackground);
+  // vg_draw_sprite(optionsBackground);
   draw_optionsMenu_buttons();
 }
 
@@ -282,17 +342,17 @@ void draw_pauseMenu_buttons() {
 }
 
 void draw_optionsMenu_buttons() {
-  Position arrowPosition = {20,20};
+  Position arrowPosition = {20, 20};
   Position mode1Position = {401, 330};
   Position mode2Position = {401, 460};
   Position mode3Position = {401, 590};
   draw_Button(mode1Position, mode1);
-  draw_Button( mode2Position, mode2);
-  draw_Button( mode3Position, mode3);
+  draw_Button(mode2Position, mode2);
+  draw_Button(mode3Position, mode3);
   draw_Button(arrowPosition, arrow);
 }
 
-void draw_Button(Position position, sprite_t* sprite) {
+void draw_Button(Position position, sprite_t *sprite) {
   sprite->position = position;
   vg_draw_sprite(sprite);
 }

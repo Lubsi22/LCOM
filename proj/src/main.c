@@ -56,8 +56,8 @@ int(proj_main_loop)() {
     return 1;
 
   gamecontroller_init();
-
-  setup_sprites();
+  uint16_t defaultMode = 0x14C;
+  setup_sprites(defaultMode);
 
   while (gamestate != EXIT_STATE) { /* You may want to use a different condition */
     /* Get a request message. */
@@ -92,17 +92,19 @@ int(proj_main_loop)() {
 
   gamecontroller_exit();
 
-  if (vg_exit() != 0)
-    return 1;
-
   if (timer_unsubscribe_int() != 0)
-    return 1;
+  return 1;
+
   if (keyboard_unsubscribe_int() != 0)
-    return 1;
+  return 1;
 
   if (mouse_data_reporting(0xF5) != 0)
-    return 1;
+  return 1;
+
   if (mouse_unsubscribe_int() != 0)
+  return 1;
+
+  if (vg_exit() != 0)
     return 1;
 
   return 0;
