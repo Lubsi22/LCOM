@@ -1,5 +1,10 @@
 #include "BackpackController.h"
 
+/**
+ * @file BackpackController.c
+ * @brief Implements logic for selecting backpack slots using keyboard input.
+ */
+
 void backpack_select_item(){
     switch (scan_code[0])
     {

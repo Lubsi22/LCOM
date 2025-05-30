@@ -1,6 +1,14 @@
 #include "GameController.h"
 #include "src/GUI/gui.h"
 
+/**
+ * @file GameController.c
+ * @brief Implements core game loop logic, input handling, and state transitions.
+ *
+ * Manages game context, handles keyboard and mouse inputs,
+ * updates timer, and coordinates updates to game systems like map and player.
+ */
+
 GameState gamestate = MENU_STATE;
 
 void gamecontroller_init() {

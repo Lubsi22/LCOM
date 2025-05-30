@@ -1,5 +1,13 @@
 #include "PlayerController.h"
 
+/**
+ * @file PlayerController.c
+ * @brief Implements player input handling, movement, physics, and collision detection.
+ *
+ * Controls how the player character reacts to input,
+ * gravity, jumps, and interaction with the environment.
+ */
+
 bool left_pressed = false;
 bool right_pressed = false;
 bool jump = false;

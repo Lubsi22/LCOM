@@ -3,6 +3,11 @@
 #include <stdint.h>
 #include "i8042.h"
 
+/**
+ * @file keyboard.c
+ * @brief Implements keyboard interrupt handling and scan code parsing.
+ */
+
 int hook_id_keyboard = 1;
 uint8_t scan_code[2];
 uint8_t size = 1;

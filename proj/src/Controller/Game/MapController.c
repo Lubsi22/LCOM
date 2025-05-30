@@ -1,6 +1,14 @@
 #include "MapController.h"
 #include <math.h>
 
+/**
+ * @file MapController.c
+ * @brief Implements all logic for controlling the game map, including elements, player, background, and animation.
+ *
+ * Handles element addition/removal, tree growth, background transitions sunrise/day/sunset/night,
+ * cloud movement, and solar/lunar animation using polar coordinates.
+ */
+
 #define PI 3.14159265
 #define RADIUS ((mode_info.XResolution / 2)+(mode_info.XResolution/12))
 #define CENTER_X ((mode_info.XResolution / 2)- 65)

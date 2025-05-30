@@ -1,5 +1,14 @@
 #include "Backpack.h"
 
+/**
+ * @brief Creates and initializes a new Backpack.
+ *
+ * Initializes all slots to `ITEM_NONE` and sets their quantities to zero.
+ *
+ * @param initial_capacity Maximum quantity allowed per slot.
+ * @return Pointer to the new Backpack, or NULL if allocation fails.
+ */
+
 Backpack *new_Backpack(size_t initial_capacity) {
   Backpack *b = malloc(sizeof(*b));
   if (!b)
@@ -13,9 +22,26 @@ Backpack *new_Backpack(size_t initial_capacity) {
   }
   return b;
 }
+
+/**
+ * @brief Frees memory associated with a Backpack.
+ *
+ * @param b Pointer to the Backpack to delete.
+ */
+
 void delete_Backpack(Backpack *b) {
   free(b);
 }
+
+/**
+ * @brief Adds an item to the backpack.
+ *
+ * Handles special logic for trees, adding both wood and sapplings based on tree stage.
+ * Otherwise, adds a single unit of the corresponding item type.
+ *
+ * @param b Pointer to the Backpack.
+ * @param element Pointer to the Element to add.
+ */
 
 void  Backpack_add(Backpack *b, Element *element) {
   ElementType element_type = element->type;
@@ -152,7 +178,15 @@ void  Backpack_add(Backpack *b, Element *element) {
   }
 }
 
-
+/**
+ * @brief Removes one unit of the specified item type.
+ *
+ * If quantity reaches 0, the slot is cleared.
+ *
+ * @param b Pointer to the Backpack.
+ * @param type Type of item to remove.
+ * @return True if item was successfully removed, false otherwise.
+ */
 
 bool Backpack_remove(Backpack *b, ItemType type) {
   for (int i = 0; i < BACKPACK_SIZE; i++) {
@@ -166,10 +200,24 @@ bool Backpack_remove(Backpack *b, ItemType type) {
   return false;
 }
 
+/**
+ * @brief Changes the currently selected inventory slot.
+ *
+ * @param b Pointer to the Backpack.
+ * @param slot Inventory slot index (1-based).
+ */
+
 void backpack_select(Backpack *b, int slot) {
   if (slot >= 0 && slot <= BACKPACK_SIZE)
     b->selected = slot - 1;
 }
+
+/**
+ * @brief Uses one unit from the currently selected slot.
+ *
+ * @param b Pointer to the Backpack.
+ * @return True if an item was used, false if the slot was empty.
+ */
 
 bool backpack_use_selected(Backpack *b) {
   int sel = b->selected;
@@ -182,6 +230,13 @@ bool backpack_use_selected(Backpack *b) {
   return true;
 }
 
+/**
+ * @brief Converts an ElementType to the corresponding ItemType.
+ *
+ * @param etype The element type to convert.
+ * @return The corresponding item type.
+ */
+
 ItemType elementType_to_itemType(ElementType etype) {
   switch (etype) {
     case ELEMENT_EARTH: return ITEM_EARTH;
@@ -190,6 +245,13 @@ ItemType elementType_to_itemType(ElementType etype) {
     default: return ITEM_NONE;
   }
 }
+
+/**
+ * @brief Converts an ItemType to the corresponding ElementType.
+ *
+ * @param itype The item type to convert.
+ * @return The corresponding element type.
+ */
 
 ElementType itemType_to_elementType(ItemType itype) {
   switch (itype) {

@@ -8,6 +8,14 @@
 #include "MapController.h"
 #include "src/Controller/Game/BackpackController.h"
 
+/**
+ * @file GameController.h
+ * @brief Declares the core game control logic and global game context.
+ *
+ * Handles initialization, updating and rendering for all game states.
+ * It coordinates the cursor, player, map, and manages transitions between game phases.
+ */
+
 typedef struct {
     Cursor *cursor;
 } GameContext;

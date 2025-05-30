@@ -5,6 +5,14 @@
 #include <lcom/lcf.h>
 #include "i8042.h"
 
+/**
+ * @file keyboard.h
+ * @brief Declares functions and variables for handling keyboard input via interrupts.
+ *
+ * Provides subscription management for keyboard interrupts and 
+ * includes handlers for interpreting scan codes.
+ */
+
 int (keyboard_subscribe_int)(uint8_t *bit_no);
 int (keyboard_unsubscribe_int)();
 void (kbc_ih)();

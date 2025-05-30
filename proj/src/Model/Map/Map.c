@@ -1,11 +1,30 @@
 #include "src/Model/Map/Map.h"
 
+/**
+ * @brief Calculates the number of blocks that can be placed on the map.
+ *
+ * Based on the screen resolution and the width of a block (assumed to be 32px).
+ * The result is scaled to fill three vertical layers.
+ *
+ * @return Total number of block elements.
+ */
+
 int Number_block(){
 
     int n = 3*(mode_info.XResolution/32);
 
     return n;
 }
+
+/**
+ * @brief Creates and initializes a new Map structure.
+ *
+ * Sets up the game map by allocating memory for elements and initializing
+ * objects like the player, sun, moon, and clouds. It also populates the map with different
+ * types of terrain and decorative elements (e.g., trees).
+ *
+ * @return Pointer to the newly created Map, or NULL if allocation fails.
+ */
 
 Map *new_Map(void){
     int count = Number_block();
@@ -52,6 +71,16 @@ Map *new_Map(void){
     m->elements[idx++] = new_Element(ELEMENT_TREE ,(Position){.x = mode_info.XResolution / 2 , .y = mode_info.YResolution - 32*3 - 32}, 64, 32, false);
     return m;
 }
+
+/**
+ * @brief Destroys a Map instance and frees its associated memory.
+ *
+ * Frees the player, each element in the map, the elements array,
+ * and finally the map itself.
+ *
+ * @param m Pointer to the Map to be deleted.
+ */
+
 void delete_Map(Map *m){
     if (!m) return;
     delete_Player(m->player);

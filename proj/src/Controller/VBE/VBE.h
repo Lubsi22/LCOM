@@ -1,6 +1,14 @@
 #ifndef _LCOM_VBE_H_
 #define _LCOM_VBE_H_
 
+/**
+ * @file VBE.h
+ * @brief Defines constants for VBE (VESA BIOS Extensions) video modes.
+ *
+ * Provides names for various VBE video modes
+ * and color formats used in the graphics system.
+ */
+
 #define DIRECT_COLOR 0x06
 #define INDEXED_COLOR 0x105
 
