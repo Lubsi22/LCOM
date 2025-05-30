@@ -17,7 +17,7 @@ void delete_Backpack(Backpack *b) {
   free(b);
 }
 
-void Backpack_add(Backpack *b, Element *element) {
+void  Backpack_add(Backpack *b, Element *element) {
   ElementType element_type = element->type;
   ItemType type = elementType_to_itemType(element_type);
 
@@ -26,7 +26,7 @@ void Backpack_add(Backpack *b, Element *element) {
 
   if (element_type == ELEMENT_TREE) {
     bool wood_added = false;
-    int rest = 0;
+    int16_t rest = 0;
 
     for (int i = 0; i < BACKPACK_SIZE; i++) {
       if (b->slots[i] == ITEM_WOOD && b->quantity[i] < b->capacity) {
@@ -48,17 +48,17 @@ void Backpack_add(Backpack *b, Element *element) {
           break;
         }
         else if (b->quantity[i] + wood_to_add > b->capacity) {
+          rest = wood_to_add - (b->capacity - b->quantity[i]);
           b->quantity[i] = b->capacity;
-          rest = b->quantity[i] + wood_to_add - b->capacity;
-          wood_added = false;
+          wood_added = true;
           break;
         }
       }
     }
 
-    if (!wood_added) {
+    if (!wood_added || rest > 0) {
       for (int i = 0; i < BACKPACK_SIZE; i++) {
-        
+
         if (b->slots[i] == ITEM_NONE) {
           if (rest > 0) {
             b->slots[i] = ITEM_WOOD;
@@ -66,52 +66,75 @@ void Backpack_add(Backpack *b, Element *element) {
             wood_added = true;
             break;
           }
-          else if (element->data.tree.growth_stage == TREE_FINAL_STAGE) {
-            b->slots[i] = ITEM_WOOD;
-            b->quantity[i] = 2;
-            wood_added = true;
+          else if (!wood_added) {
+            if (element->data.tree.growth_stage == TREE_FINAL_STAGE) {
+              b->slots[i] = ITEM_WOOD;
+              b->quantity[i] = 2;
+              wood_added = true;
+            }
+            else if (element->data.tree.growth_stage == TREE_MEDIUM) {
+              b->slots[i] = ITEM_WOOD;
+              b->quantity[i] = 1;
+              wood_added = true;
+            }
           }
-          else if (element->data.tree.growth_stage == TREE_MEDIUM) {
-            b->slots[i] = ITEM_WOOD;
-            b->quantity[i] = 1;
-            wood_added = true;
-          }
+
           break;
         }
       }
     }
 
     bool sappling_added = false;
+    int16_t sappling_rest = 0;
     for (int i = 0; i < BACKPACK_SIZE; i++) {
       if (b->slots[i] == ITEM_SAPPLING && b->quantity[i] < b->capacity) {
+        int sappling_to_add = 0;
         if (element->data.tree.growth_stage == TREE_FINAL_STAGE) {
-          b->quantity[i] += 2;
-          sappling_added = true;
+          sappling_to_add = 2;
         }
         else {
-          b->quantity[i]++;
-          sappling_added = true;
+          sappling_to_add = 1;
         }
-        return;
+
+        if (b->quantity[i] + sappling_to_add <= b->capacity) {
+          b->quantity[i] += sappling_to_add;
+          sappling_added = true;
+          break;
+        }
+        else if (b->quantity[i] + sappling_to_add > b->capacity) {
+          sappling_rest = sappling_to_add - (b->capacity - b->quantity[i]);
+          b->quantity[i] = b->capacity;
+          sappling_added = true;
+          break;
+        }
       }
     }
-    
-    if (!sappling_added) {
+
+    if (!sappling_added || sappling_rest > 0) {
       for (int i = 0; i < BACKPACK_SIZE; i++) {
         if (b->slots[i] == ITEM_NONE) {
           b->slots[i] = ITEM_SAPPLING;
-          if (element->data.tree.growth_stage == TREE_FINAL_STAGE) {
-          b->quantity[i] = 2;
-          sappling_added = true;
-        }
-        else {
-          b->quantity[i] = 1;
-          sappling_added = true;
-        }
-          return;
+          if (sappling_rest > 0) {
+            b->quantity[i] = sappling_rest;
+            sappling_added = true;
+            break;
+          }
+          else if (!sappling_added) {
+            if (element->data.tree.growth_stage == TREE_FINAL_STAGE) {
+              b->quantity[i] = 2;
+              sappling_added = true;
+            }
+            else {
+              b->quantity[i] = 1;
+              sappling_added = true;
+            }
+            return;
+          }
         }
       }
     }
+
+    return;
   }
   for (int i = 0; i < BACKPACK_SIZE; i++) {
     if (b->slots[i] == type && b->quantity[i] < b->capacity) {
@@ -121,14 +144,16 @@ void Backpack_add(Backpack *b, Element *element) {
   }
 
   for (int i = 0; i < BACKPACK_SIZE; i++) {
-      if (b->slots[i] == ITEM_NONE) {
-        b->slots[i] = type;
-        b->quantity[i] = 1;
-        return;
-      }
+    if (b->slots[i] == ITEM_NONE) {
+      b->slots[i] = type;
+      b->quantity[i] = 1;
+      return;
     }
-
+  }
 }
+
+
+
 bool Backpack_remove(Backpack *b, ItemType type) {
   for (int i = 0; i < BACKPACK_SIZE; i++) {
     if (b->slots[i] == type && b->quantity[i] > 0) {
