@@ -54,9 +54,13 @@ void add(MapController *mc, ElementType type , Position position, int16_t width,
     mc->map->elements[last] = new_Element(type, position, width, height, block_up);
 }
 
-void delete(MapController *mc, size_t idx){
+bool delete(MapController *mc, size_t idx){
     if (idx >= mc->map->count_elements) {
-        return;
+        return false;
+    }
+
+    if(mc->map->elements[idx]->block_up == true || mc->map->elements[idx]->type == ELEMENT_BEDROCK) {
+        return false;
     }
 
     delete_Element(mc->map->elements[idx]);
@@ -67,6 +71,8 @@ void delete(MapController *mc, size_t idx){
 
     mc->map->count_elements--;
     mc->map->elements = realloc(mc->map->elements, mc->map->count_elements * sizeof(*mc->map->elements));
+
+    return true;
 }
 
 void check_up(MapController *mc){
