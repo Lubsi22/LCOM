@@ -6,6 +6,13 @@
 #include "src/Model/Elements/player.h"
 #include "src/Controller/Game/MapController.h"
 
+/**
+ * @file PlayerController.h
+ * @brief Declares functions and constants for managing player movement and input handling.
+ *
+ * Handles the player's position updates based on physics
+ * and user input.
+ */
 
 #define GRAVITY 1
 #define JUMP_VELOCITY -12
