@@ -171,7 +171,6 @@ void setup_sprites(uint16_t mode) {
     Attack[i] = bitmap_load(filepath, mode);
   }
 
-  printf("Loading sprite: %s\n", filepath);
 }
 
 void draw() {
