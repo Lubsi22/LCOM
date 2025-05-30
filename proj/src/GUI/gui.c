@@ -227,7 +227,7 @@ void draw_hotbar(Backpack *b) {
 
 void draw_cursor(Position position) {
   cursor1->position = position;
-  vg_draw_sprite(cursor1);
+  vg_draw_sprite_clipped(cursor1);
 }
 
 void draw_buttons() {

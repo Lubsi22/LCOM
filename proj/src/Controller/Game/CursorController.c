@@ -45,8 +45,8 @@ void MoveCursor(Cursor *c, mouse_reading_t mouse_reading) {
     pos.x = 0;
     screenCollision = true;
   }
-  else if (pos.x + c->width > mode_info.XResolution) {
-    pos.x = mode_info.XResolution - c->width;
+  else if (pos.x > mode_info.XResolution) {
+    pos.x = mode_info.XResolution - 1;
     screenCollision = true;
   }
 
@@ -54,8 +54,8 @@ void MoveCursor(Cursor *c, mouse_reading_t mouse_reading) {
     pos.y = 0;
     screenCollision = true;
   }
-  else if (pos.y + c->height > mode_info.YResolution) {
-    pos.y = mode_info.YResolution - c->height;
+  else if (pos.y > mode_info.YResolution) {
+    pos.y = mode_info.YResolution - 1;
     screenCollision = true;
   }
 
@@ -98,7 +98,7 @@ static bool delete_block(CursorController cc, MapController *mc) {
 
 bool can_place_block(Position pos, MapController *mc) {
   if (pos.y + 32 >= mode_info.YResolution)
-    return true;
+    return false;
 
   if(distance(pos, mc->map->player->position)) {
     return false;

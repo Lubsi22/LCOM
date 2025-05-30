@@ -49,8 +49,8 @@ bool Backpack_remove(Backpack *b, ItemType type) {
 }
 
 void backpack_select(Backpack *b, int slot) {
-    if (slot >= 0 && slot < BACKPACK_SIZE)
-        b->selected = slot;
+    if (slot >= 0 && slot <= BACKPACK_SIZE)
+        b->selected = slot - 1;
 }
 
 bool backpack_use_selected(Backpack *b) {
