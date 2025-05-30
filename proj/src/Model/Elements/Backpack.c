@@ -26,6 +26,7 @@ void Backpack_add(Backpack *b, Element *element) {
 
   if (element_type == ELEMENT_TREE) {
     bool wood_added = false;
+    int rest = 0;
 
     for (int i = 0; i < BACKPACK_SIZE; i++) {
       if (b->slots[i] == ITEM_WOOD && b->quantity[i] < b->capacity) {
@@ -46,13 +47,26 @@ void Backpack_add(Backpack *b, Element *element) {
           wood_added = true;
           break;
         }
+        else if (b->quantity[i] + wood_to_add > b->capacity) {
+          b->quantity[i] = b->capacity;
+          rest = b->quantity[i] + wood_to_add - b->capacity;
+          wood_added = false;
+          break;
+        }
       }
     }
 
     if (!wood_added) {
       for (int i = 0; i < BACKPACK_SIZE; i++) {
+        
         if (b->slots[i] == ITEM_NONE) {
-          if (element->data.tree.growth_stage == TREE_FINAL_STAGE) {
+          if (rest > 0) {
+            b->slots[i] = ITEM_WOOD;
+            b->quantity[i] = rest;
+            wood_added = true;
+            break;
+          }
+          else if (element->data.tree.growth_stage == TREE_FINAL_STAGE) {
             b->slots[i] = ITEM_WOOD;
             b->quantity[i] = 2;
             wood_added = true;
