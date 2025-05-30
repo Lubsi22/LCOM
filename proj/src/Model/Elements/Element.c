@@ -4,8 +4,7 @@
  * @brief Creates and initializes a new Element.
  *
  * Allocates memory for an Element and sets its type, position, size,
- * and blocking behavior. If the element is of type `ELEMENT_TREE`,
- * its growth stage is initialized to `TREE_SAPPLING` and age to 0.
+ * and blocking behavior. 
  *
  * @param type The type of the element (e.g., tree, earth, bedrock).
  * @param position The position of the element on the map.
