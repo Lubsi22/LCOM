@@ -69,13 +69,13 @@ void update_game() {
 }
 
 void change_video_mode(uint16_t mode) {
-  
+
   if (vg_exit() != 0) {
     printf("Error exiting current video mode\n");
     return;
   }
 
-  if (vg_init(mode) == NULL) {
+  if (VG_init(mode) == NULL) {
     printf("Error initializing video mode %x\n", mode);
     return;
   }
