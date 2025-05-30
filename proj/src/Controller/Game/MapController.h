@@ -5,6 +5,14 @@
 #include "src/Model/Map/Map.h"
 #include "src/Model/Elements/Bgs.h"
 
+/**
+ * @file MapController.h
+ * @brief Declares MapController structure and functions to manage the game map and elements.
+ *
+ * Provides functions to manipulate the map,
+ * retrieve player instance, and update tree growth and map state.
+ */
+
 typedef struct{
     Map *map;
 
