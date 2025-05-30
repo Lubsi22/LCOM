@@ -6,6 +6,20 @@
 #include <stdint.h>
 #include "src/Model/Elements/Sprite.h"
 
+/**
+ * @file GPU.h
+ * @brief Declares low-level graphics operations and VBE mode handling.
+ *
+ * This module abstracts the initialization of video modes and provides
+ * functions to draw, flip and manage sprites on screen.
+ */
+
+/**
+ * @brief Structure holding information about the current VBE video mode.
+ *
+ * Populated by `VG_init()` and used throughout the graphics system.
+ */
+
 vbe_mode_info_t mode_info;
 
 int (VG_init)(uint16_t mode);
