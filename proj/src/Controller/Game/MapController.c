@@ -100,6 +100,7 @@ void update_Trees(MapController *mc) {
             if (e->data.tree.growth_stage == TREE_SAPPLING && e->data.tree.tree_age >= 5) {
                 e->data.tree.growth_stage = TREE_MEDIUM;
                 e->height = 120;
+                e->position.y -= 88;
             } else if (e->data.tree.growth_stage == TREE_MEDIUM && e->data.tree.tree_age >= 10) {
                 e->data.tree.growth_stage = TREE_FINAL_STAGE;
                 e->height = 129;

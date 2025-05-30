@@ -87,7 +87,7 @@ void handle_vertical(Player *pl, const MapController *mc) {
     bool landed = false;
     for (size_t i = 0; i < mc->map->count_elements; i++) {
         Element *e = mc->map->elements[i];
-        if(e->type != ELEMENT_EARTH && e->type != ELEMENT_WOOD) continue;
+        if(e->type != ELEMENT_EARTH && e->type != ELEMENT_WOOD && e->type != ELEMENT_BEDROCK) continue;
         if (AABB(target, pl->width, pl->height, e->position, e->width, e->height)) {
             landed = true;
             break;

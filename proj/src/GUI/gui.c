@@ -22,6 +22,7 @@ static sprite_t *menuBackground = NULL;
 static sprite_t *pauseBackground = NULL;
 static sprite_t *Wood = NULL;
 static sprite_t *Number[10] = {NULL};
+static sprite_t *Bedrock = NULL;
 
 sprite_t *playButton = NULL;
 sprite_t *optionsButton = NULL;
@@ -70,8 +71,9 @@ void setup_sprites() {
 
   W_Dirt = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/Dirt/w-grass_32.bmp", 0x14C);
   Dirt = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/Dirt/dirt_32.bmp", 0x14C);
+  Bedrock = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/Bedrock/Stone_32.bmp", 0x14C);
 
-  Tree_sappling = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/Tree/Tree_32.bmp", 0x14C);
+  Tree_sappling = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/Tree/Tree_sappling_32.bmp", 0x14C);
   Tree_Growing = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/Tree/Tree_32.bmp", 0x14C);
   Tree_Adult = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Map/Tree/Tree_adult_32.bmp", 0x14C);
   HotbarSprite = bitmap_load("/home/lcom/labs/grupo_2leic05_6/proj/src/assets/Hotbar/Hotbar_32.bmp", 0x14C);
@@ -231,6 +233,14 @@ void draw_hotbar(Backpack *b) {
         vg_draw_sprite(Wood);
         vg_draw_sprite(Number[b->quantity[i]]);
         break;
+      case ITEM_SAPPLING:
+        Tree_sappling->position.x = i * 48 + HotbarSprite->position.x + 8;
+        Tree_sappling->position.y = HotbarSprite->position.y + 8;
+        Number[b->quantity[i]]->position.x = Tree_sappling->position.x + 16;
+        Number[b->quantity[i]]->position.y = Tree_sappling->position.y + 16;
+        vg_draw_sprite(Tree_sappling);
+        vg_draw_sprite(Number[b->quantity[i]]);
+        break;
       default:
         break;
     }
@@ -331,6 +341,10 @@ void draw_Map() {
       case ELEMENT_WOOD:
         Wood->position = e->position;
         vg_draw_sprite(Wood);
+        break;
+      case ELEMENT_BEDROCK:
+        Bedrock->position = e->position;
+        vg_draw_sprite(Bedrock);
         break;
       default:
         break;
