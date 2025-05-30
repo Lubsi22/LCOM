@@ -1,5 +1,15 @@
 #include "src/GUI/bitmap.h"
 
+/**
+ * @brief Reads the BMP file header from the given file.
+ *
+ * Allocates and fills a `BitmapFileHeader` struct by reading the initial bytes from the file.
+ * Validates the file type to ensure it's a proper BMP.
+ *
+ * @param file File pointer opened in binary mode.
+ * @return Pointer to `BitmapFileHeader`, or NULL on failure.
+ */
+
 static BitmapFileHeader *read_file_header(FILE *file)
 {
     BitmapFileHeader *fileHeader = malloc(sizeof(BitmapFileHeader));
@@ -35,6 +45,16 @@ static BitmapFileHeader *read_file_header(FILE *file)
     return fileHeader;
 }
 
+/**
+ * @brief Reads the BMP info header from the file.
+ *
+ * Allocates and reads a `BitmapInfoHeader`, which contains the image's metadata
+ * such as dimensions, bit depth, and compression.
+ *
+ * @param file File pointer opened in binary mode.
+ * @return Pointer to `BitmapInfoHeader`, or NULL on failure.
+ */
+
 static BitmapInfoHeader *read_info_header(FILE *file)
 {
     BitmapInfoHeader *infoHeader = malloc(sizeof(BitmapInfoHeader));
@@ -53,6 +73,17 @@ static BitmapInfoHeader *read_info_header(FILE *file)
 
     return infoHeader;
 }
+
+/**
+ * @brief Reads the bitmap image data from the file.
+ *
+ * Allocates a buffer and reads the raw pixel data starting from the specified offset.
+ *
+ * @param file File pointer.
+ * @param offset Byte offset in the file where image data begins.
+ * @param size Number of bytes to read (size of the image data).
+ * @return Pointer to the pixel data buffer, or NULL on failure.
+ */
 
 static uint8_t *read_bitmap_data(FILE *file, uint32_t offset, uint32_t size)
 {
@@ -74,6 +105,17 @@ static uint8_t *read_bitmap_data(FILE *file, uint32_t offset, uint32_t size)
 
     return bitmapData;
 }
+
+/**
+ * @brief Loads a BMP file and converts it into a `sprite_t`.
+ *
+ * Handles reading the BMP headers and image data,
+ * and returns a fully initialized sprite structure.
+ *
+ * @param path Path to the .bmp file.
+ * @param mode Graphics mode used for initialization (currently unused).
+ * @return Pointer to a `sprite_t` containing the image, or NULL on failure.
+ */
 
 sprite_t *bitmap_load(const char *path, uint16_t mode)
 {
