@@ -28,6 +28,23 @@
         "cstdint": "c",
         "stdint.h": "c",
         "gui.h": "c",
-        "position.h": "c"
+        "position.h": "c",
+        "algorithm": "c",
+        "chrono": "c",
+        "complex": "c",
+        "functional": "c",
+        "optional": "c",
+        "system_error": "c",
+        "type_traits": "c",
+        "xlocmon": "c",
+        "xtr1common": "c",
+        "xutility": "c",
+        "__bit_reference": "c",
+        "__functional_base": "c",
+        "atomic": "c",
+        "limits": "c",
+        "locale": "c",
+        "ratio": "c",
+        "tuple": "c"
     }
 }
