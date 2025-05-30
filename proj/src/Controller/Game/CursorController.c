@@ -84,11 +84,10 @@ static CursorController check_collision(const Position pos, const MapController 
 static bool delete_block(CursorController cc, MapController *mc) {
   if (cc.collision) {
     Element *element = mc->map->elements[cc.idx];
-    ElementType removed_type = element->type;
     
     delete (mc, cc.idx);
 
-    Backpack_add(get_player()->backpack, removed_type);
+    Backpack_add(get_player()->backpack, element);
     return true;
   }
   return false;

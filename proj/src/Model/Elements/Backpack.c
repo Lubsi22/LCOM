@@ -16,14 +16,44 @@ void delete_Backpack(Backpack *b){
     free(b);
 }
 
-void Backpack_add(Backpack *b, ElementType element_type) {
+void Backpack_add(Backpack *b, Element *element) {
+    ElementType element_type = element->type;
     ItemType type = elementType_to_itemType(element_type);
     if (type == ITEM_NONE) return;
 
     for (int i = 0; i < BACKPACK_SIZE; i++) {
         if (b->slots[i] == type && b->quantity[i] < b->capacity) {
-            b->quantity[i]++;
-            return;
+            switch (element_type)
+            {
+            case ELEMENT_EARTH:
+                if(b->quantity[i] < b->capacity) {
+                    b->quantity[i]++;
+                    return;
+                }
+                break;
+            case ELEMENT_TREE:
+                if(element->data.tree.growth_stage == TREE_SAPPLING) {
+                    if(b->quantity[i] + 1 < b->capacity) {
+                        b->quantity[i]++;
+                        return;
+                    }
+                    break;
+                } else if (element->data.tree.growth_stage == TREE_MEDIUM) {
+                    if(b->quantity[i] + 1 < b->capacity) {
+                        b->quantity[i]++;
+                        return;
+                    }
+                    break;
+                } else if (element->data.tree.growth_stage == TREE_FINAL_STAGE) {
+                    if(b->quantity[i] + 2 < b->capacity) {
+                        b->quantity[i]+= 2;
+                        return;
+                    }
+                    break;
+                }
+            default:
+                break;
+            }
         }
     }
     

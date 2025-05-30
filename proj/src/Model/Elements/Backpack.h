@@ -17,7 +17,7 @@ typedef struct{
 Backpack *new_Backpack(size_t initial_capacity);
 void delete_Backpack(Backpack *b);
 
-void Backpack_add(Backpack *b, ElementType element_type);
+void Backpack_add(Backpack *b, Element *element);
 bool Backpack_remove(Backpack *b, ItemType item_type);
 
 void backpack_select(Backpack *b, int slot);
