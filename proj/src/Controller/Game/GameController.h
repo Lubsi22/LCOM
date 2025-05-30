@@ -16,7 +16,6 @@ static GameContext ctx;
 extern GameState gamestate;
 
 struct sprite_t;
-bool is_button_clicked(sprite_t *button, Position cursor_pos);
 void update_menu(void);
 void draw_menu(void);
 
