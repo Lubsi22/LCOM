@@ -38,6 +38,5 @@ int (mouse_unsubscribe_int)();
 void (mouse_ih)();
 int(write_command_KBC)(uint8_t port,uint8_t command);
 int(mouse_data_reporting)(uint8_t cmd);
-void (update_state_machine)(uint8_t x_len,uint8_t tolerance);
 
 #endif

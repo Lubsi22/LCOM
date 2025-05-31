@@ -210,7 +210,7 @@ void draw_character(Position position) {
   if (position.y != last_pos.y) {
     sprite = Jump[jump_frame];
     frame_counter++;
-    if (frame_counter >= 30) {
+    if (frame_counter >= 10) {
       jump_frame = (jump_frame + 1) % 3;
       frame_counter = 0;
     }
@@ -218,7 +218,7 @@ void draw_character(Position position) {
   else if (position.x != last_pos.x) {
     sprite = Walk[walk_frame];
     frame_counter++;
-    if (frame_counter >= 30) {
+    if (frame_counter >= 10) {
       walk_frame = (walk_frame + 1) % 8;
       frame_counter = 0;
     }
@@ -227,7 +227,7 @@ void draw_character(Position position) {
   else {
     sprite = Idle[idle_frame];
     frame_counter++;
-    if (frame_counter >= 30) {
+    if (frame_counter >= 10) {
       idle_frame = (idle_frame + 1) % 7;
       frame_counter = 0;
     }
