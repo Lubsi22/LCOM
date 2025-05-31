@@ -76,3 +76,23 @@ void update_Timer() {
 void update_game() {
   update_player();
 }
+
+void change_video_mode(uint16_t mode) {
+
+  if (vg_exit() != 0) {
+    printf("Error exiting current video mode\n");
+    return;
+  }
+
+  if(vg_map(mode) != 0) {
+    printf("Error mapping video memory for mode %x\n", mode);
+    return;
+  }
+
+  if (VG_init(mode) != 0) {
+    printf("Error initializing video mode %x\n", mode);
+    return;
+  }
+
+  setup_sprites(mode);
+}

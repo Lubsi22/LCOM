@@ -27,4 +27,3 @@ void backpack_select_item(){
         break;
     }
 }
-

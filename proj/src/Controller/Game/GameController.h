@@ -39,9 +39,10 @@ extern uint8_t size;
 void update_game();
 void draw_menu();
 void draw_game();
+void change_video_mode(uint16_t mode);
 
-void update_Keyboard();
-void update_Mouse();
-void update_Timer();
+  void update_Keyboard();
+  void update_Mouse();
+  void update_Timer();
 
 #endif
